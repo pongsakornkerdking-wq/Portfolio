@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOMPO TAMJAI Car Insurance — Case Study — Pongsakorn Kerdking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0A0C12;--surface:#12141C;--surface-2:#0E1017;--ink:#EDEFF5;--muted:#9298AB;--line:#242A38;--accent:#2979FF;--accent-soft:#5C9CFF;--max:1240px;--ease:cubic-bezier(.22,.61,.36,1)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Inter","Noto Sans Thai",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  html[lang="th"] body{font-size-adjust:.55}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 40px;position:relative;z-index:1}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-weight:700;line-height:1.12;letter-spacing:-.02em}
+  .label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-soft)}
+  html[lang="th"] .label{letter-spacing:.04em}
+  .sglow{position:absolute;z-index:0;pointer-events:none;border-radius:50%;filter:blur(48px);
+    background:radial-gradient(circle at 60% 40%,rgba(41,121,255,.32),rgba(41,121,255,.10) 42%,rgba(41,121,255,0) 74%)}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(10,12,18,.72);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:var(--max);margin:0 auto;padding:0 40px}
+  .brand{font-size:18px;font-weight:800;letter-spacing:-.02em}
+  .brand sup{color:var(--accent-soft);font-size:10px}
+  .nav-right{display:flex;align-items:center;gap:24px}
+  .nav-links{display:flex;gap:24px}
+  .nav-links a{position:relative;font-size:14px;color:var(--muted);transition:color .2s var(--ease)}
+  .nav-links a:hover{color:var(--accent-soft)}
+  .nav-links a.active{color:var(--ink)}
+  .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--accent)}
+  .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+  .lang button{border:0;background:transparent;color:var(--muted);padding:5px 11px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;transition:.2s var(--ease)}
+  .lang button.active{background:var(--accent);color:#fff}
+  .nav-cta{display:flex;align-items:stretch;gap:8px}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:inherit;font-size:13px;font-weight:600;line-height:1;border:1px solid var(--accent);color:var(--accent-soft);background:transparent;border-radius:999px;padding:0 18px;height:38px;transition:.2s var(--ease)}
+  .pill:hover{background:var(--accent);color:#fff}
+  .pill svg{width:15px;height:15px}
+  .pill-ghost{border-color:var(--line);color:#fff}
+  .pill-ghost:hover{background:transparent;border-color:#fff;color:#fff}
+  .pill-primary{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 8px 22px -10px rgba(41,121,255,.85)}
+  .pill-primary:hover{background:var(--accent-soft);border-color:var(--accent-soft);color:#fff}
+
+  section{padding:74px 0;position:relative}
+  .band{background:var(--surface-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-label{display:block;margin-bottom:14px}
+  h2.sec{font-size:clamp(26px,4vw,40px);margin-bottom:22px}
+  .lead{color:var(--muted);font-size:17px;max-width:74ch}
+  .lead + .lead{margin-top:16px}
+  .p{color:var(--muted);font-size:16px;max-width:74ch}
+  .p + .p{margin-top:14px}
+
+  /* Hero */
+  .chero{padding:120px 0 30px;position:relative}
+  .back{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:24px;transition:color .2s var(--ease)}
+  .back:hover{color:var(--accent-soft)}
+  .chero .tagline{font-size:13px;font-weight:600;color:var(--accent-soft);letter-spacing:.02em;margin-bottom:14px}
+  .chero h1{font-size:clamp(34px,6vw,66px);font-weight:800;letter-spacing:-.03em;margin-bottom:20px}
+
+  /* Image frame + placeholder */
+  .frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);position:relative;margin-top:26px}
+  .frame img{display:block;width:100%;height:auto}
+  /* fixed-ratio frames */
+  .frame-sq{aspect-ratio:1/1}
+  .frame-34{aspect-ratio:3/4}
+  .frame-wide{aspect-ratio:1500/760}
+  .img-3 .frame{aspect-ratio:4/3}
+  .frame-fill{height:100%}
+  .frame-16{aspect-ratio:16/10}
+  .frame-sq img,.frame-34 img,.frame-wide img,.frame-16 img,.img-3 .frame img,.frame-fill img{width:100%;height:100%;object-fit:cover}
+  .cap{font-size:13px;color:var(--muted);margin-top:12px;max-width:80ch}
+  .ph-note{position:absolute;left:12px;bottom:12px;z-index:2;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-soft);background:rgba(10,12,18,.62);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+
+  /* Overview meta */
+  .role-badge{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:6px 15px;margin-bottom:20px}
+  .ov-meta{display:flex;flex-direction:column;gap:11px;margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+  .ov-meta > div{display:flex;gap:14px;align-items:baseline}
+  .ov-meta .k{flex:0 0 108px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .ov-meta .v{font-size:14px;font-weight:600}
+  /* side-by-side helpers */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .img-2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .img-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .img-2 .cap,.img-3 .cap{margin-top:10px}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+  .col h3{font-size:20px;margin-bottom:14px}
+  .ticks{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .ticks li{position:relative;padding-left:24px;color:var(--muted);font-size:15px}
+  .ticks li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+
+  /* Process */
+  .process{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:6px}
+  .step{text-align:center;position:relative}
+  .step .ic{position:relative;width:64px;height:64px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;
+    background:radial-gradient(circle at 40% 35%,rgba(41,121,255,.28),rgba(41,121,255,.05));border:1px solid var(--accent)}
+  .step .ic .sn{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--surface-2)}
+  .step .st{font-size:14px;font-weight:700}
+  .step .sd{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.4}
+  .step:not(:last-child)::after{content:"→";position:absolute;top:21px;right:-8px;color:var(--accent-soft);font-size:18px;font-weight:800;line-height:1}
+
+  /* Insights */
+  .insights{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:8px}
+  .ins{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 22px}
+  .ins .n{font-size:13px;font-weight:700;color:var(--accent-soft);margin-bottom:10px}
+  .ins h4{font-size:17px;font-weight:600;margin-bottom:8px}
+  .ins p{font-size:14px;color:var(--muted)}
+
+  .stack{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+  .stack .frame{margin-top:20px}
+
+  /* Testing blocks */
+  .test-block{margin-top:34px}
+  .test-block h3{font-size:20px;margin-bottom:6px}
+  .test-block .when{font-size:13px;color:var(--accent-soft);font-weight:600;margin-bottom:14px}
+  .results-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 10px;display:block}
+  .mini-stats{display:flex;gap:14px;flex-wrap:wrap}
+  .mini-stats.mini-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .mini-stats .m{border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-width:0}
+  .mini-stats .m b{display:block;font-size:23px;font-weight:800;color:#2ecc71;line-height:1}
+  .mini-stats .m span{font-size:11.5px;color:var(--muted);margin-top:6px;display:block;line-height:1.35}
+
+  /* More projects */
+  .more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:26px}
+  .mcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.28s var(--ease)}
+  .mcard:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 20px 44px -26px rgba(41,121,255,.7)}
+  .mcard .mc-cover{aspect-ratio:4/3;overflow:hidden}
+  .mcard .mc-cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+  .mcard:hover .mc-cover img{transform:scale(1.05)}
+  .mcard .mc-body{padding:16px 18px 20px}
+  .mcard .mc-body .my{font-size:12px;color:var(--accent-soft);font-weight:600}
+  .mcard .mc-body .mt{font-size:16px;font-weight:600;margin:4px 0 2px}
+  .mcard .mc-body .mm{font-size:12px;color:var(--muted)}
+  .mcard .mc-body .md{font-size:13px;color:var(--muted);margin-top:8px}
+
+  footer{border-top:1px solid var(--line);padding:26px 0}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+  .foot a{transition:color .2s var(--ease)}
+  .foot a:hover{color:var(--accent-soft)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  @media(max-width:900px){
+    .wrap,.nav{padding-left:22px;padding-right:22px}.nav-links{display:none}
+    .split,.img-2,.img-3,.two-col{grid-template-columns:1fr;gap:24px}
+    .insights,.more-grid{grid-template-columns:1fr;gap:16px}
+    .frame-fill{height:auto;aspect-ratio:16/10}
+    /* Process → vertical, numbered, downward arrows */
+    .process{grid-template-columns:1fr;gap:0}
+    .step{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;column-gap:16px;text-align:left;padding:12px 0 24px}
+    .step .ic{grid-row:1/3;grid-column:1;align-self:center;margin:0}
+    .step .st{grid-column:2;align-self:end}
+    .step .sd{grid-column:2}
+    .step:not(:last-child)::after{content:"↓";top:auto;bottom:2px;left:28px;right:auto;transform:translateX(-50%);font-size:15px}
+  }
+  @media(min-width:901px) and (max-width:1100px){.process{grid-template-columns:repeat(4,1fr);row-gap:34px}.step:not(:last-child)::after{display:none}}
+  @media(min-width:1101px){.process.cols6{grid-template-columns:repeat(6,1fr)}.process.cols5{grid-template-columns:repeat(5,1fr)}.process.cols4{grid-template-columns:repeat(4,1fr)}}
+  @media(min-width:901px){.insights.cols3{grid-template-columns:repeat(3,1fr)}}
+
+  /* Custom animated cursor (desktop pointer only) */
+  .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+  .cursor-dot{width:7px;height:7px;background:var(--accent);transition:opacity .3s,width .18s var(--ease),height .18s var(--ease)}
+  .cursor-ring{width:34px;height:34px;border:1.6px solid var(--accent-soft);transition:opacity .3s,width .22s var(--ease),height .22s var(--ease),background .22s var(--ease),border-color .22s var(--ease)}
+  body.cursor-ready .cursor-dot,body.cursor-ready .cursor-ring{opacity:1}
+  body.cursor-hover .cursor-ring{width:56px;height:56px;background:rgba(41,121,255,.14);border-color:var(--accent)}
+  body.cursor-hover .cursor-dot{width:0;height:0}
+  @media (hover:hover) and (pointer:fine){body.cursor-ready,body.cursor-ready a,body.cursor-ready button,body.cursor-ready .card,body.cursor-ready .mcard,body.cursor-ready .lang button,body.cursor-ready .scroll-cue{cursor:none}}
+  @media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+  /* spacing fixes */
+  .col .p + .ticks{margin-top:18px}
+  .lead + .insights{margin-top:26px}
+  /* subscription flow (02) */
+  .flow-green{--g:var(--accent);--g-soft:var(--accent-soft)}
+  .flow-panel{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:var(--surface-2);padding:42px 30px}
+  .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:start}
+  .flow-step{text-align:center;padding:0 12px}
+  .flow-ic{width:88px;height:88px;margin:0 auto 16px;border-radius:50%;border:2px solid var(--g);display:flex;align-items:center;justify-content:center;font-size:38px;line-height:1;
+    background:radial-gradient(circle at 50% 38%,rgba(41,121,255,.16),rgba(41,121,255,0) 70%)}
+  .flow-step h4{font-size:15px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:9px}
+  html[lang="th"] .flow-step h4{letter-spacing:.02em}
+  .flow-step p{font-size:13.5px;color:var(--muted);max-width:26ch;margin:0 auto}
+  .flow-arrow{align-self:start;height:88px;display:flex;align-items:center;justify-content:center;color:var(--g-soft)}
+  .flow-arrow svg{width:34px;height:20px}
+  .manage-note{margin-top:34px;padding-top:30px;border-top:1px solid var(--line);display:flex;align-items:center;gap:18px}
+  .manage-note .mn-ic{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:rgba(41,121,255,.1);border:1px solid var(--g);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--g-soft)}
+  .manage-note p{font-size:14.5px;color:var(--muted);margin:0;line-height:1.6}
+  .manage-note strong{color:var(--g-soft);font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-right:8px}
+  @media(max-width:760px){.flow{grid-template-columns:1fr;gap:6px}.flow-arrow{margin:6px auto;transform:rotate(90deg)}.flow-step{padding:16px 0}.flow-panel{padding:36px 20px}.manage-note{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand">Pongsakorn<sup>®</sup></a>
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="index.html" data-en="Home" data-th="หน้าแรก">Home</a>
+        <a href="work.html" class="active" data-en="UX/UI" data-th="UX/UI">UX/UI</a>
+        <a href="graphics.html" data-en="Graphics" data-th="งานกราฟิก">Graphics</a>
+        <a href="index.html#experience" data-en="Experience" data-th="ประสบการณ์">Experience</a>
+        <a href="index.html#about" data-en="About" data-th="เกี่ยวกับ">About</a>
+      </nav>
+      <div class="lang"><button data-lang="en" class="active" onclick="setLang('en')">EN</button><button data-lang="th" onclick="setLang('th')">TH</button></div>
+      <div class="nav-cta">
+        <a href="https://drive.google.com/file/d/1Tb0K4JQUInpyHcEoQNanhcq2Axi8YFrU/view?usp=sharing" target="_blank" rel="noopener" class="pill pill-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg><span data-en="Resume" data-th="เรซูเม่">Resume</span></a>
+        <a href="index.html#contact" class="pill pill-primary" data-en="Contact Me" data-th="ติดต่อฉัน">Contact Me</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="chero"><div class="sglow" style="right:-6%;top:-4%;width:620px;height:620px"></div><div class="wrap">
+      <a href="work.html" class="back">← <span data-en="Back to UX/UI work" data-th="กลับไปหน้าผลงาน UX/UI">Back to UX/UI work</span></a>
+      <div class="tagline">Responsive Website / Zhulian Thailand / 2021</div>
+      <h1>Zhulian Thailand <span style="color:var(--accent-soft)">Official Website</span></h1>
+      <p class="lead" data-en="The official website for Zhulian Thailand's network-marketing business — introducing the organization, its vision, business opportunities, and products, with a basic income calculator for joining." data-th="เว็บไซต์ทางการของ Zhulian Thailand ธุรกิจการตลาดแบบเครือข่าย นำเสนอองค์กร วิสัยทัศน์ โอกาสทางธุรกิจ และสินค้า พร้อมเครื่องคำนวณรายได้เบื้องต้นสำหรับผู้ที่สนใจเข้าร่วม">The official website for Zhulian Thailand's network-marketing business — introducing the organization, its vision, business opportunities, and products, with a basic income calculator for joining.</p>
+      <div class="frame reveal"><img src="assets/zhweb-hero.jpg" alt="Zhulian Thailand hero"><span class="ph-note">assets/zhweb-hero.jpg</span></div>
+    </div></section>
+  <section class="band"><div class="wrap">
+      <span class="label sec-label">(01) — <span data-en="Overview" data-th="ภาพรวม">Overview</span></span>
+      <div class="split" style="align-items:stretch"><div>
+        <span class="role-badge" data-en="Role: UX/UI & Graphic Designer" data-th="บทบาท: UX/UI & Graphic Designer">Role: UX/UI & Graphic Designer</span>
+        <p class="p" data-en="Owned the entire UX process, UI design, and graphic requirements from scratch — collaborating with developers and the client, gathering feedback, and presenting solutions to enhance the experience." data-th="ดูแลกระบวนการ UX งานออกแบบ UI และงานกราฟิกทั้งหมดตั้งแต่เริ่มต้น ทำงานร่วมกับนักพัฒนาและลูกค้า รวบรวมฟีดแบ็ก และนำเสนอโซลูชันเพื่อยกระดับประสบการณ์">Owned the entire UX process, UI design, and graphic requirements from scratch — collaborating with developers and the client, gathering feedback, and presenting solutions to enhance the experience.</p>
+        <p class="p" data-en="Zhulian (Thailand) has distributed quality consumer products through network marketing for over 24 years, creating jobs and income for Thai people." data-th="Zhulian (Thailand) จำหน่ายสินค้าอุปโภคบริโภคคุณภาพผ่านการตลาดแบบเครือข่ายมากว่า 24 ปี สร้างงานและรายได้ให้คนไทย">Zhulian (Thailand) has distributed quality consumer products through network marketing for over 24 years, creating jobs and income for Thai people.</p>
+        <div class="ov-meta" style="max-width:720px"><div><div class="k" data-en="Platform" data-th="แพลตฟอร์ม">Platform</div><div class="v" data-en="Responsive Website" data-th="เว็บไซต์ Responsive">Responsive Website</div></div><div><div class="k" data-en="Duration" data-th="ระยะเวลา">Duration</div><div class="v" data-en="2 Months" data-th="2 เดือน">2 Months</div></div><div><div class="k" data-en="Team" data-th="ทีม">Team</div><div class="v" data-en="UX/UI & Graphic Designer (Me), Engineers Team (H8)" data-th="UX/UI & Graphic Designer (ผม), ทีมวิศวกร (H8)">UX/UI & Graphic Designer (Me), Engineers Team (H8)</div></div><div><div class="k" data-en="Responsibilities" data-th="ความรับผิดชอบ">Responsibilities</div><div class="v" data-en="End-to-end UX, UI Design, Graphic Design, Requirement Gathering, Sitemap & User Flow, Wireframing, Prototyping, Responsive Design, Design System, Developer Handoff" data-th="งานครบวงจร UX, ออกแบบ UI, งานกราฟิก, รวบรวมความต้องการ, Sitemap & User Flow, Wireframe, ต้นแบบ, Responsive Design, Design System, ส่งมอบนักพัฒนา">End-to-end UX, UI Design, Graphic Design, Requirement Gathering, Sitemap & User Flow, Wireframing, Prototyping, Responsive Design, Design System, Developer Handoff</div></div></div>
+      </div>
+      <div class="frame frame-fill reveal" style="margin-top:0"><img src="assets/zhweb-overview.jpg" alt="overview"><span class="ph-note">assets/zhweb-overview.jpg</span></div>
+      </div></div></section>
+  <section><div class="wrap">
+      <span class="label sec-label">(02) — <span data-en="Background" data-th="ที่มา">Background</span></span>
+      <div class="split" style="align-items:center">
+        <div>
+          <h2 class="sec" style="margin-top:0" data-en="About the Website" data-th="เกี่ยวกับเว็บไซต์">About the Website</h2>
+          <p class="p" data-en="Zhulian Thailand's official website presents the business of selling consumer products through network marketing (MLM) — covering the organization, its vision, business opportunities, and products, and letting users explore basic income calculations for joining." data-th="เว็บไซต์ทางการของ Zhulian Thailand นำเสนอธุรกิจจำหน่ายสินค้าอุปโภคบริโภคผ่านการตลาดแบบเครือข่าย (MLM) ครอบคลุมองค์กร วิสัยทัศน์ โอกาสทางธุรกิจ และสินค้า พร้อมให้ผู้ใช้ลองคำนวณรายได้เบื้องต้นหากเข้าร่วม">Zhulian Thailand's official website presents the business of selling consumer products through network marketing (MLM) — covering the organization, its vision, business opportunities, and products, and letting users explore basic income calculations for joining.</p>
+        </div>
+        <div>
+          <div class="frame frame-fill reveal" style="margin-top:0"><img src="assets/zhweb-background.jpg" alt="The original Zhulian Thailand website before the revamp"><span class="ph-note">assets/zhweb-background.jpg</span></div>
+          <p class="cap" data-en="The original website before the revamp — only a few pages, and most links navigated away; for example, clicking News took users to the company's Facebook page." data-th="ภาพเว็บไซต์เดิมก่อนปรับปรุง มีเพียงไม่กี่หน้า และลิงก์ส่วนใหญ่พาผู้ใช้ออกไปที่อื่น เช่น กดข่าวสารแล้วจะถูกพาไปยังเพจ Facebook ของบริษัท">The original website before the revamp — few pages, and most links led away (e.g. News opened the company's Facebook page).</p>
+        </div>
+      </div>
+    </div></section>
+  <section class="band"><div class="wrap">
+      <span class="label sec-label">(03) — <span data-en="Goals" data-th="เป้าหมาย">Goals</span></span>
+      <h2 class="sec" data-en="Project Goals" data-th="เป้าหมายของโปรเจกต์">Project Goals</h2>
+      <ul class="ticks" style="max-width:90ch"><li data-en="Create a responsive design that guarantees a seamless experience across all devices." data-th="ออกแบบ responsive เพื่อประสบการณ์ที่ราบรื่นบนทุกอุปกรณ์">Create a responsive design that guarantees a seamless experience across all devices.</li><li data-en="Provide intuitive navigation and a clear visual hierarchy for effortless information retrieval." data-th="ระบบนำทางที่เข้าใจง่ายและลำดับชั้นข้อมูลชัดเจน เพื่อค้นหาข้อมูลได้สะดวก">Provide intuitive navigation and a clear visual hierarchy for effortless information retrieval.</li><li data-en="Clearly communicate what Zhulian is — selling consumer products through network marketing." data-th="สื่อสารให้ชัดเจนว่า Zhulian คืออะไร — ธุรกิจจำหน่ายสินค้าอุปโภคบริโภคผ่านเครือข่าย">Clearly communicate what Zhulian is — selling consumer products through network marketing.</li><li data-en="Design an exceptional, on-brand interface with consistent colors, logos, and design." data-th="ออกแบบอินเทอร์เฟซที่โดดเด่นและตรงแบรนด์ ด้วยสี โลโก้ และงานออกแบบที่สอดคล้อง">Design an exceptional, on-brand interface with consistent colors, logos, and design.</li><li data-en="Establish design guidelines and a design system for future designer–developer collaboration." data-th="วางไกด์ไลน์และ design system เพื่อการทำงานร่วมกันของดีไซเนอร์และนักพัฒนาในอนาคต">Establish design guidelines and a design system for future designer–developer collaboration.</li></ul>
+    </div></section>
+  <section><div class="wrap">
+      <span class="label sec-label">(04) — <span data-en="Process" data-th="กระบวนการ">Process</span></span>
+      <h2 class="sec" data-en="Design Process" data-th="กระบวนการออกแบบ">Design Process</h2>
+      <p class="lead" data-en="The process began by understanding the client's requirements and business goals, followed by defining the structure, creating wireframes, and developing the UI — using prototypes throughout to present ideas, gather feedback, and refine the design before developer handoff." data-th="กระบวนการเริ่มจากการทำความเข้าใจความต้องการและเป้าหมายธุรกิจของลูกค้า ตามด้วยการกำหนดโครงสร้าง ทำ wireframe และพัฒนา UI โดยใช้ต้นแบบตลอดกระบวนการเพื่อเสนอไอเดีย รับฟีดแบ็ก และปรับปรุงงานก่อนส่งมอบให้นักพัฒนา">Understand requirements, define structure, wireframe, and build UI — refining with prototypes before handoff.</p>
+      <div class="process cols6" style="margin-top:44px">
+        <div class="step"><div class="ic">🔍<span class="sn">1</span></div><div class="st" data-en="Requirement & Research" data-th="ความต้องการ & วิจัย">Requirement & Research</div><div class="sd" data-en="Understand business goals; research the audience and context" data-th="เข้าใจเป้าหมายธุรกิจ ศึกษากลุ่มเป้าหมายและบริบท">Understand goals & audience</div></div>
+        <div class="step"><div class="ic">🗺️<span class="sn">2</span></div><div class="st" data-en="Planning" data-th="วางแผน">Planning</div><div class="sd" data-en="Sitemap for information architecture and user flow" data-th="ทำ sitemap วางสถาปัตยกรรมข้อมูลและ user flow">Sitemap & user flow</div></div>
+        <div class="step"><div class="ic">📐<span class="sn">3</span></div><div class="st" data-en="Wireframe" data-th="ไวร์เฟรม">Wireframe</div><div class="sd" data-en="Low–mid fidelity for layout and hierarchy" data-th="wireframe low–mid กำหนดเลย์เอาต์และลำดับชั้น">Low–mid fidelity layout</div></div>
+        <div class="step"><div class="ic">🎨<span class="sn">4</span></div><div class="st" data-en="UI Design" data-th="ออกแบบ UI">UI Design</div><div class="sd" data-en="High-fidelity UI and a design system" data-th="UI high-fidelity และ design system">Hi-fi UI & design system</div></div>
+        <div class="step"><div class="ic">🖱️<span class="sn">5</span></div><div class="st" data-en="Prototype & Feedback" data-th="ต้นแบบ & ฟีดแบ็ก">Prototype & Feedback</div><div class="sd" data-en="Prototype to present and gather feedback" data-th="ต้นแบบเพื่อนำเสนอและรับฟีดแบ็ก">Prototype & feedback</div></div>
+        <div class="step"><div class="ic">🧑‍💻<span class="sn">6</span></div><div class="st" data-en="Developer Handoff" data-th="ส่งมอบนักพัฒนา">Developer Handoff</div><div class="sd" data-en="Assets, specs, and guidelines" data-th="ไฟล์งาน สเปก และไกด์ไลน์">Assets, specs & guidelines</div></div>
+      </div>
+    </div></section>
+
+  <section class="band"><div class="wrap">
+      <span class="label sec-label">(05) — <span data-en="Workshop" data-th="เวิร์กช็อป">Workshop</span></span>
+      <h2 class="sec" data-en="Understanding the Scoring System" data-th="ทำความเข้าใจระบบคำนวณคะแนน">Understanding the Scoring System</h2>
+      <p class="p" data-en="Zhulian's point-calculation logic was complex, so I ran a workshop with the back-office team to fully understand how scores are calculated — then tested a low-fidelity wireframe together to validate the approach early." data-th="ตรรกะการคำนวณคะแนนของ Zhulian ค่อนข้างซับซ้อน ผมจึงจัด workshop ร่วมกับทีมหลังบ้านเพื่อทำความเข้าใจวิธีคิดคะแนนอย่างละเอียด แล้วทดสอบ low-fidelity wireframe ร่วมกันเพื่อตรวจสอบแนวทางตั้งแต่ต้น">Ran a workshop with the back-office team to understand the scoring logic, then tested a low-fidelity wireframe together.</p>
+      <div class="img-2" style="margin-top:26px">
+        <div><div class="frame frame-16 reveal" style="margin-top:0"><img src="assets/zhweb-workshop.jpg" alt="Workshop on the scoring system"><span class="ph-note">assets/zhweb-workshop.jpg</span></div><p class="cap"><strong data-en="Workshop — " data-th="Workshop — ">Workshop — </strong><span data-en="Explaining and aligning on how points are calculated with Zhulian's back-office team." data-th="อธิบายและทำความเข้าใจวิธีคำนวณคะแนนร่วมกับทีมหลังบ้านของ Zhulian">Aligning on how points are calculated with the back-office team.</span></p></div>
+        <div><div class="frame frame-16 reveal" style="margin-top:0"><img src="assets/zhweb-wireframe.jpg" alt="Low-fidelity wireframe testing"><span class="ph-note">assets/zhweb-wireframe.jpg</span></div><p class="cap"><strong data-en="Low-Fidelity Testing — " data-th="Low-Fidelity Testing — ">Low-Fidelity Testing — </strong><span data-en="Reviewed a low-fidelity wireframe together to validate the calculation flow early." data-th="ทดสอบ low-fidelity wireframe ร่วมกันเพื่อตรวจสอบ flow การคำนวณตั้งแต่ต้น">Testing a low-fidelity wireframe together to validate the flow.</span></p></div>
+      </div>
+    </div></section>
+
+  <section><div class="wrap">
+      <span class="label sec-label">(06) — <span data-en="Structure & UI" data-th="โครงสร้าง & UI">Structure &amp; UI</span></span>
+      <h2 class="sec" data-en="Sitemap & UI Mapping" data-th="Sitemap และ UI Mapping">Sitemap &amp; UI Mapping</h2>
+      <p class="p" data-en="Created a sitemap so the client and team understood the website structure, pages, and user flow, then designed the UI and mapped it into the flow — testing the prototype with the client before developer handoff." data-th="จัดทำ sitemap เพื่อให้ลูกค้าและทีมเข้าใจโครงสร้างเว็บไซต์ หน้าต่าง ๆ และ user flow จากนั้นออกแบบ UI และแมปลงเป็น flow พร้อมทดสอบต้นแบบกับลูกค้าก่อนส่งมอบให้นักพัฒนา">Sitemap for a shared understanding, then UI design and mapping — tested with the client before handoff.</p>
+      <div class="img-2" style="margin-top:26px">
+        <div><div class="frame frame-16 reveal" style="margin-top:0"><img src="assets/zhweb-sitemap.jpg" alt="Sitemap"><span class="ph-note">assets/zhweb-sitemap.jpg</span></div><p class="cap"><strong data-en="Sitemap — " data-th="Sitemap — ">Sitemap — </strong><span data-en="Website structure, pages, and user flow for a shared understanding." data-th="โครงสร้างเว็บไซต์ หน้าต่าง ๆ และ user flow เพื่อความเข้าใจตรงกัน">Structure, pages, and user flow.</span></p></div>
+        <div><div class="frame frame-16 reveal" style="margin-top:0"><img src="assets/zhweb-uimapping.jpg" alt="UI and UI mapping"><span class="ph-note">assets/zhweb-uimapping.jpg</span></div><p class="cap"><strong data-en="UI & UI Mapping — " data-th="UI & UI Mapping — ">UI & UI Mapping — </strong><span data-en="Designed the UI and mapped it into the flow, then tested the prototype with the client." data-th="ออกแบบ UI และแมปลงเป็น flow แล้วทดสอบต้นแบบร่วมกับลูกค้า">Designed and mapped the UI, then tested the prototype with the client.</span></p></div>
+      </div>
+    </div></section>
+  <section class="band"><div class="wrap">
+      <span class="label sec-label">(07) — <span data-en="Design" data-th="งานออกแบบ">Design</span></span>
+      <h2 class="sec" data-en="Overall Design" data-th="ภาพรวมงานออกแบบ">Overall Design</h2>
+      <p class="lead" data-en="I focus on making designs easy for users through straightforward graphics, clear text, and reliable performance across devices — while keeping a consistent look and feel with unified colors, logos, and design throughout." data-th="ผมเน้นทำให้ดีไซน์ใช้ง่ายสำหรับผู้ใช้ ด้วยกราฟิกที่ตรงไปตรงมา ข้อความที่ชัดเจน และการทำงานที่ดีบนทุกอุปกรณ์ พร้อมคงลุคและฟีลที่สอดคล้องกันด้วยสี โลโก้ และดีไซน์ที่เป็นหนึ่งเดียว">Easy-to-use design — straightforward graphics, clear text, and a consistent look across devices.</p>
+      <div class="stack">
+        <div class="frame reveal"><img src="assets/zhweb-design-1.jpg" alt="Overall design 1"><span class="ph-note">assets/zhweb-design-1.jpg</span></div>
+        <div class="frame reveal"><img src="assets/zhweb-design-2.jpg" alt="Overall design 2"><span class="ph-note">assets/zhweb-design-2.jpg</span></div>
+        <div class="frame reveal"><img src="assets/zhweb-responsive.jpg" alt="Responsive web optimization"><span class="ph-note">assets/zhweb-responsive.jpg</span></div>
+        <p class="cap"><strong data-en="Responsive Web Optimization — " data-th="Responsive Web Optimization — ">Responsive Web Optimization — </strong><span data-en="Based on the minimum and most frequently used sizes, designed responsive layouts for each breakpoint — Desktop, Tablet, and Mobile." data-th="อ้างอิงจากขนาดต่ำสุดและที่ใช้บ่อยที่สุด ออกแบบเลย์เอาต์ responsive สำหรับแต่ละ breakpoint ทั้ง Desktop, Tablet และ Mobile">Responsive layouts for each breakpoint — Desktop, Tablet, and Mobile.</span></p>
+        <div class="frame reveal"><img src="assets/zhweb-design-3.jpg" alt="Overall design 3"><span class="ph-note">assets/zhweb-design-3.jpg</span></div>
+        <div class="frame reveal"><img src="assets/zhweb-design-4.jpg" alt="Overall design 4"><span class="ph-note">assets/zhweb-design-4.jpg</span></div>
+      </div>
+
+    </div></section>
+  <section><div class="wrap">
+      <span class="label sec-label">(08) — <span data-en="Design System" data-th="ดีไซน์ซิสเต็ม">Design System</span></span>
+      <h2 class="sec" data-en="Design System" data-th="ดีไซน์ซิสเต็ม">Design System</h2>
+      <p class="p" data-en="Created design guidelines so designers and developers could collaborate — organizing components into variants in Figma and defining font and grid systems for each breakpoint." data-th="สร้างไกด์ไลน์งานออกแบบเพื่อให้ดีไซเนอร์และนักพัฒนาทำงานร่วมกันได้ จัดคอมโพเนนต์เป็น variants ใน Figma และกำหนดระบบฟอนต์และกริดสำหรับแต่ละ breakpoint">Design guidelines with Figma components, variants, and font & grid systems per breakpoint.</p>
+      <div class="frame reveal" style="aspect-ratio:auto"><img src="assets/zhweb-designsystem.jpg" alt="Design system" style="width:100%;height:auto;display:block"><span class="ph-note">assets/zhweb-designsystem.jpg</span></div>
+      <p class="cap" data-en="Colors, typography, components, and grids organized for a consistent, scalable experience." data-th="สี ตัวอักษร คอมโพเนนต์ และกริด จัดระบบให้ประสบการณ์สอดคล้องและขยายต่อได้">Colors, typography, components, and grids — organized for consistency.</p>
+    </div></section>
+
+  <section class="band"><div class="wrap">
+      <span class="label sec-label">(09) — <span data-en="Reflection" data-th="บทสรุป">Reflection</span></span>
+      <h2 class="sec" data-en="Key Takeaways" data-th="สิ่งที่ได้เรียนรู้">Key Takeaways</h2>
+      <div class="insights cols3">
+        <div class="ins reveal"><div class="n">01</div><h4 data-en="Dark Mode Left Out" data-th="ยังไม่ได้ทำ Dark Mode">Dark Mode Left Out</h4><p data-en="Due to agreement constraints and a tight timeline, I couldn't add dark mode support this time — something I'd have liked to include." data-th="ด้วยข้อจำกัดตามข้อตกลงและเวลาที่จำกัด ในครั้งนี้ผมในฐานะดีไซเนอร์ยังไม่สามารถรองรับ Dark Mode ได้ ซึ่งเป็นเรื่องที่น่าเสียดาย">Constraints and a tight timeline meant dark mode couldn't be included — a pity.</p></div>
+        <div class="ins reveal"><div class="n">02</div><h4 data-en="Limited Post-launch Measurement" data-th="การวัดผลหลังเปิดตัวจำกัด">Limited Post-launch Measurement</h4><p data-en="I couldn't run large-scale measurement with users after launch — only small-group testing at the prototype stage — so there's still room to develop and improve." data-th="ผมยังไม่สามารถติดตามวัดผลกับผู้ใช้จำนวนมากหลังเปิดตัวได้ ทำได้เพียงทดสอบกับกลุ่มเล็กในช่วงต้นแบบ จึงคิดว่ายังมีพื้นที่ให้พัฒนาและปรับปรุงต่อ">Only small-group prototype testing was possible — still room to improve after launch.</p></div>
+        <div class="ins reveal"><div class="n">03</div><h4 data-en="Learning the Scoring Logic" data-th="เรียนรู้วิธีคำนวณคะแนน">Learning the Scoring Logic</h4><p data-en="Zhulian's point-calculation methods were hard to grasp at first, so I requested a workshop with the back-office team to understand the scoring logic — which helped enormously." data-th="วิธีคำนวณคะแนนของ Zhulian เข้าใจยากมากในช่วงแรก ผมจึงขอจัด workshop กับทีมหลังบ้านเพื่อทำความเข้าใจตรรกะการคิดคะแนน ซึ่งช่วยได้มากจริง ๆ">A workshop with the back-office team was key to understanding the complex scoring logic.</p></div>
+      </div>
+    </div></section>
+
+  <section style="border-top:1px solid var(--line)"><div class="wrap">
+      <span class="label sec-label" data-en="More Projects" data-th="ผลงานอื่น ๆ">More Projects</span>
+      <div class="more-grid"><a class="mcard" href="case-zhulian-app.html"><div class="mc-cover"><img src="assets/work-zhulian.jpg" alt="Zhulian Member Application"></div><div class="mc-body"><div class="my">2023</div><div class="mt">Zhulian Member Application</div><div class="mm">Application / Zhulian Thailand</div><div class="md" data-en="A member app for team sales, points, and goals." data-th="แอปสมาชิกสำหรับติดตามยอดขายทีม คะแนน และเป้าหมาย">A member app for team sales, points, and goals.</div></div></a><a class="mcard" href="case-sompo-tamjai.html"><div class="mc-cover"><img src="assets/work-sompo.jpg" alt="SOMPO TAMJAI Car Insurance"></div><div class="mc-body"><div class="my">2023–2024</div><div class="mt">SOMPO TAMJAI Car Insurance</div><div class="mm">Responsive Website / Sompo Insurance</div><div class="md" data-en="End-to-end UX/UI of an on-demand car insurance platform." data-th="งานออกแบบ UX/UI ครบวงจรของแพลตฟอร์มประกันรถยนต์ on-demand">End-to-end UX/UI of an on-demand car insurance platform.</div></div></a><a class="mcard" href="case-scgid.html"><div class="mc-cover"><img src="assets/work-scgid.jpg" alt="SCGID Website"></div><div class="mc-body"><div class="my">2023</div><div class="mt">SCGID Website</div><div class="mm">Responsive Website / SCGID</div><div class="md" data-en="A membership website unifying SCG services and benefits." data-th="เว็บไซต์สมาชิกที่รวมบริการและสิทธิประโยชน์ของ SCG">A membership website unifying SCG services and benefits.</div></div></a></div>
+    </div></section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Pongsakorn Kerdking</span>
+    <a href="work.html" data-en="All UX/UI work →" data-th="ผลงาน UX/UI ทั้งหมด →">All UX/UI work →</a>
+    <a href="index.html" data-en="Back to home ↑" data-th="กลับหน้าแรก ↑">Back to home ↑</a>
+  </div>
+</footer>
+<script>
+  function setLang(lang){document.documentElement.lang=lang;document.querySelectorAll("[data-en]").forEach(function(el){var v=el.getAttribute("data-"+lang);if(v!==null)el.textContent=v;});document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("active",b.dataset.lang===lang);});try{localStorage.setItem("lang",lang);}catch(e){}}
+  var saved="en";try{saved=localStorage.getItem("lang")||"en";}catch(e){}setLang(saved);
+  (function(){var sel=".chero .back,.chero .tagline,.chero h1,.lead,.p,.sec-label,h2.sec,.role-badge,.ov-meta,.ticks,.process,.frame,.ins,.cap,.results-label,.mini-stats,.more-grid";var els=[].slice.call(document.querySelectorAll(sel));els.forEach(function(e){e.classList.add("reveal");});if(!("IntersectionObserver" in window)||(window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches)){els.forEach(function(e){e.classList.add("in");});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:0.04,rootMargin:"0px 0px -4% 0px"});els.forEach(function(e){io.observe(e);});setTimeout(function(){els.forEach(function(e){e.classList.add("in");});},1800);})();
+</script>
+<script>
+  (function(){var fine=window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches;if(!fine)return;var dot=document.getElementById("cursorDot"),ring=document.getElementById("cursorRing");if(!dot||!ring)return;var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;document.body.classList.add("cursor-ready");addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY;dot.style.left=mx+"px";dot.style.top=my+"px";});(function loop(){rx+=(mx-rx)*0.18;ry+=(my-ry)*0.18;ring.style.left=rx+"px";ring.style.top=ry+"px";requestAnimationFrame(loop);})();document.querySelectorAll("a,button,.card,.mcard,.lang button,.scroll-cue").forEach(function(el){el.addEventListener("mouseenter",function(){document.body.classList.add("cursor-hover");});el.addEventListener("mouseleave",function(){document.body.classList.remove("cursor-hover");});});addEventListener("mouseout",function(e){if(!e.relatedTarget){dot.style.opacity=0;ring.style.opacity=0;}});addEventListener("mouseover",function(){dot.style.opacity="";ring.style.opacity="";});})();
+</script>
+</body>
+</html>

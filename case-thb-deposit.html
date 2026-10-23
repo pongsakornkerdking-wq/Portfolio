@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THB Deposit & Withdrawal — Case Study — Pongsakorn Kerdking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0A0C12;--surface:#12141C;--surface-2:#0E1017;--ink:#EDEFF5;--muted:#9298AB;--line:#242A38;--accent:#2979FF;--accent-soft:#5C9CFF;--max:1240px;--ease:cubic-bezier(.22,.61,.36,1)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Inter","Noto Sans Thai",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  html[lang="th"] body{font-size-adjust:.55}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 40px;position:relative;z-index:1}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-weight:700;line-height:1.12;letter-spacing:-.02em}
+  .label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-soft)}
+  html[lang="th"] .label{letter-spacing:.04em}
+  .sglow{position:absolute;z-index:0;pointer-events:none;border-radius:50%;filter:blur(48px);
+    background:radial-gradient(circle at 60% 40%,rgba(41,121,255,.32),rgba(41,121,255,.10) 42%,rgba(41,121,255,0) 74%)}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(10,12,18,.72);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:var(--max);margin:0 auto;padding:0 40px}
+  .brand{font-size:18px;font-weight:800;letter-spacing:-.02em}
+  .brand sup{color:var(--accent-soft);font-size:10px}
+  .nav-right{display:flex;align-items:center;gap:24px}
+  .nav-links{display:flex;gap:24px}
+  .nav-links a{position:relative;font-size:14px;color:var(--muted);transition:color .2s var(--ease)}
+  .nav-links a:hover{color:var(--accent-soft)}
+  .nav-links a.active{color:var(--ink)}
+  .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--accent)}
+  .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+  .lang button{border:0;background:transparent;color:var(--muted);padding:5px 11px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;transition:.2s var(--ease)}
+  .lang button.active{background:var(--accent);color:#fff}
+  .nav-cta{display:flex;align-items:stretch;gap:8px}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:inherit;font-size:13px;font-weight:600;line-height:1;border:1px solid var(--accent);color:var(--accent-soft);background:transparent;border-radius:999px;padding:0 18px;height:38px;transition:.2s var(--ease)}
+  .pill:hover{background:var(--accent);color:#fff}
+  .pill svg{width:15px;height:15px}
+  .pill-ghost{border-color:var(--line);color:#fff}
+  .pill-ghost:hover{background:transparent;border-color:#fff;color:#fff}
+  .pill-primary{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 8px 22px -10px rgba(41,121,255,.85)}
+  .pill-primary:hover{background:var(--accent-soft);border-color:var(--accent-soft);color:#fff}
+
+  section{padding:74px 0;position:relative}
+  .band{background:var(--surface-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-label{display:block;margin-bottom:14px}
+  h2.sec{font-size:clamp(26px,4vw,40px);margin-bottom:22px}
+  .lead{color:var(--muted);font-size:17px;max-width:74ch}
+  .lead + .lead{margin-top:16px}
+  .p{color:var(--muted);font-size:16px;max-width:74ch}
+  .p + .p{margin-top:14px}
+
+  /* Hero */
+  .chero{padding:120px 0 30px;position:relative}
+  .back{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:24px;transition:color .2s var(--ease)}
+  .back:hover{color:var(--accent-soft)}
+  .chero .tagline{font-size:13px;font-weight:600;color:var(--accent-soft);letter-spacing:.02em;margin-bottom:14px}
+  .chero h1{font-size:clamp(34px,6vw,66px);font-weight:800;letter-spacing:-.03em;margin-bottom:20px}
+
+  /* Image frame + placeholder */
+  .frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);position:relative;margin-top:26px}
+  .frame img{display:block;width:100%;height:auto}
+  /* fixed-ratio frames */
+  .frame-sq{aspect-ratio:1/1}
+  .frame-34{aspect-ratio:3/4}
+  .frame-wide{aspect-ratio:1500/760}
+  .img-3 .frame{aspect-ratio:4/3}
+  .frame-fill{height:100%}
+  .frame-16{aspect-ratio:16/10}
+  .frame-sq img,.frame-34 img,.frame-wide img,.frame-16 img,.img-3 .frame img,.frame-fill img{width:100%;height:100%;object-fit:cover}
+  .cap{font-size:13px;color:var(--muted);margin-top:12px;max-width:80ch}
+  .ph-note{position:absolute;left:12px;bottom:12px;z-index:2;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-soft);background:rgba(10,12,18,.62);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+
+  /* Overview meta */
+  .role-badge{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:6px 15px;margin-bottom:20px}
+  .ov-meta{display:flex;flex-direction:column;gap:11px;margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+  .ov-meta > div{display:flex;gap:14px;align-items:baseline}
+  .ov-meta .k{flex:0 0 108px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .ov-meta .v{font-size:14px;font-weight:600}
+  /* side-by-side helpers */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .img-2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .img-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .img-2 .cap,.img-3 .cap{margin-top:10px}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+  .col h3{font-size:20px;margin-bottom:14px}
+  .ticks{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .ticks li{position:relative;padding-left:24px;color:var(--muted);font-size:15px}
+  .ticks li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+
+  /* Process */
+  .process{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:6px}
+  .step{text-align:center;position:relative}
+  .step .ic{position:relative;width:64px;height:64px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;
+    background:radial-gradient(circle at 40% 35%,rgba(41,121,255,.28),rgba(41,121,255,.05));border:1px solid var(--accent)}
+  .step .ic .sn{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--surface-2)}
+  .step .st{font-size:14px;font-weight:700}
+  .step .sd{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.4}
+  .step:not(:last-child)::after{content:"→";position:absolute;top:21px;right:-8px;color:var(--accent-soft);font-size:18px;font-weight:800;line-height:1}
+
+  /* Insights */
+  .insights{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:8px}
+  .ins{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 22px}
+  .ins .n{font-size:13px;font-weight:700;color:var(--accent-soft);margin-bottom:10px}
+  .ins h4{font-size:17px;font-weight:600;margin-bottom:8px}
+  .ins p{font-size:14px;color:var(--muted)}
+
+  .stack{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+  .stack .frame{margin-top:20px}
+
+  /* Testing blocks */
+  .test-block{margin-top:34px}
+  .test-block h3{font-size:20px;margin-bottom:6px}
+  .test-block .when{font-size:13px;color:var(--accent-soft);font-weight:600;margin-bottom:14px}
+  .results-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 10px;display:block}
+  .mini-stats{display:flex;gap:14px;flex-wrap:wrap}
+  .mini-stats.mini-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .mini-stats .m{border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-width:0}
+  .mini-stats .m b{display:block;font-size:23px;font-weight:800;color:#2ecc71;line-height:1}
+  .mini-stats .m span{font-size:11.5px;color:var(--muted);margin-top:6px;display:block;line-height:1.35}
+
+  /* More projects */
+  .more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:26px}
+  .mcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.28s var(--ease)}
+  .mcard:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 20px 44px -26px rgba(41,121,255,.7)}
+  .mcard .mc-cover{aspect-ratio:4/3;overflow:hidden}
+  .mcard .mc-cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+  .mcard:hover .mc-cover img{transform:scale(1.05)}
+  .mcard .mc-body{padding:16px 18px 20px}
+  .mcard .mc-body .my{font-size:12px;color:var(--accent-soft);font-weight:600}
+  .mcard .mc-body .mt{font-size:16px;font-weight:600;margin:4px 0 2px}
+  .mcard .mc-body .mm{font-size:12px;color:var(--muted)}
+  .mcard .mc-body .md{font-size:13px;color:var(--muted);margin-top:8px}
+
+  footer{border-top:1px solid var(--line);padding:26px 0}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+  .foot a{transition:color .2s var(--ease)}
+  .foot a:hover{color:var(--accent-soft)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  @media(max-width:900px){
+    .wrap,.nav{padding-left:22px;padding-right:22px}.nav-links{display:none}
+    .split,.img-2,.img-3,.two-col{grid-template-columns:1fr;gap:24px}
+    .insights,.more-grid{grid-template-columns:1fr;gap:16px}
+    .frame-fill{height:auto;aspect-ratio:16/10}
+    /* Process → vertical, numbered, downward arrows */
+    .process{grid-template-columns:1fr;gap:0}
+    .step{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;column-gap:16px;text-align:left;padding:12px 0 24px}
+    .step .ic{grid-row:1/3;grid-column:1;align-self:center;margin:0}
+    .step .st{grid-column:2;align-self:end}
+    .step .sd{grid-column:2}
+    .step:not(:last-child)::after{content:"↓";top:auto;bottom:2px;left:28px;right:auto;transform:translateX(-50%);font-size:15px}
+  }
+  @media(min-width:901px) and (max-width:1100px){.process{grid-template-columns:repeat(4,1fr);row-gap:34px}.step:not(:last-child)::after{display:none}}
+
+  /* Custom animated cursor (desktop pointer only) */
+  .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+  .cursor-dot{width:7px;height:7px;background:var(--accent);transition:opacity .3s,width .18s var(--ease),height .18s var(--ease)}
+  .cursor-ring{width:34px;height:34px;border:1.6px solid var(--accent-soft);transition:opacity .3s,width .22s var(--ease),height .22s var(--ease),background .22s var(--ease),border-color .22s var(--ease)}
+  body.cursor-ready .cursor-dot,body.cursor-ready .cursor-ring{opacity:1}
+  body.cursor-hover .cursor-ring{width:56px;height:56px;background:rgba(41,121,255,.14);border-color:var(--accent)}
+  body.cursor-hover .cursor-dot{width:0;height:0}
+  @media (hover:hover) and (pointer:fine){body.cursor-ready,body.cursor-ready a,body.cursor-ready button,body.cursor-ready .card,body.cursor-ready .mcard,body.cursor-ready .lang button,body.cursor-ready .scroll-cue{cursor:none}}
+  @media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+  /* spacing fixes */
+  .col .p + .ticks{margin-top:18px}
+  .lead + .insights{margin-top:26px}
+</style>
+</head>
+<body>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand">Pongsakorn<sup>®</sup></a>
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="index.html" data-en="Home" data-th="หน้าแรก">Home</a>
+        <a href="work.html" class="active" data-en="UX/UI" data-th="UX/UI">UX/UI</a>
+        <a href="graphics.html" data-en="Graphics" data-th="งานกราฟิก">Graphics</a>
+        <a href="index.html#experience" data-en="Experience" data-th="ประสบการณ์">Experience</a>
+        <a href="index.html#about" data-en="About" data-th="เกี่ยวกับ">About</a>
+      </nav>
+      <div class="lang"><button data-lang="en" class="active" onclick="setLang('en')">EN</button><button data-lang="th" onclick="setLang('th')">TH</button></div>
+      <div class="nav-cta">
+        <a href="https://drive.google.com/file/d/1Tb0K4JQUInpyHcEoQNanhcq2Axi8YFrU/view?usp=sharing" target="_blank" rel="noopener" class="pill pill-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg><span data-en="Resume" data-th="เรซูเม่">Resume</span></a>
+        <a href="index.html#contact" class="pill pill-primary" data-en="Contact Me" data-th="ติดต่อฉัน">Contact Me</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="chero">
+    <div class="sglow" style="right:-6%;top:-4%;width:620px;height:620px"></div>
+    <div class="wrap">
+      <a href="work.html" class="back">← <span data-en="Back to UX/UI work" data-th="กลับไปหน้าผลงาน UX/UI">Back to UX/UI work</span></a>
+      <div class="tagline">Application (Flutter) / Bitkub Online Co., Ltd. / 2025</div>
+      <h1>THB Deposit &amp; Withdrawal</h1>
+      <p class="lead" data-en="As part of Bitkub's application redesign initiative, I led the UX/UI design for the THB Deposit & Withdrawal experience — a core financial journey that enables users to transfer funds between their bank accounts and Bitkub Wallet." data-th="ในฐานะส่วนหนึ่งของโครงการปรับปรุงแอปพลิเคชันของ Bitkub ผมรับผิดชอบงานออกแบบ UX/UI ของประสบการณ์การฝาก-ถอนเงินบาท ซึ่งเป็นเส้นทางทางการเงินหลักที่ให้ผู้ใช้โอนเงินระหว่างบัญชีธนาคารและกระเป๋าเงิน Bitkub">As part of Bitkub's application redesign initiative...</p>
+      <p class="lead" data-en="The project focused on simplifying transaction flows, improving transaction visibility, and ensuring consistency across various states and scenarios while aligning with business and operational requirements." data-th="โครงการนี้มุ่งเน้นการทำให้ขั้นตอนธุรกรรมเรียบง่ายขึ้น เพิ่มการมองเห็นสถานะธุรกรรม และสร้างความสอดคล้องกันในทุกสถานะและสถานการณ์ พร้อมสอดรับกับความต้องการทางธุรกิจและการปฏิบัติงาน">The project focused on simplifying transaction flows...</p>
+      <div class="frame reveal"><img src="assets/thb-hero.jpg" alt="THB Deposit & Withdrawal — hero"><span class="ph-note">assets/thb-hero.jpg</span></div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="band">
+    <div class="wrap">
+      <span class="label sec-label">(01) — <span data-en="Overview" data-th="ภาพรวม">Overview</span></span>
+      <div class="split" style="align-items:stretch">
+        <div>
+          <span class="role-badge" data-en="Role: Senior UX/UI Designer" data-th="บทบาท: Senior UX/UI Designer">Role: Senior UX/UI Designer</span>
+          <p class="p" data-en="Led the end-to-end UX/UI design for the THB Deposit & Withdrawal experience, including requirement analysis, user flow design, wireframing, UI design, user testing, and developer handoff." data-th="รับผิดชอบงานออกแบบ UX/UI แบบครบวงจรของประสบการณ์ฝาก-ถอนเงินบาท ครอบคลุมการวิเคราะห์ความต้องการ ออกแบบ user flow ทำ wireframe ออกแบบ UI ทดสอบกับผู้ใช้ และส่งมอบงานให้ทีมพัฒนา">Led the end-to-end UX/UI design...</p>
+          <p class="p" data-en="Worked closely with Product Owners, Business Analysts, Developers, and stakeholders to deliver solutions aligned with both user needs and business objectives. After launch, I monitored user feedback and relevant metrics to evaluate design effectiveness and identify opportunities for continuous improvement." data-th="ทำงานใกล้ชิดกับ Product Owner, Business Analyst, ทีมพัฒนา และผู้มีส่วนได้ส่วนเสีย เพื่อส่งมอบโซลูชันที่ตอบทั้งความต้องการของผู้ใช้และเป้าหมายธุรกิจ หลังเปิดตัว ผมติดตามเสียงตอบรับและตัวชี้วัดเพื่อประเมินประสิทธิภาพของงานออกแบบและหาโอกาสพัฒนาต่อเนื่อง">Worked closely with Product Owners, Business Analysts, Developers, and stakeholders...</p>
+          <div class="ov-meta">
+            <div><div class="k" data-en="Platform" data-th="แพลตฟอร์ม">Platform</div><div class="v">Mobile App (Flutter)</div></div>
+            <div><div class="k" data-en="Duration" data-th="ระยะเวลา">Duration</div><div class="v" data-en="4 – 5 Months" data-th="4 – 5 เดือน">4 – 5 Months</div></div>
+            <div><div class="k" data-en="Collaboration" data-th="ทำงานร่วมกับ">Collaboration</div><div class="v">Product Owner, Business Analyst, Developers, QA, UX Writer</div></div>
+          </div>
+        </div>
+        <div class="frame frame-fill reveal" style="margin-top:0"><img src="assets/thb-overview.jpg" alt="Overview"><span class="ph-note">assets/thb-overview.jpg</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHALLENGE / GOALS -->
+  <section>
+    <div class="wrap">
+      <span class="label sec-label">(02) — <span data-en="Challenge & Goals" data-th="โจทย์ & เป้าหมาย">Challenge &amp; Goals</span></span>
+      <div class="two-col">
+        <div class="col">
+          <h3 data-en="Challenge / Problem" data-th="โจทย์ / ปัญหา">Challenge / Problem</h3>
+          <ul class="ticks">
+            <li data-en="Redesigning the THB Deposit & Withdrawal experience as part of a full application redesign, while ensuring consistency with the new Design System and other core features." data-th="ออกแบบประสบการณ์ฝาก-ถอนเงินบาทใหม่ ภายใต้การปรับปรุงแอปทั้งหมด พร้อมรักษาความสอดคล้องกับ Design System ใหม่และฟีเจอร์หลักอื่น ๆ">Redesigning the experience within a full app redesign, consistent with the new Design System.</li>
+            <li data-en="Expanding existing flows to support business and operational scenarios, including service suspensions, account restrictions, and other exceptional cases." data-th="ขยายโฟลว์เดิมให้รองรับสถานการณ์ทางธุรกิจและการปฏิบัติงาน เช่น การระงับบริการ การจำกัดบัญชี และกรณีพิเศษอื่น ๆ">Expanding flows to support business & operational scenarios and exceptional cases.</li>
+            <li data-en="Simplifying the transaction journey to reduce friction and improve user confidence, while maintaining necessary business safeguards and risk controls." data-th="ทำให้เส้นทางธุรกรรมเรียบง่ายขึ้นเพื่อลดความยุ่งยากและเพิ่มความมั่นใจของผู้ใช้ ขณะคงมาตรการป้องกันทางธุรกิจและการควบคุมความเสี่ยงที่จำเป็น">Simplifying the journey while keeping business safeguards and risk controls.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3 data-en="Goals" data-th="เป้าหมาย">Goals</h3>
+          <ul class="ticks goals">
+            <li data-en="Create a consistent THB Deposit & Withdrawal experience aligned with the new Design System and overall product experience." data-th="สร้างประสบการณ์ฝาก-ถอนเงินบาทที่สอดคล้องกับ Design System ใหม่และประสบการณ์โดยรวมของผลิตภัณฑ์">A consistent experience aligned with the new Design System.</li>
+            <li data-en="Support key business, operational, and security scenarios through a more comprehensive transaction flow." data-th="รองรับสถานการณ์สำคัญด้านธุรกิจ การปฏิบัติงาน และความปลอดภัย ผ่านโฟลว์ธุรกรรมที่ครอบคลุมยิ่งขึ้น">Support key business, operational, and security scenarios.</li>
+            <li data-en="Simplify the transaction journey while preserving critical business requirements and safeguards." data-th="ทำให้เส้นทางธุรกรรมเรียบง่ายขึ้นโดยยังคงข้อกำหนดและมาตรการป้องกันทางธุรกิจที่สำคัญ">Simplify the journey while preserving critical safeguards.</li>
+            <li data-en="Increase user confidence through a clear, transparent, and reliable transaction experience." data-th="เพิ่มความมั่นใจของผู้ใช้ผ่านประสบการณ์ธุรกรรมที่ชัดเจน โปร่งใส และเชื่อถือได้">Increase user confidence through a clear, reliable experience.</li>
+            <li data-en="Define clear metrics to track performance and guide future product improvements." data-th="กำหนดตัวชี้วัดที่ชัดเจนเพื่อติดตามประสิทธิภาพและใช้เป็นแนวทางพัฒนาผลิตภัณฑ์ในอนาคต">Define clear metrics to track performance and guide improvements.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="frame reveal"><img src="assets/thb-previous-ui.jpg" alt="Previous Bitkub interface"><span class="ph-note">assets/thb-previous-ui.jpg</span></div>
+      <p class="cap" data-en="The previous Bitkub application interface before UX enhancements and subsequent product development initiatives." data-th="หน้าตาแอปพลิเคชัน Bitkub เดิม ก่อนการปรับปรุง UX และการพัฒนาผลิตภัณฑ์ในระยะถัดมา">The previous Bitkub application interface before UX enhancements.</p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="band">
+    <div class="wrap">
+      <span class="label sec-label">(03) — <span data-en="Process" data-th="กระบวนการ">Process</span></span>
+      <h2 class="sec" data-en="Design Process" data-th="กระบวนการออกแบบ">Design Process</h2>
+      <p class="lead" data-en="The design process is iterative, allowing insights from research, testing, stakeholder feedback, and product performance to continuously refine and improve the solution. This helps ensure a better user experience while supporting business objectives." data-th="กระบวนการออกแบบเป็นแบบวนซ้ำ (iterative) เปิดให้อินไซต์จากการวิจัย การทดสอบ เสียงตอบรับของผู้มีส่วนได้ส่วนเสีย และประสิทธิภาพของผลิตภัณฑ์ ช่วยปรับปรุงโซลูชันอย่างต่อเนื่อง เพื่อมอบประสบการณ์ที่ดีขึ้นพร้อมสนับสนุนเป้าหมายทางธุรกิจ">The design process is iterative, continuously refined by research, testing, and feedback.</p>
+      <div class="process" style="margin-top:44px">
+        <div class="step"><div class="ic">🔍<span class="sn">1</span></div><div class="st" data-en="Discover" data-th="ค้นหา">Discover</div><div class="sd" data-en="Business & user context" data-th="บริบทธุรกิจ & ผู้ใช้">Business & user context</div></div>
+        <div class="step"><div class="ic">📋<span class="sn">2</span></div><div class="st" data-en="Research" data-th="วิจัย">Research</div><div class="sd" data-en="Requirements & scenarios" data-th="ความต้องการ & สถานการณ์">Requirements & scenarios</div></div>
+        <div class="step"><div class="ic">🎯<span class="sn">3</span></div><div class="st" data-en="Define" data-th="กำหนด">Define</div><div class="sd" data-en="Problems & rules" data-th="ปัญหา & กฎเกณฑ์">Problems & rules</div></div>
+        <div class="step"><div class="ic">💡<span class="sn">4</span></div><div class="st" data-en="Ideate" data-th="สร้างไอเดีย">Ideate</div><div class="sd" data-en="Flows & concepts" data-th="โฟลว์ & แนวคิด">Flows & concepts</div></div>
+        <div class="step"><div class="ic">🎨<span class="sn">5</span></div><div class="st" data-en="Design" data-th="ออกแบบ">Design</div><div class="sd" data-en="UI & prototype" data-th="UI & ต้นแบบ">UI & prototype</div></div>
+        <div class="step"><div class="ic">🧪<span class="sn">6</span></div><div class="st" data-en="Validate" data-th="ทดสอบ">Validate</div><div class="sd" data-en="Usability testing" data-th="ทดสอบการใช้งาน">Usability testing</div></div>
+        <div class="step"><div class="ic">🚀<span class="sn">7</span></div><div class="st" data-en="Deliver" data-th="ส่งมอบ">Deliver</div><div class="sd" data-en="Handoff & iterate" data-th="ส่งมอบ & ปรับปรุง">Handoff & iterate</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section>
+    <div class="wrap">
+      <span class="label sec-label">(04) — <span data-en="Research" data-th="การวิจัย">Research</span></span>
+      <h2 class="sec" data-en="Research & Requirement Gathering" data-th="การวิจัยและเก็บความต้องการ">Research &amp; Requirement Gathering</h2>
+      <p class="p" data-en="Collaborated with the Product Owner (PO) and Business Analyst (BA) to identify and map all possible scenarios throughout the THB Deposit and Withdrawal journey. Each scenario was evaluated based on business impact, transaction criticality, and user experience considerations to define validation rules, system responses, and communication patterns." data-th="ทำงานร่วมกับ Product Owner (PO) และ Business Analyst (BA) เพื่อระบุและ map ทุกสถานการณ์ที่เป็นไปได้ตลอดเส้นทางการฝาก-ถอนเงินบาท แต่ละสถานการณ์ถูกประเมินจากผลกระทบทางธุรกิจ ความสำคัญของธุรกรรม และประสบการณ์ผู้ใช้ เพื่อกำหนดกฎการตรวจสอบ การตอบสนองของระบบ และรูปแบบการสื่อสาร">Collaborated with PO and BA to map all possible scenarios and define validation rules.</p>
+      <p class="p" data-en="In parallel, research was conducted on cryptocurrency platforms, banking applications, and payment services to understand familiar transaction patterns, UI conventions, and industry best practices. These insights helped create a more intuitive and reliable transaction experience." data-th="ควบคู่กันไป ได้ศึกษาแพลตฟอร์มคริปโต แอปธนาคาร และบริการชำระเงิน เพื่อเข้าใจรูปแบบธุรกรรมที่คุ้นเคย แนวทาง UI และแนวปฏิบัติที่ดีในอุตสาหกรรม อินไซต์เหล่านี้ช่วยสร้างประสบการณ์ธุรกรรมที่เข้าใจง่ายและน่าเชื่อถือยิ่งขึ้น">In parallel, benchmarked crypto, banking, and payment apps for familiar patterns and best practices.</p>
+      <div class="img-2" style="margin-top:26px">
+        <div>
+          <div class="frame frame-16 reveal" style="margin-top:0"><img src="assets/thb-research-scenarios.jpg" alt="Scenario mapping"><span class="ph-note">assets/thb-research-scenarios.jpg</span></div>
+          <p class="cap" data-en="Mapped potential deposit and withdrawal scenarios with PO and BA teams to define validation rules, system responses, and user communication for each transaction state." data-th="map สถานการณ์การฝาก-ถอนที่เป็นไปได้ร่วมกับทีม PO และ BA เพื่อกำหนดกฎการตรวจสอบ การตอบสนองของระบบ และการสื่อสารกับผู้ใช้ในแต่ละสถานะธุรกรรม">Mapped scenarios with PO and BA teams to define rules, responses, and communication.</p>
+        </div>
+        <div>
+          <div class="frame frame-16 reveal" style="margin-top:0"><img src="assets/thb-research-benchmark.jpg" alt="Benchmark research"><span class="ph-note">assets/thb-research-benchmark.jpg</span></div>
+          <p class="cap" data-en="Reviewed banking, payment, e-wallet, and cryptocurrency applications to identify familiar interaction patterns, UI conventions, and industry best practices." data-th="ศึกษาแอปธนาคาร การชำระเงิน e-wallet และคริปโต เพื่อหารูปแบบการโต้ตอบที่คุ้นเคย แนวทาง UI และแนวปฏิบัติที่ดีในอุตสาหกรรม">Reviewed banking, payment, e-wallet, and crypto apps for familiar patterns and conventions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY FINDINGS -->
+  <section class="band">
+    <div class="wrap">
+      <span class="label sec-label">(05) — <span data-en="Insights" data-th="อินไซต์">Insights</span></span>
+      <h2 class="sec" data-en="Key Findings & Insights" data-th="ข้อค้นพบและอินไซต์สำคัญ">Key Findings &amp; Insights</h2>
+      <div class="insights">
+        <div class="ins reveal"><div class="n">01</div><h4 data-en="Familiar Transaction Patterns Matter" data-th="รูปแบบธุรกรรมที่คุ้นเคยสำคัญ">Familiar Transaction Patterns Matter</h4><p data-en="Users are already familiar with transaction flows from banking and payment apps. Adopting familiar patterns reduces the learning curve and improves confidence during deposits and withdrawals." data-th="ผู้ใช้คุ้นเคยกับโฟลว์ธุรกรรมจากแอปธนาคารและการชำระเงินอยู่แล้ว การใช้รูปแบบที่คุ้นเคยช่วยลดการเรียนรู้และเพิ่มความมั่นใจในการฝาก-ถอน">Familiar patterns reduce the learning curve and improve confidence.</p></div>
+        <div class="ins reveal"><div class="n">02</div><h4 data-en="Important Information Is Often Overlooked" data-th="ข้อมูลสำคัญมักถูกมองข้าม">Important Information Is Often Overlooked</h4><p data-en="Transaction requirements, conditions, and instructions can be easily missed, especially when users focus on completing tasks quickly." data-th="เงื่อนไข ข้อกำหนด และคำแนะนำของธุรกรรมมักถูกมองข้ามได้ง่าย โดยเฉพาะเมื่อผู้ใช้เร่งทำงานให้เสร็จ">Requirements and instructions are easily missed when users rush.</p></div>
+        <div class="ins reveal"><div class="n">03</div><h4 data-en="Human Errors Lead to Support Requests" data-th="ความผิดพลาดของมนุษย์นำไปสู่การขอความช่วยเหลือ">Human Errors Lead to Support Requests</h4><p data-en="Incorrect deposits or withdrawals were a recurring issue reported to support. Clearer guidance and contextual information could help reduce these errors." data-th="การฝากหรือถอนผิดพลาดเป็นหนึ่งในปัญหาที่พบบ่อยที่แจ้งเข้าทีมซัพพอร์ต คำแนะนำและข้อมูลตามบริบทที่ชัดเจนช่วยลดข้อผิดพลาดเหล่านี้ได้">Incorrect transactions were a top support issue; clearer guidance helps.</p></div>
+        <div class="ins reveal"><div class="n">04</div><h4 data-en="Transaction Visibility Builds Trust" data-th="การมองเห็นสถานะธุรกรรมสร้างความไว้วางใจ">Transaction Visibility Builds Trust</h4><p data-en="Users need clear visibility into transaction status, processing steps, and expected waiting times to feel confident throughout the journey." data-th="ผู้ใช้ต้องการเห็นสถานะธุรกรรม ขั้นตอนการดำเนินการ และระยะเวลารอที่คาดการณ์ได้อย่างชัดเจน เพื่อความมั่นใจตลอดเส้นทาง">Clear status, steps, and timing keep users confident throughout.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESIGN SOLUTION -->
+  <section>
+    <div class="wrap">
+      <span class="label sec-label">(06) — <span data-en="Solution" data-th="โซลูชัน">Solution</span></span>
+      <h2 class="sec" data-en="Design Solution" data-th="แนวทางการออกแบบ">Design Solution</h2>
+      <p class="p" data-en="The solution was designed to create a familiar, secure, and error-resistant deposit and withdrawal experience. By combining user insights, business requirements, and operational constraints, the redesigned flows help users complete transactions more confidently while reducing confusion and support-related issues." data-th="โซลูชันถูกออกแบบให้เป็นประสบการณ์ฝาก-ถอนที่คุ้นเคย ปลอดภัย และป้องกันข้อผิดพลาด โดยผสานอินไซต์ผู้ใช้ ความต้องการทางธุรกิจ และข้อจำกัดด้านการปฏิบัติงาน โฟลว์ที่ออกแบบใหม่ช่วยให้ผู้ใช้ทำธุรกรรมได้อย่างมั่นใจ ลดความสับสนและปัญหาที่ต้องซัพพอร์ต">A familiar, secure, and error-resistant experience combining insights, business needs, and constraints.</p>
+      <p class="p" data-en="Beyond the primary transaction journey, the experience was designed to support a wide range of operational, compliance, and security scenarios — including KYC requirements, account restrictions, system maintenance, risk reviews, security verification, and transaction error handling — so users receive clear guidance regardless of their transaction status or account condition." data-th="นอกเหนือจากเส้นทางธุรกรรมหลัก ประสบการณ์ยังถูกออกแบบให้รองรับสถานการณ์ด้านการปฏิบัติงาน การกำกับดูแล และความปลอดภัยหลากหลายรูปแบบ เช่น การยืนยันตัวตน (KYC) การจำกัดบัญชี การปิดปรับปรุงระบบ การตรวจสอบความเสี่ยง การยืนยันความปลอดภัย และการจัดการข้อผิดพลาด เพื่อให้ผู้ใช้ได้รับคำแนะนำที่เหมาะสมไม่ว่าจะอยู่ในสถานะธุรกรรมหรือสภาพบัญชีใด">Also supports operational, compliance, and security scenarios — KYC, restrictions, maintenance, risk reviews, and error handling.</p>
+      <div class="frame reveal"><img src="assets/thb-flowchart.jpg" alt="Flow chart & UI mapping"><span class="ph-note">assets/thb-flowchart.jpg</span></div>
+      <p class="cap" data-en="Flow chart and UI mapping were created to visualize the end-to-end transaction journey, align business requirements, and ensure consistency between user flows and interface design — also identifying dependencies, edge cases, and opportunities to reduce user errors." data-th="จัดทำ flow chart และ UI mapping เพื่อเห็นภาพเส้นทางธุรกรรมแบบครบวงจร จัดแนวความต้องการทางธุรกิจ และรักษาความสอดคล้องระหว่าง user flow กับการออกแบบอินเทอร์เฟซ พร้อมช่วยระบุความเชื่อมโยง เคสปลายทาง และโอกาสลดข้อผิดพลาด">Flow chart & UI mapping to visualize the journey and reduce errors.</p>
+      <div class="img-3" style="margin-top:26px">
+        <div>
+          <div class="frame reveal" style="margin-top:0"><img src="assets/thb-components.jpg" alt="Reusable components"><span class="ph-note">assets/thb-components.jpg</span></div>
+          <p class="cap" data-en="Reusable components with multiple states and variations for consistency and design efficiency." data-th="คอมโพเนนต์ที่นำกลับมาใช้ซ้ำได้ พร้อมหลายสถานะ เพื่อความสอดคล้องและประสิทธิภาพในการออกแบบ">Reusable components with multiple states for consistency and efficiency.</p>
+        </div>
+        <div>
+          <div class="frame reveal" style="margin-top:0"><img src="assets/thb-edgecases.jpg" alt="Edge cases"><span class="ph-note">assets/thb-edgecases.jpg</span></div>
+          <p class="cap" data-en="Edge cases designed to support operational, compliance, and security requirements throughout the journey." data-th="ออกแบบเคสปลายทางเพื่อรองรับข้อกำหนดด้านการปฏิบัติงาน การกำกับดูแล และความปลอดภัยตลอดเส้นทางธุรกรรม">Edge cases for operational, compliance, and security requirements.</p>
+        </div>
+        <div>
+          <div class="frame reveal" style="margin-top:0"><img src="assets/thb-abtest.jpg" alt="A/B testing"><span class="ph-note">assets/thb-abtest.jpg</span></div>
+          <p class="cap" data-en="A/B testing to compare design approaches and validate key design decisions." data-th="ทำ A/B testing เพื่อเปรียบเทียบแนวทางออกแบบและตรวจสอบการตัดสินใจสำคัญ">A/B testing to compare approaches and validate decisions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL SOLUTION -->
+  <section class="band">
+    <div class="wrap">
+      <span class="label sec-label">(07) — <span data-en="Final Design" data-th="งานออกแบบสุดท้าย">Final Design</span></span>
+      <h2 class="sec" data-en="Final Solution & Design" data-th="โซลูชันและงานออกแบบสุดท้าย">Final Solution &amp; Design</h2>
+      <p class="lead" data-en="Redesigned the THB Deposit and Withdrawal experience with a focus on transaction clarity, error prevention, and user confidence. The solution introduces a structured transaction-state system, contextual guidance, and consistent interaction patterns to help users complete financial transactions more accurately and efficiently." data-th="ออกแบบประสบการณ์ฝาก-ถอนเงินบาทใหม่ โดยเน้นความชัดเจนของธุรกรรม การป้องกันข้อผิดพลาด และความมั่นใจของผู้ใช้ โซลูชันนำเสนอระบบสถานะธุรกรรมที่มีโครงสร้าง คำแนะนำตามบริบท และรูปแบบการโต้ตอบที่สอดคล้องกัน ช่วยให้ผู้ใช้ทำธุรกรรมได้แม่นยำและมีประสิทธิภาพยิ่งขึ้น">Redesigned with a focus on clarity, error prevention, and user confidence.</p>
+      <div class="stack">
+        <div class="frame reveal"><img src="assets/thb-final-1.jpg" alt="Final design 1"><span class="ph-note">assets/thb-final-1.jpg</span></div>
+        <div class="frame reveal"><img src="assets/thb-final-2.jpg" alt="Final design 2"><span class="ph-note">assets/thb-final-2.jpg</span></div>
+        <div class="frame reveal"><img src="assets/thb-final-3.jpg" alt="Final design 3"><span class="ph-note">assets/thb-final-3.jpg</span></div>
+      </div>
+      <p class="cap" data-en="Designed and validated both Light and Dark themes to ensure accessibility, visual consistency, and usability across different user preferences and environments — while maintaining clear transaction visibility and information hierarchy." data-th="ออกแบบและตรวจสอบทั้งธีมสว่างและธีมมืด เพื่อการเข้าถึง ความสอดคล้องเชิงภาพ และการใช้งานได้ในทุกความชอบและสภาพแวดล้อม พร้อมคงความชัดเจนของธุรกรรมและลำดับชั้นข้อมูล">Designed and validated both Light and Dark themes for accessibility and consistency.</p>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section>
+    <div class="wrap">
+      <span class="label sec-label">(08) — <span data-en="Impact" data-th="ผลลัพธ์">Impact</span></span>
+      <h2 class="sec" data-en="Impact & Validation" data-th="ผลลัพธ์และการตรวจสอบ">Impact &amp; Validation</h2>
+      <p class="p" data-en="To evaluate the effectiveness of the redesigned experience, the Experience Design team conducted usability testing before and after launch during Bitkub Meetup 2025 and Bitkub Summit 2025." data-th="เพื่อประเมินประสิทธิภาพของประสบการณ์ที่ออกแบบใหม่ ทีม Experience Design ได้ทำ usability testing ทั้งก่อนและหลังเปิดตัว ในงาน Bitkub Meetup 2025 และ Bitkub Summit 2025">Usability testing before and after launch at Bitkub Meetup 2025 and Bitkub Summit 2025.</p>
+      <p class="p" data-en="The study covered several key features across the platform, including the redesigned THB Deposit and Withdrawal experience presented in this case study. Insights from user interviews and usability testing were used to validate design decisions and measure the impact of the redesign." data-th="การศึกษาครอบคลุมหลายฟีเจอร์สำคัญบนแพลตฟอร์ม รวมถึงประสบการณ์ฝาก-ถอนเงินบาทที่นำเสนอในเคสนี้ อินไซต์จากการสัมภาษณ์และทดสอบการใช้งานถูกนำมาใช้ตรวจสอบการตัดสินใจออกแบบและวัดผลกระทบ">Covered several key features, using interviews and testing to validate decisions and measure impact.</p>
+
+      <div class="img-2" style="margin-top:34px">
+      <div class="test-block" style="margin-top:0">
+        <div class="frame frame-sq reveal" style="margin-top:0"><img src="assets/thb-testing-pre.jpg" alt="Pre-production testing session"><span class="ph-note">assets/thb-testing-pre.jpg</span></div>
+        <h3 style="margin-top:20px" data-en="Pre-production Testing" data-th="ทดสอบก่อนเปิดตัว">Pre-production Testing</h3>
+        <div class="when">Bitkub Meetup 2025</div>
+        <p class="p" data-en="Participated in defining research questions, test scenarios, and usability testing activities using Maze during Bitkub Meetup 2025. The objective was to validate design assumptions, identify usability issues, and gather user feedback before product release." data-th="มีส่วนร่วมกำหนดคำถามวิจัย สถานการณ์ทดสอบ และกิจกรรม usability testing ด้วย Maze ในงาน Bitkub Meetup 2025 โดยมีเป้าหมายเพื่อตรวจสอบสมมติฐานการออกแบบ ค้นหาปัญหาการใช้งาน และเก็บเสียงตอบรับก่อนปล่อยผลิตภัณฑ์">Defined research questions and ran usability testing with Maze to validate assumptions before release.</p>
+        <p class="p" data-en="Through user interviews and usability testing with 71 participants, the team gained valuable insights into user behavior, navigation patterns, and transaction-related pain points. These findings helped refine the overall experience before launch." data-th="ผ่านการสัมภาษณ์และทดสอบการใช้งานกับผู้เข้าร่วม 71 คน ทีมได้อินไซต์เกี่ยวกับพฤติกรรมผู้ใช้ รูปแบบการนำทาง และจุดติดขัดของธุรกรรม ช่วยปรับปรุงประสบการณ์โดยรวมก่อนเปิดตัว">With 71 participants, gained insights into behavior, navigation, and pain points to refine the experience.</p>
+        <span class="results-label" data-en="Results" data-th="ผลลัพธ์">Results</span>
+        <div class="mini-stats mini-3">
+          <div class="m"><b>80.0%</b><span data-en="Customer Satisfaction (CSAT)" data-th="ความพึงพอใจ (CSAT)">Customer Satisfaction (CSAT)</span></div>
+          <div class="m"><b>68.2%</b><span data-en="System Usability Scale (SUS)" data-th="System Usability Scale (SUS)">System Usability Scale (SUS)</span></div>
+          <div class="m"><b>80.83%</b><span data-en="Task Success Rate" data-th="อัตราทำงานสำเร็จ">Task Success Rate</span></div>
+        </div>
+      </div>
+
+      <div class="test-block" style="margin-top:0">
+        <div class="frame frame-sq reveal" style="margin-top:0"><img src="assets/thb-testing-post.jpg" alt="Post-production testing session"><span class="ph-note">assets/thb-testing-post.jpg</span></div>
+        <h3 style="margin-top:20px" data-en="Post-production Testing" data-th="ทดสอบหลังเปิดตัว">Post-production Testing</h3>
+        <div class="when">Bitkub Summit 2025</div>
+        <p class="p" data-en="Following the launch of the new application experience, additional user interviews and usability testing sessions were conducted during Bitkub Summit 2025. The objective was to evaluate usability in a production environment and validate improvements made throughout the design and development process." data-th="หลังเปิดตัวประสบการณ์แอปใหม่ ได้จัดสัมภาษณ์และทดสอบการใช้งานเพิ่มเติมในงาน Bitkub Summit 2025 เพื่อประเมินการใช้งานในสภาพแวดล้อมจริงและตรวจสอบการปรับปรุงตลอดกระบวนการออกแบบและพัฒนา">Additional interviews and testing at Bitkub Summit 2025 to evaluate usability in production.</p>
+        <p class="p" data-en="Feedback collected from 170 participants helped confirm the effectiveness of the redesigned experience and identified opportunities for future enhancements." data-th="เสียงตอบรับจากผู้เข้าร่วม 170 คน ช่วยยืนยันประสิทธิภาพของประสบการณ์ที่ออกแบบใหม่ และชี้โอกาสในการพัฒนาต่อในอนาคต">Feedback from 170 participants confirmed effectiveness and surfaced future opportunities.</p>
+        <span class="results-label" data-en="Results" data-th="ผลลัพธ์">Results</span>
+        <div class="mini-stats mini-3">
+          <div class="m"><b>82.9%</b><span data-en="Customer Satisfaction (CSAT)" data-th="ความพึงพอใจ (CSAT)">Customer Satisfaction (CSAT)</span></div>
+          <div class="m"><b>81.2%</b><span data-en="System Usability Scale (SUS)" data-th="System Usability Scale (SUS)">System Usability Scale (SUS)</span></div>
+          <div class="m"><b>81.6%</b><span data-en="Customer Effort Score (CES)" data-th="Customer Effort Score (CES)">Customer Effort Score (CES)</span></div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUTCOMES -->
+  <section class="band">
+    <div class="wrap">
+      <span class="label sec-label">(09) — <span data-en="Reflection" data-th="บทสรุป">Reflection</span></span>
+      <h2 class="sec" data-en="Key Outcomes & Reflection" data-th="ผลลัพธ์สำคัญและบทสะท้อน">Key Outcomes &amp; Reflection</h2>
+      <p class="p" data-en="The redesigned experience demonstrated measurable improvements in usability and customer satisfaction. Most notably, the System Usability Scale (SUS) increased from 68.2 to 81.2, reflecting a significantly more intuitive, efficient, and user-friendly transaction experience." data-th="ประสบการณ์ที่ออกแบบใหม่แสดงให้เห็นการพัฒนาที่วัดผลได้ทั้งด้านการใช้งานและความพึงพอใจของลูกค้า ที่โดดเด่นคือ System Usability Scale (SUS) เพิ่มจาก 68.2 เป็น 81.2 สะท้อนประสบการณ์ธุรกรรมที่เข้าใจง่าย มีประสิทธิภาพ และเป็นมิตรกับผู้ใช้มากขึ้นอย่างมีนัยสำคัญ">SUS rose from 68.2 to 81.2 — a significantly more intuitive and user-friendly experience.</p>
+      <p class="p" data-en="Great user experiences are not defined by visual design alone, but by how effectively they help users achieve their goals. In financial products, clarity, trust, and error prevention are often just as important as aesthetics in creating a reliable and seamless transaction experience." data-th="ประสบการณ์ผู้ใช้ที่ดีไม่ได้วัดจากงานออกแบบเชิงภาพเพียงอย่างเดียว แต่วัดจากการช่วยให้ผู้ใช้บรรลุเป้าหมายได้อย่างมีประสิทธิภาพ ในผลิตภัณฑ์การเงิน ความชัดเจน ความไว้วางใจ และการป้องกันข้อผิดพลาด มักสำคัญไม่แพ้ความสวยงามในการสร้างประสบการณ์ธุรกรรมที่เชื่อถือได้และราบรื่น">Great UX is defined by helping users reach goals — in fintech, clarity and trust matter as much as aesthetics.</p>
+      <div class="frame reveal"><img src="assets/thb-outcomes.jpg" alt="Key outcomes"><span class="ph-note">assets/thb-outcomes.jpg</span></div>
+    </div>
+  </section>
+
+  <!-- MORE PROJECTS -->
+  <section style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <span class="label sec-label" data-en="More Projects" data-th="ผลงานอื่น ๆ">More Projects</span>
+      <div class="more-grid">
+        <a class="mcard" href="case-bitkub-privilege.html"><div class="mc-cover"><img src="assets/work-privilege.jpg" alt="Bitkub Privilege"></div><div class="mc-body"><div class="my">2025</div><div class="mt">Bitkub Privilege</div><div class="mm">Responsive Web / Bitkub Online Co., Ltd.</div><div class="md" data-en="End-to-end UX/UI for a membership & rewards platform with clear tier progression and benefits." data-th="งานออกแบบ UX/UI ครบวงจรของแพลตฟอร์มสมาชิกและรางวัล พร้อมการไต่ระดับและสิทธิประโยชน์ที่ชัดเจน">End-to-end UX/UI for a membership & rewards platform.</div></div></a>
+        <a class="mcard" href="case-bitkub-saver.html"><div class="mc-cover"><img src="assets/work-saver.jpg" alt="Bitkub Saver"></div><div class="mc-body"><div class="my">2024</div><div class="mt">Bitkub Saver</div><div class="mm">Responsive Web / Bitkub Online Co., Ltd.</div><div class="md" data-en="End-to-end UX/UI for a responsive subscription platform to explore, compare, and subscribe to fee-saving packages." data-th="งานออกแบบ UX/UI ครบวงจรของแพลตฟอร์มสมัครสมาชิกแบบ responsive สำหรับสำรวจ เปรียบเทียบ และสมัครแพ็กเกจประหยัดค่าธรรมเนียม">End-to-end UX/UI for a responsive subscription platform.</div></div></a>
+        <a class="mcard" href="work.html"><div class="mc-cover"><img src="assets/work-sompo.jpg" alt="Sompo Car Insurance"></div><div class="mc-body"><div class="my">2023</div><div class="mt">Sompo Car Insurance</div><div class="mm">Responsive Web / Sompo Insurance</div><div class="md" data-en="End-to-end UX/UI of SOMPO TAMJAI, an online car insurance platform with customizable coverage and payment plans." data-th="งานออกแบบ UX/UI ครบวงจรของ SOMPO TAMJAI แพลตฟอร์มประกันรถยนต์ออนไลน์ที่ปรับความคุ้มครองและแผนการชำระเงินได้">End-to-end UX/UI of SOMPO TAMJAI online car insurance.</div></div></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Pongsakorn Kerdking</span>
+    <a href="work.html" data-en="All UX/UI work →" data-th="ผลงาน UX/UI ทั้งหมด →">All UX/UI work →</a>
+    <a href="index.html" data-en="Back to home ↑" data-th="กลับหน้าแรก ↑">Back to home ↑</a>
+  </div>
+</footer>
+
+<script>
+  function setLang(lang){
+    document.documentElement.lang=lang;
+    document.querySelectorAll("[data-en]").forEach(function(el){
+      var v=el.getAttribute("data-"+lang); if(v!==null) el.textContent=v;
+    });
+    document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("active",b.dataset.lang===lang);});
+    try{localStorage.setItem("lang",lang);}catch(e){}
+  }
+  var saved="en"; try{saved=localStorage.getItem("lang")||"en";}catch(e){}
+  setLang(saved);
+  (function(){
+    var sel=".chero .back,.chero .tagline,.chero h1,.lead,.p,.sec-label,h2.sec,.role-badge,.ov-meta,.ticks,.process,.frame,.ins,.cap,.results-label,.mini-stats,.more-grid,.test-block .when,.test-block h3";
+    var els=[].slice.call(document.querySelectorAll(sel));
+    els.forEach(function(e){e.classList.add("reveal");});
+    if(!("IntersectionObserver" in window)||(window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches)){els.forEach(function(e){e.classList.add("in");});return;}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:0.04,rootMargin:"0px 0px -4% 0px"});
+    els.forEach(function(e){io.observe(e);});
+    setTimeout(function(){els.forEach(function(e){e.classList.add("in");});},1800);
+  })();
+</script>
+<script>
+  (function(){
+    var fine=window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+    if(!fine) return;
+    var dot=document.getElementById("cursorDot"), ring=document.getElementById("cursorRing");
+    if(!dot||!ring) return;
+    var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+    document.body.classList.add("cursor-ready");
+    addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY;dot.style.left=mx+"px";dot.style.top=my+"px";});
+    (function loop(){rx+=(mx-rx)*0.18;ry+=(my-ry)*0.18;ring.style.left=rx+"px";ring.style.top=ry+"px";requestAnimationFrame(loop);})();
+    document.querySelectorAll("a,button,.card,.mcard,.lang button,.scroll-cue").forEach(function(el){el.addEventListener("mouseenter",function(){document.body.classList.add("cursor-hover");});el.addEventListener("mouseleave",function(){document.body.classList.remove("cursor-hover");});});
+    addEventListener("mouseout",function(e){if(!e.relatedTarget){dot.style.opacity=0;ring.style.opacity=0;}});
+    addEventListener("mouseover",function(){dot.style.opacity="";ring.style.opacity="";});
+  })();
+</script>
+</body>
+</html>

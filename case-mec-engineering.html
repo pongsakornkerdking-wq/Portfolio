@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEC Engineering Website — Case Study — Pongsakorn Kerdking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0A0C12;--surface:#12141C;--surface-2:#0E1017;--ink:#EDEFF5;--muted:#9298AB;--line:#242A38;--accent:#2979FF;--accent-soft:#5C9CFF;--max:1240px;--ease:cubic-bezier(.22,.61,.36,1)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Inter","Noto Sans Thai",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  html[lang="th"] body{font-size-adjust:.55}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 40px;position:relative;z-index:1}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-weight:700;line-height:1.12;letter-spacing:-.02em}
+  .label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-soft)}
+  html[lang="th"] .label{letter-spacing:.04em}
+  .sglow{position:absolute;z-index:0;pointer-events:none;border-radius:50%;filter:blur(48px);
+    background:radial-gradient(circle at 60% 40%,rgba(41,121,255,.32),rgba(41,121,255,.10) 42%,rgba(41,121,255,0) 74%)}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(10,12,18,.72);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:var(--max);margin:0 auto;padding:0 40px}
+  .brand{font-size:18px;font-weight:800;letter-spacing:-.02em}
+  .brand sup{color:var(--accent-soft);font-size:10px}
+  .nav-right{display:flex;align-items:center;gap:24px}
+  .nav-links{display:flex;gap:24px}
+  .nav-links a{position:relative;font-size:14px;color:var(--muted);transition:color .2s var(--ease)}
+  .nav-links a:hover{color:var(--accent-soft)}
+  .nav-links a.active{color:var(--ink)}
+  .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--accent)}
+  .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+  .lang button{border:0;background:transparent;color:var(--muted);padding:5px 11px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;transition:.2s var(--ease)}
+  .lang button.active{background:var(--accent);color:#fff}
+  .nav-cta{display:flex;align-items:stretch;gap:8px}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:inherit;font-size:13px;font-weight:600;line-height:1;border:1px solid var(--accent);color:var(--accent-soft);background:transparent;border-radius:999px;padding:0 18px;height:38px;transition:.2s var(--ease)}
+  .pill:hover{background:var(--accent);color:#fff}
+  .pill svg{width:15px;height:15px}
+  .pill-ghost{border-color:var(--line);color:#fff}
+  .pill-ghost:hover{background:transparent;border-color:#fff;color:#fff}
+  .pill-primary{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 8px 22px -10px rgba(41,121,255,.85)}
+  .pill-primary:hover{background:var(--accent-soft);border-color:var(--accent-soft);color:#fff}
+
+  section{padding:74px 0;position:relative}
+  .band{background:var(--surface-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-label{display:block;margin-bottom:14px}
+  h2.sec{font-size:clamp(26px,4vw,40px);margin-bottom:22px}
+  .lead{color:var(--muted);font-size:17px;max-width:74ch}
+  .lead + .lead{margin-top:16px}
+  .p{color:var(--muted);font-size:16px;max-width:74ch}
+  .p + .p{margin-top:14px}
+
+  /* Hero */
+  .chero{padding:120px 0 30px;position:relative}
+  .back{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:24px;transition:color .2s var(--ease)}
+  .back:hover{color:var(--accent-soft)}
+  .chero .tagline{font-size:13px;font-weight:600;color:var(--accent-soft);letter-spacing:.02em;margin-bottom:14px}
+  .chero h1{font-size:clamp(34px,6vw,66px);font-weight:800;letter-spacing:-.03em;margin-bottom:20px}
+
+  /* Image frame + placeholder */
+  .frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);position:relative;margin-top:26px}
+  .frame img{display:block;width:100%;height:auto}
+  /* fixed-ratio frames */
+  .frame-sq{aspect-ratio:1/1}
+  .frame-34{aspect-ratio:3/4}
+  .frame-wide{aspect-ratio:1500/760}
+  .img-3 .frame{aspect-ratio:4/3}
+  .frame-fill{height:100%}
+  .frame-16{aspect-ratio:16/10}
+  .frame-sq img,.frame-34 img,.frame-wide img,.frame-16 img,.img-3 .frame img,.frame-fill img{width:100%;height:100%;object-fit:cover}
+  .cap{font-size:13px;color:var(--muted);margin-top:12px;max-width:80ch}
+  .ph-note{position:absolute;left:12px;bottom:12px;z-index:2;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-soft);background:rgba(10,12,18,.62);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+
+  /* Overview meta */
+  .role-badge{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:6px 15px;margin-bottom:20px}
+  .ov-meta{display:flex;flex-direction:column;gap:11px;margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+  .ov-meta > div{display:flex;gap:14px;align-items:baseline}
+  .ov-meta .k{flex:0 0 108px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .ov-meta .v{font-size:14px;font-weight:600}
+  /* side-by-side helpers */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .img-2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .img-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .img-2 .cap,.img-3 .cap{margin-top:10px}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+  .col h3{font-size:20px;margin-bottom:14px}
+  .ticks{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .ticks li{position:relative;padding-left:24px;color:var(--muted);font-size:15px}
+  .ticks li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+
+  /* Process */
+  .process{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:6px}
+  .step{text-align:center;position:relative}
+  .step .ic{position:relative;width:64px;height:64px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;
+    background:radial-gradient(circle at 40% 35%,rgba(41,121,255,.28),rgba(41,121,255,.05));border:1px solid var(--accent)}
+  .step .ic .sn{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--surface-2)}
+  .step .st{font-size:14px;font-weight:700}
+  .step .sd{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.4}
+  .step:not(:last-child)::after{content:"→";position:absolute;top:21px;right:-8px;color:var(--accent-soft);font-size:18px;font-weight:800;line-height:1}
+
+  /* Insights */
+  .insights{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:8px}
+  .ins{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 22px}
+  .ins .n{font-size:13px;font-weight:700;color:var(--accent-soft);margin-bottom:10px}
+  .ins h4{font-size:17px;font-weight:600;margin-bottom:8px}
+  .ins p{font-size:14px;color:var(--muted)}
+
+  .stack{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+  .stack .frame{margin-top:20px}
+
+  /* Testing blocks */
+  .test-block{margin-top:34px}
+  .test-block h3{font-size:20px;margin-bottom:6px}
+  .test-block .when{font-size:13px;color:var(--accent-soft);font-weight:600;margin-bottom:14px}
+  .results-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 10px;display:block}
+  .mini-stats{display:flex;gap:14px;flex-wrap:wrap}
+  .mini-stats.mini-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .mini-stats .m{border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-width:0}
+  .mini-stats .m b{display:block;font-size:23px;font-weight:800;color:#2ecc71;line-height:1}
+  .mini-stats .m span{font-size:11.5px;color:var(--muted);margin-top:6px;display:block;line-height:1.35}
+
+  /* More projects */
+  .more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:26px}
+  .mcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.28s var(--ease)}
+  .mcard:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 20px 44px -26px rgba(41,121,255,.7)}
+  .mcard .mc-cover{aspect-ratio:4/3;overflow:hidden}
+  .mcard .mc-cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+  .mcard:hover .mc-cover img{transform:scale(1.05)}
+  .mcard .mc-body{padding:16px 18px 20px}
+  .mcard .mc-body .my{font-size:12px;color:var(--accent-soft);font-weight:600}
+  .mcard .mc-body .mt{font-size:16px;font-weight:600;margin:4px 0 2px}
+  .mcard .mc-body .mm{font-size:12px;color:var(--muted)}
+  .mcard .mc-body .md{font-size:13px;color:var(--muted);margin-top:8px}
+
+  footer{border-top:1px solid var(--line);padding:26px 0}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+  .foot a{transition:color .2s var(--ease)}
+  .foot a:hover{color:var(--accent-soft)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  @media(max-width:900px){
+    .wrap,.nav{padding-left:22px;padding-right:22px}.nav-links{display:none}
+    .split,.img-2,.img-3,.two-col{grid-template-columns:1fr;gap:24px}
+    .insights,.more-grid{grid-template-columns:1fr;gap:16px}
+    .frame-fill{height:auto;aspect-ratio:16/10}
+    /* Process → vertical, numbered, downward arrows */
+    .process{grid-template-columns:1fr;gap:0}
+    .step{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;column-gap:16px;text-align:left;padding:12px 0 24px}
+    .step .ic{grid-row:1/3;grid-column:1;align-self:center;margin:0}
+    .step .st{grid-column:2;align-self:end}
+    .step .sd{grid-column:2}
+    .step:not(:last-child)::after{content:"↓";top:auto;bottom:2px;left:28px;right:auto;transform:translateX(-50%);font-size:15px}
+  }
+  @media(min-width:901px) and (max-width:1100px){.process{grid-template-columns:repeat(4,1fr);row-gap:34px}.step:not(:last-child)::after{display:none}}
+  @media(min-width:1101px){.process.cols6{grid-template-columns:repeat(6,1fr)}}
+  @media(min-width:901px){.insights.cols3{grid-template-columns:repeat(3,1fr)}}
+
+  /* Custom animated cursor (desktop pointer only) */
+  .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+  .cursor-dot{width:7px;height:7px;background:var(--accent);transition:opacity .3s,width .18s var(--ease),height .18s var(--ease)}
+  .cursor-ring{width:34px;height:34px;border:1.6px solid var(--accent-soft);transition:opacity .3s,width .22s var(--ease),height .22s var(--ease),background .22s var(--ease),border-color .22s var(--ease)}
+  body.cursor-ready .cursor-dot,body.cursor-ready .cursor-ring{opacity:1}
+  body.cursor-hover .cursor-ring{width:56px;height:56px;background:rgba(41,121,255,.14);border-color:var(--accent)}
+  body.cursor-hover .cursor-dot{width:0;height:0}
+  @media (hover:hover) and (pointer:fine){body.cursor-ready,body.cursor-ready a,body.cursor-ready button,body.cursor-ready .card,body.cursor-ready .mcard,body.cursor-ready .lang button,body.cursor-ready .scroll-cue{cursor:none}}
+  @media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+  /* spacing fixes */
+  .col .p + .ticks{margin-top:18px}
+  .lead + .insights{margin-top:26px}
+  /* subscription flow (02) */
+  .flow-green{--g:var(--accent);--g-soft:var(--accent-soft)}
+  .flow-panel{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:var(--surface-2);padding:42px 30px}
+  .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:start}
+  .flow-step{text-align:center;padding:0 12px}
+  .flow-ic{width:88px;height:88px;margin:0 auto 16px;border-radius:50%;border:2px solid var(--g);display:flex;align-items:center;justify-content:center;font-size:38px;line-height:1;
+    background:radial-gradient(circle at 50% 38%,rgba(41,121,255,.16),rgba(41,121,255,0) 70%)}
+  .flow-step h4{font-size:15px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:9px}
+  html[lang="th"] .flow-step h4{letter-spacing:.02em}
+  .flow-step p{font-size:13.5px;color:var(--muted);max-width:26ch;margin:0 auto}
+  .flow-arrow{align-self:start;height:88px;display:flex;align-items:center;justify-content:center;color:var(--g-soft)}
+  .flow-arrow svg{width:34px;height:20px}
+  .manage-note{margin-top:34px;padding-top:30px;border-top:1px solid var(--line);display:flex;align-items:center;gap:18px}
+  .manage-note .mn-ic{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:rgba(41,121,255,.1);border:1px solid var(--g);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--g-soft)}
+  .manage-note p{font-size:14.5px;color:var(--muted);margin:0;line-height:1.6}
+  .manage-note strong{color:var(--g-soft);font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-right:8px}
+  @media(max-width:760px){.flow{grid-template-columns:1fr;gap:6px}.flow-arrow{margin:6px auto;transform:rotate(90deg)}.flow-step{padding:16px 0}.flow-panel{padding:36px 20px}.manage-note{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand">Pongsakorn<sup>®</sup></a>
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="index.html" data-en="Home" data-th="หน้าแรก">Home</a>
+        <a href="work.html" class="active" data-en="UX/UI" data-th="UX/UI">UX/UI</a>
+        <a href="graphics.html" data-en="Graphics" data-th="งานกราฟิก">Graphics</a>
+        <a href="index.html#experience" data-en="Experience" data-th="ประสบการณ์">Experience</a>
+        <a href="index.html#about" data-en="About" data-th="เกี่ยวกับ">About</a>
+      </nav>
+      <div class="lang"><button data-lang="en" class="active" onclick="setLang('en')">EN</button><button data-lang="th" onclick="setLang('th')">TH</button></div>
+      <div class="nav-cta">
+        <a href="https://drive.google.com/file/d/1Tb0K4JQUInpyHcEoQNanhcq2Axi8YFrU/view?usp=sharing" target="_blank" rel="noopener" class="pill pill-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg><span data-en="Resume" data-th="เรซูเม่">Resume</span></a>
+        <a href="index.html#contact" class="pill pill-primary" data-en="Contact Me" data-th="ติดต่อฉัน">Contact Me</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<main>
+  <!-- HERO -->
+  <section class="chero">
+    <div class="sglow" style="right:-6%;top:-4%;width:620px;height:620px"></div>
+    <div class="wrap">
+      <a href="work.html" class="back">← <span data-en="Back to UX/UI work" data-th="กลับไปหน้าผลงาน UX/UI">Back to UX/UI work</span></a>
+      <div class="tagline">Responsive Website / M.E.C. Engineering / 2024</div>
+      <h1>MEC Engineering <span style="color:var(--accent-soft)">Website</span></h1>
+      <p class="lead" data-en="A corporate website revamp that redefined MEC's digital presence to align with its evolving brand identity — building credibility with B2B clients by showcasing the company's vision, project portfolio, and business strengths through a modern, responsive experience." data-th="งานปรับปรุงเว็บไซต์องค์กรที่นิยามการมีตัวตนบนดิจิทัลของ MEC ใหม่ ให้สอดคล้องกับอัตลักษณ์แบรนด์ที่พัฒนาไป สร้างความน่าเชื่อถือกับลูกค้า B2B ด้วยการนำเสนอวิสัยทัศน์ พอร์ตโปรเจกต์ และจุดแข็งทางธุรกิจ ผ่านประสบการณ์ที่ทันสมัยและ responsive">A corporate website revamp building B2B credibility through a modern, responsive experience.</p>
+      <div class="frame reveal"><img src="assets/mec-hero.jpg" alt="MEC Engineering Website — hero"><span class="ph-note">assets/mec-hero.jpg</span></div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="band">
+    <div class="wrap">
+      <span class="label sec-label">(01) — <span data-en="Overview" data-th="ภาพรวม">Overview</span></span>
+      <div class="split" style="align-items:stretch">
+        <div>
+          <span class="role-badge" data-en="Role: UX/UI Designer" data-th="บทบาท: UX/UI Designer">Role: UX/UI Designer</span>
+          <p class="p" data-en="Led the end-to-end UX/UI design process independently — from gathering stakeholder requirements to designing user flows, wireframes, UI, and interactive prototypes for client presentations." data-th="รับผิดชอบงานออกแบบ UX/UI แบบครบวงจรด้วยตนเอง ตั้งแต่การรวบรวมความต้องการของผู้มีส่วนได้ส่วนเสีย ไปจนถึงการออกแบบ user flow, wireframe, UI และ interactive prototype สำหรับนำเสนอลูกค้า">Owned the end-to-end UX/UI process — from requirements to flows, wireframes, UI, and prototypes.</p>
+          <p class="p" data-en="Collaborated closely with the client's branding team and developers throughout the project, incorporating feedback and iterating on the design to align business objectives, brand direction, and technical feasibility." data-th="ทำงานใกล้ชิดกับทีม branding ของลูกค้าและนักพัฒนาตลอดโปรเจกต์ นำฟีดแบ็กมาปรับปรุงงานอย่างต่อเนื่อง เพื่อจัดแนวเป้าหมายธุรกิจ ทิศทางแบรนด์ และความเป็นไปได้ทางเทคนิค">Worked closely with the branding team and developers to align business, brand, and technical feasibility.</p>
+          <div class="ov-meta">
+            <div><div class="k" data-en="Platform" data-th="แพลตฟอร์ม">Platform</div><div class="v" data-en="Responsive Website" data-th="เว็บไซต์ Responsive">Responsive Website</div></div>
+            <div><div class="k" data-en="Duration" data-th="ระยะเวลา">Duration</div><div class="v" data-en="1.5 – 2 Months" data-th="1.5 – 2 เดือน">1.5 – 2 Months</div></div>
+            <div><div class="k" data-en="Team" data-th="ทีม">Team</div><div class="v" data-en="UX/UI Design (Me), Developers" data-th="UX/UI Design (ผม), นักพัฒนา">UX/UI Design (Me), Developers</div></div>
+            <div><div class="k" data-en="Responsibilities" data-th="ความรับผิดชอบ">Responsibilities</div><div class="v">End-to-end, Requirement Gathering, User Flow, Information Architecture, Wireframing, UI Design, Interactive Prototype, Responsive Design, Stakeholder Presentation</div></div>
+          </div>
+        </div>
+        <div class="frame frame-fill reveal" style="margin-top:0"><img src="assets/mec-overview.jpg" alt="MEC overview"><span class="ph-note">assets/mec-overview.jpg</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BACKGROUND -->
+  <section>
+    <div class="wrap">
+      <span class="label sec-label">(02) — <span data-en="Background" data-th="ที่มา">Background</span></span>
+      <h2 class="sec" data-en="Project Background" data-th="ที่มาของโปรเจกต์">Project Background</h2>
+      <p class="p" data-en="The website revamp was more than a visual redesign. It aimed to establish a stronger corporate presence by reflecting MEC's evolving brand identity, while communicating the company's expertise, long-term vision, and credibility to B2B clients and stakeholders." data-th="งานปรับปรุงเว็บไซต์นี้เป็นมากกว่าการออกแบบใหม่เชิงภาพ แต่มุ่งสร้างการมีตัวตนขององค์กรที่แข็งแรงขึ้น สะท้อนอัตลักษณ์แบรนด์ของ MEC ที่พัฒนาไป พร้อมสื่อสารความเชี่ยวชาญ วิสัยทัศน์ระยะยาว และความน่าเชื่อถือให้กับลูกค้าและผู้มีส่วนได้ส่วนเสีย B2B">More than a visual redesign — establishing a stronger corporate presence and communicating expertise and credibility.</p>
+      <div class="frame frame-wide reveal"><img src="assets/mec-before.jpg" alt="Original MEC website before redesign"><span class="ph-note">assets/mec-before.jpg</span></div>
+      <p class="cap" data-en="The original MEC website before the redesign — the baseline for evaluating content structure, user experience, and opportunities for improvement." data-th="เว็บไซต์ MEC เดิมก่อนการออกแบบใหม่ ใช้เป็นฐานในการประเมินโครงสร้างเนื้อหา ประสบการณ์ผู้ใช้ และโอกาสในการปรับปรุง">The original site before redesign — the baseline for evaluating structure, UX, and opportunities.</p>
+    </div>
+  </section>
+
+  <!-- GOALS -->
+  <section class="band">
+    <div class="wrap">
+      <span class="label sec-label">(03) — <span data-en="Goals" data-th="เป้าหมาย">Goals</span></span>
+      <h2 class="sec" data-en="Business & Design Goals" data-th="เป้าหมายธุรกิจและการออกแบบ">Business &amp; Design Goals</h2>
+      <div class="two-col">
+        <div class="col">
+          <h3 style="font-size:18px;font-weight:700;margin-bottom:14px" data-en="Business Goals" data-th="เป้าหมายทางธุรกิจ">Business Goals</h3>
+          <ul class="ticks">
+            <li data-en="Align the website with the company's new brand identity." data-th="จัดแนวเว็บไซต์ให้สอดคล้องกับอัตลักษณ์แบรนด์ใหม่ของบริษัท">Align the website with the company's new brand identity.</li>
+            <li data-en="Strengthen credibility with B2B clients and business partners." data-th="เสริมความน่าเชื่อถือกับลูกค้า B2B และพันธมิตรทางธุรกิจ">Strengthen credibility with B2B clients and partners.</li>
+            <li data-en="Communicate MEC's vision for Green & Sustainability." data-th="สื่อสารวิสัยทัศน์ด้าน Green & Sustainability ของ MEC">Communicate MEC's vision for Green & Sustainability.</li>
+            <li data-en="Showcase the company's portfolio and capabilities." data-th="นำเสนอพอร์ตโฟลิโอและศักยภาพของบริษัท">Showcase the company's portfolio and capabilities.</li>
+            <li data-en="Support the company's long-term business growth." data-th="สนับสนุนการเติบโตทางธุรกิจในระยะยาว">Support the company's long-term business growth.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3 style="font-size:18px;font-weight:700;margin-bottom:14px" data-en="Design Goals" data-th="เป้าหมายการออกแบบ">Design Goals</h3>
+          <ul class="ticks">
+            <li data-en="Create a clean, modern, and professional visual experience." data-th="สร้างประสบการณ์เชิงภาพที่สะอาด ทันสมัย และมืออาชีพ">Create a clean, modern, and professional visual experience.</li>
+            <li data-en="Improve information hierarchy for better content communication." data-th="ปรับลำดับชั้นข้อมูลให้สื่อสารเนื้อหาได้ดีขึ้น">Improve information hierarchy for better content communication.</li>
+            <li data-en="Highlight projects, business strengths, and credibility." data-th="เน้นโปรเจกต์ จุดแข็งทางธุรกิจ และความน่าเชื่อถือ">Highlight projects, business strengths, and credibility.</li>
+            <li data-en="Deliver a responsive experience across all devices." data-th="มอบประสบการณ์ responsive บนทุกอุปกรณ์">Deliver a responsive experience across all devices.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section>
+    <div class="wrap">
+      <span class="label sec-label">(04) — <span data-en="Process" data-th="กระบวนการ">Process</span></span>
+      <h2 class="sec" data-en="Design Process" data-th="กระบวนการออกแบบ">Design Process</h2>
+      <p class="lead" data-en="The process began by understanding the client's requirements and business goals, followed by defining the website structure, creating wireframes, and developing the UI — using prototypes throughout to present ideas, gather feedback, and refine the design before developer handoff." data-th="กระบวนการเริ่มจากการทำความเข้าใจความต้องการและเป้าหมายธุรกิจของลูกค้า ตามด้วยการกำหนดโครงสร้างเว็บไซต์ ทำ wireframe และพัฒนา UI โดยใช้ต้นแบบตลอดกระบวนการเพื่อเสนอไอเดีย รับฟีดแบ็ก และปรับปรุงงานก่อนส่งมอบให้นักพัฒนา">Understand requirements, define structure, wireframe, and build UI — refining with prototypes before handoff.</p>
+      <div class="process cols6" style="margin-top:44px">
+        <div class="step"><div class="ic">🔍<span class="sn">1</span></div><div class="st" data-en="Requirement & Research" data-th="ความต้องการ & วิจัย">Requirement & Research</div><div class="sd" data-en="Understand business goals; research industry, competitors, and best practices" data-th="เข้าใจเป้าหมายธุรกิจ วิจัยอุตสาหกรรม คู่แข่ง และแนวปฏิบัติที่ดี">Understand business goals; research industry & competitors</div></div>
+        <div class="step"><div class="ic">🗺️<span class="sn">2</span></div><div class="st" data-en="Planning" data-th="วางแผน">Planning</div><div class="sd" data-en="Sitemap for information architecture and user flow for the journey" data-th="ทำ sitemap วางสถาปัตยกรรมข้อมูล และ user flow วางเส้นทางผู้ใช้">Sitemap & user flow (information architecture)</div></div>
+        <div class="step"><div class="ic">📐<span class="sn">3</span></div><div class="st" data-en="Wireframe" data-th="ไวร์เฟรม">Wireframe</div><div class="sd" data-en="Low-fidelity wireframes for layout, structure, and content hierarchy" data-th="wireframe แบบ low-fidelity กำหนดเลย์เอาต์ โครงสร้าง และลำดับชั้นเนื้อหา">Low-fidelity layout, structure & hierarchy</div></div>
+        <div class="step"><div class="ic">🎨<span class="sn">4</span></div><div class="st" data-en="UI Design" data-th="ออกแบบ UI">UI Design</div><div class="sd" data-en="Explore visual directions; build consistent components and a design system" data-th="สำรวจทิศทางงานภาพ สร้างคอมโพเนนต์และ design system ที่สอดคล้อง">Exploration & design system</div></div>
+        <div class="step"><div class="ic">🖱️<span class="sn">5</span></div><div class="st" data-en="Prototype & Feedback" data-th="ต้นแบบ & ฟีดแบ็ก">Prototype & Feedback</div><div class="sd" data-en="Interactive prototype to simulate the experience; present and gather feedback" data-th="ต้นแบบ interactive จำลองประสบการณ์ นำเสนอและรับฟีดแบ็ก">Interactive prototype & client feedback</div></div>
+        <div class="step"><div class="ic">🧑‍💻<span class="sn">6</span></div><div class="st" data-en="Developer Handoff" data-th="ส่งมอบนักพัฒนา">Developer Handoff</div><div class="sd" data-en="Prepare design assets, specifications, and guidelines for implementation" data-th="เตรียมไฟล์งาน สเปก และไกด์ไลน์สำหรับการพัฒนา">Assets, specs & guidelines for developers</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHALLENGES -->
+  <section class="band">
+    <div class="wrap">
+      <span class="label sec-label">(05) — <span data-en="Challenges" data-th="โจทย์">Challenges</span></span>
+      <h2 class="sec" data-en="Existing Challenges" data-th="โจทย์ที่ต้องแก้">Existing Challenges</h2>
+      <div class="insights cols3">
+        <div class="ins reveal"><div class="n">01</div><h4 data-en="Brand Identity" data-th="อัตลักษณ์แบรนด์">Brand Identity</h4><p data-en="The visual experience no longer reflected MEC's evolving brand identity or professional positioning." data-th="ประสบการณ์เชิงภาพไม่สะท้อนอัตลักษณ์แบรนด์ที่พัฒนาไปหรือการวางตำแหน่งเชิงมืออาชีพของ MEC อีกต่อไป">The visuals no longer reflected MEC's evolving brand or professional positioning.</p></div>
+        <div class="ins reveal"><div class="n">02</div><h4 data-en="Business Credibility" data-th="ความน่าเชื่อถือทางธุรกิจ">Business Credibility</h4><p data-en="Key business strengths — the portfolio, vision, and credibility — were not effectively highlighted." data-th="จุดแข็งทางธุรกิจสำคัญ ทั้งพอร์ต วิสัยทัศน์ และความน่าเชื่อถือ ยังไม่ถูกนำเสนออย่างมีประสิทธิภาพ">Portfolio, vision, and credibility were not effectively highlighted.</p></div>
+        <div class="ins reveal"><div class="n">03</div><h4 data-en="Information Hierarchy" data-th="ลำดับชั้นข้อมูล">Information Hierarchy</h4><p data-en="The content structure lacked a clear hierarchy, making important information harder to discover." data-th="โครงสร้างเนื้อหาขาดลำดับชั้นที่ชัดเจน ทำให้ข้อมูลสำคัญค้นหาได้ยากขึ้น">Content lacked a clear hierarchy, making key information hard to find.</p></div>
+        <div class="ins reveal"><div class="n">04</div><h4 data-en="Future Vision" data-th="วิสัยทัศน์อนาคต">Future Vision</h4><p data-en="The company's future vision around Green & Sustainability was not clearly communicated." data-th="วิสัยทัศน์ในอนาคตด้าน Green & Sustainability ยังสื่อสารได้ไม่ชัดเจน">The Green & Sustainability vision was not clearly communicated.</p></div>
+        <div class="ins reveal"><div class="n">05</div><h4 data-en="User Experience" data-th="ประสบการณ์ผู้ใช้">User Experience</h4><p data-en="The overall experience and content presentation no longer met the expectations of a modern corporate website." data-th="ประสบการณ์โดยรวมและการนำเสนอเนื้อหาไม่ตอบโจทย์เว็บไซต์องค์กรสมัยใหม่อีกต่อไป">The overall experience no longer met modern corporate expectations.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESIGN STRATEGY -->
+  <section>
+    <div class="wrap">
+      <span class="label sec-label">(06) — <span data-en="Strategy" data-th="กลยุทธ์">Strategy</span></span>
+      <h2 class="sec" data-en="Design Strategy" data-th="กลยุทธ์การออกแบบ">Design Strategy</h2>
+      <ul class="ticks" style="max-width:90ch">
+        <li><strong data-en="Professional & Trustworthy — " data-th="มืออาชีพและน่าเชื่อถือ — ">Professional & Trustworthy — </strong><span data-en="Build a digital presence that inspires confidence among B2B clients." data-th="สร้างการมีตัวตนบนดิจิทัลที่สร้างความมั่นใจให้ลูกค้า B2B">Build a digital presence that inspires confidence among B2B clients.</span></li>
+        <li><strong data-en="Clean & Comfortable — " data-th="สะอาดและสบายตา — ">Clean & Comfortable — </strong><span data-en="Create a clean interface with clear content hierarchy and generous whitespace." data-th="สร้างอินเทอร์เฟซที่สะอาด ลำดับชั้นเนื้อหาชัดเจน และเว้นพื้นที่ว่างอย่างเหมาะสม">Create a clean interface with clear hierarchy and generous whitespace.</span></li>
+        <li><strong data-en="Showcase Business Value — " data-th="นำเสนอคุณค่าทางธุรกิจ — ">Showcase Business Value — </strong><span data-en="Highlight the company's expertise, project portfolio, and key strengths." data-th="เน้นความเชี่ยวชาญ พอร์ตโปรเจกต์ และจุดแข็งสำคัญของบริษัท">Highlight the company's expertise, portfolio, and key strengths.</span></li>
+        <li><strong data-en="Future-Oriented — " data-th="มองไปข้างหน้า — ">Future-Oriented — </strong><span data-en="Communicate the long-term vision through Green & Sustainability messaging." data-th="สื่อสารวิสัยทัศน์ระยะยาวผ่านแนวคิด Green & Sustainability">Communicate the long-term vision through Green & Sustainability messaging.</span></li>
+        <li><strong data-en="Responsive Experience — " data-th="ประสบการณ์ Responsive — ">Responsive Experience — </strong><span data-en="Ensure a seamless experience across desktop, tablet, and mobile devices." data-th="รับประกันประสบการณ์ที่ราบรื่นทั้งบนเดสก์ท็อป แท็บเล็ต และมือถือ">Ensure a seamless experience across desktop, tablet, and mobile.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- DESIGN PROCESS -->
+  <section class="band">
+    <div class="wrap">
+      <span class="label sec-label">(07) — <span data-en="Design" data-th="งานออกแบบ">Design</span></span>
+      <h2 class="sec" data-en="Wireframes, Exploration & Prototype" data-th="Wireframe การสำรวจ และต้นแบบ">Wireframes, Exploration &amp; Prototype</h2>
+      <p class="lead" data-en="To balance business goals with user experience, the work moved from structuring the website and defining user flows, to wireframes for reviewing and refining content with stakeholders, then exploring multiple design directions and validating them through an interactive prototype — with continuous collaboration alongside the branding and development teams throughout the project." data-th="เพื่อสร้างสมดุลระหว่างเป้าหมายธุรกิจกับประสบการณ์ผู้ใช้ งานเริ่มจากการวางโครงสร้างเว็บไซต์และกำหนด user flow ต่อด้วย wireframe เพื่อรีวิวและปรับเนื้อหาร่วมกับผู้มีส่วนได้ส่วนเสีย จากนั้นสำรวจหลายทิศทางการออกแบบและตรวจสอบผ่านต้นแบบ interactive พร้อมทำงานร่วมต่อเนื่องกับทีม branding และทีมพัฒนาตลอดโปรเจกต์">From structure and user flows, to wireframes, design exploration, and an interactive prototype — with continuous team collaboration.</p>
+      <div class="img-3" style="margin-top:26px">
+        <div>
+          <div class="frame reveal" style="margin-top:0"><img src="assets/mec-wireframe.jpg" alt="Structure & wireframes"><span class="ph-note">assets/mec-wireframe.jpg</span></div>
+          <p class="cap" data-en="Started with the website structure and wireframes to organize content, review page layouts, and gather client feedback before moving into UI design." data-th="เริ่มจากโครงสร้างเว็บไซต์และ wireframe เพื่อจัดระเบียบเนื้อหา รีวิวเลย์เอาต์หน้า และรับฟีดแบ็กจากลูกค้าก่อนเข้าสู่งาน UI">Started with the website structure and wireframes to organize content, review layouts, and gather feedback before UI design.</p>
+        </div>
+        <div>
+          <div class="frame reveal" style="margin-top:0"><img src="assets/mec-exploration.jpg" alt="Design exploration"><span class="ph-note">assets/mec-exploration.jpg</span></div>
+          <p class="cap"><strong data-en="Design Exploration — " data-th="Design Exploration — ">Design Exploration — </strong><span data-en="Explored multiple design directions and validated them with stakeholders before finalizing the visual approach." data-th="สำรวจหลายทิศทางการออกแบบและตรวจสอบกับผู้มีส่วนได้ส่วนเสียก่อนสรุปแนวทางงานภาพ">Explored multiple design directions and validated them with stakeholders before finalizing the visual approach.</span></p>
+        </div>
+        <div>
+          <div class="frame reveal" style="margin-top:0"><img src="assets/mec-prototype.jpg" alt="Interactive prototype"><span class="ph-note">assets/mec-prototype.jpg</span></div>
+          <p class="cap"><strong data-en="Prototype — " data-th="Prototype — ">Prototype — </strong><span data-en="Built an interactive prototype to simulate the experience, present ideas to the client, and gather feedback before finalizing." data-th="สร้างต้นแบบ interactive เพื่อจำลองประสบการณ์ นำเสนอไอเดียต่อลูกค้า และรับฟีดแบ็กก่อนสรุปงาน">Built an interactive prototype to simulate the experience, present ideas, and gather feedback before finalizing.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL DESIGN -->
+  <section>
+    <div class="wrap">
+      <span class="label sec-label">(08) — <span data-en="Final Design" data-th="งานออกแบบสุดท้าย">Final Design</span></span>
+      <h2 class="sec" data-en="Final Design" data-th="งานออกแบบสุดท้าย">Final Design</h2>
+      <p class="lead" data-en="After refining the design through multiple iterations and stakeholder feedback, the final interface was developed to deliver a clean, trustworthy, and modern experience that reflects MEC's new brand identity across all devices." data-th="หลังปรับปรุงงานผ่านหลายรอบและฟีดแบ็กจากผู้มีส่วนได้ส่วนเสีย อินเทอร์เฟซสุดท้ายถูกพัฒนาให้มอบประสบการณ์ที่สะอาด น่าเชื่อถือ และทันสมัย สะท้อนอัตลักษณ์แบรนด์ใหม่ของ MEC บนทุกอุปกรณ์">A clean, trustworthy, and modern interface reflecting MEC's new brand identity across all devices.</p>
+      <div class="stack">
+        <div class="frame reveal"><img src="assets/mec-final-1.jpg" alt="Final design 1"><span class="ph-note">assets/mec-final-1.jpg</span></div>
+        <div class="frame reveal"><img src="assets/mec-final-2.jpg" alt="Final design 2"><span class="ph-note">assets/mec-final-2.jpg</span></div>
+        <div class="frame reveal"><img src="assets/mec-final-3.jpg" alt="Final design 3"><span class="ph-note">assets/mec-final-3.jpg</span></div>
+        <div class="frame reveal"><img src="assets/mec-final-4.jpg" alt="Final design 4"><span class="ph-note">assets/mec-final-4.jpg</span></div>
+        <div class="frame reveal"><img src="assets/mec-final-5.jpg" alt="Final design 5"><span class="ph-note">assets/mec-final-5.jpg</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WIREFRAMES & DESIGN SYSTEM -->
+  <section class="band">
+    <div class="wrap">
+      <span class="label sec-label">(09) — <span data-en="Design System" data-th="ดีไซน์ซิสเต็ม">Design System</span></span>
+      <h2 class="sec" data-en="Design System" data-th="ดีไซน์ซิสเต็ม">Design System</h2>
+      <p class="p" data-en="Built a lightweight design system covering colors, typography, components, and spacing — ensuring visual consistency across the site and streamlining handoff to the development team." data-th="สร้าง design system แบบ lightweight ครอบคลุมสี ตัวอักษร คอมโพเนนต์ และระยะห่าง เพื่อความสอดคล้องของงานภาพทั่วทั้งเว็บไซต์ และส่งมอบงานให้ทีมพัฒนาได้ราบรื่น">A lightweight design system for visual consistency across the site and a smoother developer handoff.</p>
+      <div class="frame reveal" style="aspect-ratio:auto"><img src="assets/mec-designsystem.jpg" alt="Lightweight design system" style="width:100%;height:auto;display:block"><span class="ph-note">assets/mec-designsystem.jpg</span></div>
+      <p class="cap" data-en="A lightweight design system covering colors, typography, components, and spacing for consistency and streamlined handoff." data-th="Design system แบบ lightweight ครอบคลุมสี ตัวอักษร คอมโพเนนต์ และระยะห่าง เพื่อความสอดคล้องและส่งมอบงานที่ราบรื่น">Lightweight design system for consistency and streamlined handoff.</p>
+    </div>
+  </section>
+
+  <!-- REFLECTION -->
+  <section>
+    <div class="wrap">
+      <span class="label sec-label">(10) — <span data-en="Reflection" data-th="บทสรุป">Reflection</span></span>
+      <h2 class="sec" data-en="Project Reflection" data-th="บทสะท้อนของโปรเจกต์">Project Reflection</h2>
+      <p class="p" data-en="This project provided an opportunity to connect business objectives with user experience through the redesign of a corporate website. From defining the information architecture to collaborating with the client's branding team and developers, the project focused on creating a modern digital experience that reflects MEC's new brand identity and supports its future growth." data-th="โปรเจกต์นี้เป็นโอกาสในการเชื่อมเป้าหมายธุรกิจเข้ากับประสบการณ์ผู้ใช้ผ่านการออกแบบเว็บไซต์องค์กรใหม่ ตั้งแต่การกำหนดสถาปัตยกรรมข้อมูลไปจนถึงการทำงานร่วมกับทีม branding ของลูกค้าและนักพัฒนา โดยมุ่งสร้างประสบการณ์ดิจิทัลที่ทันสมัย สะท้อนอัตลักษณ์แบรนด์ใหม่ และสนับสนุนการเติบโตในอนาคตของ MEC">Connected business goals with UX through a corporate redesign that reflects MEC's new identity and future growth.</p>
+      <h3 style="font-size:18px;font-weight:700;margin:26px 0 8px" data-en="Project Limitations" data-th="ข้อจำกัดของโปรเจกต์">Project Limitations</h3>
+      <p class="p" data-en="While the project covered the end-to-end design process, some activities were limited by the project scope and timeline." data-th="แม้โปรเจกต์จะครอบคลุมกระบวนการออกแบบแบบครบวงจร แต่บางกิจกรรมถูกจำกัดด้วยขอบเขตและไทม์ไลน์ของโปรเจกต์">While the project covered the end-to-end design process, some activities were limited by the project scope and timeline.</p>
+      <ul class="ticks" style="max-width:90ch;margin-top:16px">
+        <li><strong data-en="Research — " data-th="การวิจัย — ">Research — </strong><span data-en="Conducted initial research on similar companies to understand design approaches, though it remained at a basic level within the project scope." data-th="ทำวิจัยเบื้องต้นเกี่ยวกับบริษัทที่คล้ายกันเพื่อเข้าใจแนวทางการออกแบบ แต่ยังอยู่ในระดับพื้นฐานตามขอบเขตโปรเจกต์">Initial research on similar companies, kept basic within the project scope.</span></li>
+        <li><strong data-en="Design Review — " data-th="การรีวิวงานออกแบบ — ">Design Review — </strong><span data-en="Feedback came mainly from the internal team, client, and developers, with no opportunity to test with real users." data-th="ฟีดแบ็กมาจากทีมภายใน ลูกค้า และนักพัฒนาเป็นหลัก โดยไม่มีโอกาสทดสอบกับผู้ใช้จริง">Feedback came from the team, client, and developers — without real-user testing.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MORE PROJECTS -->
+  <section style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <span class="label sec-label" data-en="More Projects" data-th="ผลงานอื่น ๆ">More Projects</span>
+      <div class="more-grid">
+        <a class="mcard" href="case-thb-deposit.html"><div class="mc-cover"><img src="assets/work-thb.jpg" alt="THB Deposit & Withdrawal"></div><div class="mc-body"><div class="my">2025</div><div class="mt">THB Deposit &amp; Withdrawal</div><div class="mm">Application (Flutter) / Bitkub Online Co., Ltd.</div><div class="md" data-en="End-to-end UX/UI for THB deposit and withdrawal on Bitkub's Flutter app — improving clarity and reducing errors." data-th="งานออกแบบ UX/UI ครบวงจรของการฝาก-ถอนเงินบาทบนแอป Flutter ของ Bitkub เพิ่มความชัดเจนและลดข้อผิดพลาด">End-to-end UX/UI for THB deposit & withdrawal on Bitkub's Flutter app.</div></div></a>
+        <a class="mcard" href="case-sompo-tamjai.html"><div class="mc-cover"><img src="assets/work-sompo.jpg" alt="Sompo TAMJAI Car Insurance"></div><div class="mc-body"><div class="my">2023–2024</div><div class="mt">SOMPO TAMJAI Car Insurance</div><div class="mm">Responsive Website / Sompo Insurance</div><div class="md" data-en="End-to-end UX/UI of an on-demand car insurance platform with customizable coverage and payment." data-th="งานออกแบบ UX/UI ครบวงจรของแพลตฟอร์มประกันรถยนต์ on-demand ที่ปรับแต่งความคุ้มครองและการชำระเงินได้">End-to-end UX/UI of an on-demand car insurance platform.</div></div></a>
+        <a class="mcard" href="case-bitkub-privilege.html"><div class="mc-cover"><img src="assets/work-privilege.jpg" alt="Bitkub Privilege"></div><div class="mc-body"><div class="my">2025</div><div class="mt">Bitkub Privilege</div><div class="mm">Responsive Website, Application / Bitkub</div><div class="md" data-en="End-to-end UX/UI for a loyalty & rewards ecosystem with membership tiers and KUB Gem points." data-th="งานออกแบบ UX/UI ครบวงจรของระบบสมาชิกและรางวัล พร้อมระดับสมาชิกและคะแนน KUB Gem">End-to-end UX/UI for a loyalty & rewards ecosystem.</div></div></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Pongsakorn Kerdking</span>
+    <a href="work.html" data-en="All UX/UI work →" data-th="ผลงาน UX/UI ทั้งหมด →">All UX/UI work →</a>
+    <a href="index.html" data-en="Back to home ↑" data-th="กลับหน้าแรก ↑">Back to home ↑</a>
+  </div>
+</footer>
+
+<script>
+  function setLang(lang){
+    document.documentElement.lang=lang;
+    document.querySelectorAll("[data-en]").forEach(function(el){
+      var v=el.getAttribute("data-"+lang); if(v!==null) el.textContent=v;
+    });
+    document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("active",b.dataset.lang===lang);});
+    try{localStorage.setItem("lang",lang);}catch(e){}
+  }
+  var saved="en"; try{saved=localStorage.getItem("lang")||"en";}catch(e){}
+  setLang(saved);
+  (function(){
+    var sel=".chero .back,.chero .tagline,.chero h1,.lead,.p,.sec-label,h2.sec,.role-badge,.ov-meta,.ticks,.process,.frame,.ins,.cap,.results-label,.mini-stats,.more-grid,.two-col";
+    var els=[].slice.call(document.querySelectorAll(sel));
+    els.forEach(function(e){e.classList.add("reveal");});
+    if(!("IntersectionObserver" in window)||(window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches)){els.forEach(function(e){e.classList.add("in");});return;}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:0.04,rootMargin:"0px 0px -4% 0px"});
+    els.forEach(function(e){io.observe(e);});
+    setTimeout(function(){els.forEach(function(e){e.classList.add("in");});},1800);
+  })();
+</script>
+<script>
+  (function(){
+    var fine=window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+    if(!fine) return;
+    var dot=document.getElementById("cursorDot"), ring=document.getElementById("cursorRing");
+    if(!dot||!ring) return;
+    var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+    document.body.classList.add("cursor-ready");
+    addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY;dot.style.left=mx+"px";dot.style.top=my+"px";});
+    (function loop(){rx+=(mx-rx)*0.18;ry+=(my-ry)*0.18;ring.style.left=rx+"px";ring.style.top=ry+"px";requestAnimationFrame(loop);})();
+    document.querySelectorAll("a,button,.card,.mcard,.lang button,.scroll-cue").forEach(function(el){el.addEventListener("mouseenter",function(){document.body.classList.add("cursor-hover");});el.addEventListener("mouseleave",function(){document.body.classList.remove("cursor-hover");});});
+    addEventListener("mouseout",function(e){if(!e.relatedTarget){dot.style.opacity=0;ring.style.opacity=0;}});
+    addEventListener("mouseover",function(){dot.style.opacity="";ring.style.opacity="";});
+  })();
+</script>
+</body>
+</html>

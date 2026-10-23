@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UX/UI Work — Pongsakorn Kerdking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0A0C12;--surface:#12141C;--surface-2:#0E1017;--ink:#EDEFF5;--muted:#9298AB;--line:#242A38;--accent:#2979FF;--accent-soft:#5C9CFF;--max:1240px;--ease:cubic-bezier(.22,.61,.36,1)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Inter","Noto Sans Thai",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  html[lang="th"] body{font-size-adjust:.55}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 40px;position:relative;z-index:1}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-weight:700;line-height:1.1;letter-spacing:-.02em}
+  .label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-soft)}
+  html[lang="th"] .label{letter-spacing:.04em}
+  .sglow{position:absolute;z-index:0;pointer-events:none;border-radius:50%;filter:blur(22px);background:radial-gradient(circle,rgba(41,121,255,.26),rgba(41,121,255,0) 66%)}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(10,12,18,.72);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-size:18px;font-weight:800;letter-spacing:-.02em}
+  .brand sup{color:var(--accent-soft);font-size:10px}
+  .nav-right{display:flex;align-items:center;gap:24px}
+  .nav-links{display:flex;gap:24px}
+  .nav-links a{position:relative;font-size:14px;color:var(--muted);transition:color .2s var(--ease)}
+  .nav-links a:hover{color:var(--accent-soft)}
+  .nav-links a.active{color:var(--ink)}
+  .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--accent)}
+  .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+  .lang button{border:0;background:transparent;color:var(--muted);padding:5px 11px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;transition:.2s var(--ease)}
+  .lang button.active{background:var(--accent);color:#fff}
+  .nav-cta{display:flex;align-items:stretch;gap:8px}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:inherit;font-size:13px;font-weight:600;line-height:1;border:1px solid var(--accent);color:var(--accent-soft);background:transparent;border-radius:999px;padding:0 18px;height:38px;transition:.2s var(--ease)}
+  .pill:hover{background:var(--accent);color:#fff}
+  .pill svg{width:15px;height:15px}
+  .pill-ghost{border-color:var(--line);color:#fff}
+  .pill-ghost:hover{background:transparent;border-color:#fff;color:#fff}
+  .pill-primary{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 8px 22px -10px rgba(41,121,255,.85)}
+  .pill-primary:hover{background:var(--accent-soft);border-color:var(--accent-soft);color:#fff}
+
+  .page-hero{padding:132px 0 40px;position:relative}
+  .back{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:26px;transition:color .2s var(--ease)}
+  .back:hover{color:var(--accent-soft)}
+  .page-hero h1{font-size:clamp(38px,7vw,84px);font-weight:800;letter-spacing:-.03em;margin:14px 0 18px}
+  .page-hero p{color:var(--muted);font-size:17px;max-width:64ch}
+  .count{margin-top:20px;font-size:13px;color:var(--muted)}
+  .count b{color:var(--accent-soft)}
+
+  .list{padding:20px 0 100px;position:relative}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.28s var(--ease);cursor:pointer}
+  .card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 22px 50px -26px rgba(41,121,255,.75)}
+  .cover{aspect-ratio:4/3;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .cover .cv-label{color:#fff;font-weight:600;font-size:17px;letter-spacing:-.01em;text-align:center;padding:0 18px;z-index:0;opacity:.95}
+  .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .6s var(--ease)}
+  .card:hover .cover-img{transform:scale(1.05)}
+  .cover::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,0);transition:.28s var(--ease);z-index:2}
+  .card:hover .cover::after{background:rgba(0,0,0,.12)}
+  .cv1{background:linear-gradient(150deg,#2979FF,#12256e)}
+  .cv2{background:linear-gradient(150deg,#0c1640,#2979FF)}
+  .cv3{background:linear-gradient(150deg,#111d52,#5C9CFF)}
+  .cv4{background:linear-gradient(150deg,#141c5e,#2979FF)}
+  .cv5{background:linear-gradient(150deg,#0d1338,#1f57e6)}
+  .cv6{background:linear-gradient(150deg,#2979FF,#8fb6ff)}
+  .yr-badge{position:absolute;top:12px;right:12px;z-index:3;font-size:12px;font-weight:600;color:#fff;background:rgba(0,0,0,.42);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 11px}
+  .card-body{padding:20px 22px 24px}
+  .card-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-soft);border:1px solid var(--accent);border-radius:999px;padding:4px 12px}
+  html[lang="th"] .card-tag{letter-spacing:.02em}
+  .card-body h3{font-size:19px;font-weight:600;margin:12px 0 6px}
+  .card-body .meta{font-size:13px;color:var(--muted)}
+  .card-body .desc{font-size:13.5px;color:var(--muted);margin-top:10px}
+  .card-body .soon{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#f0b866;background:rgba(240,184,102,.12);border:1px solid rgba(240,184,102,.45);border-radius:999px;padding:5px 12px}
+  .card-body .soon::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  /* Coming soon — amber (upcoming) */
+  .card-body .soon.soon-soon{color:#f0b866;background:rgba(240,184,102,.12);border-color:rgba(240,184,102,.45)}
+  /* Not available yet — slate (inactive) */
+  .card-body .soon.soon-off{color:#9aa4bd;background:rgba(154,164,189,.12);border-color:rgba(154,164,189,.4)}
+  /* Unavailable cards: don't look clickable */
+  .card:has(.soon){cursor:default}
+  .card:has(.soon):hover{transform:none;border-color:var(--line);box-shadow:none}
+  .card:has(.soon):hover .cover-img{transform:none}
+  .card:has(.soon):hover .cover::after{background:rgba(0,0,0,0)}
+  .card:has(.soon) .cover-img{filter:grayscale(.3) brightness(.7)}
+  .card:has(.soon) .cover::before{content:"";position:absolute;inset:0;z-index:2;background:rgba(10,12,18,.28)}
+
+  footer{border-top:1px solid var(--line);padding:26px 0}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+  .foot a{transition:color .2s var(--ease)}
+  .foot a:hover{color:var(--accent-soft)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  @media(max-width:900px){.wrap{padding:0 22px}.nav-links{display:none}.grid{grid-template-columns:1fr;gap:20px}}
+  @media(min-width:901px) and (max-width:1150px){.grid{grid-template-columns:repeat(2,1fr)}}
+
+  /* Custom animated cursor (desktop pointer only) */
+  .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+  .cursor-dot{width:7px;height:7px;background:var(--accent);transition:opacity .3s,width .18s var(--ease),height .18s var(--ease)}
+  .cursor-ring{width:34px;height:34px;border:1.6px solid var(--accent-soft);transition:opacity .3s,width .22s var(--ease),height .22s var(--ease),background .22s var(--ease),border-color .22s var(--ease)}
+  body.cursor-ready .cursor-dot,body.cursor-ready .cursor-ring{opacity:1}
+  body.cursor-hover .cursor-ring{width:56px;height:56px;background:rgba(41,121,255,.14);border-color:var(--accent)}
+  body.cursor-hover .cursor-dot{width:0;height:0}
+  @media (hover:hover) and (pointer:fine){body.cursor-ready,body.cursor-ready a,body.cursor-ready button,body.cursor-ready .card,body.cursor-ready .mcard,body.cursor-ready .lang button,body.cursor-ready .scroll-cue{cursor:none}}
+  @media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+  /* spacing fixes */
+  .col .p + .ticks{margin-top:18px}
+  .lead + .insights{margin-top:26px}
+</style>
+</head>
+<body>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="brand">Pongsakorn<sup>®</sup></a>
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="index.html" data-en="Home" data-th="หน้าแรก">Home</a>
+        <a href="work.html" class="active" data-en="UX/UI" data-th="UX/UI">UX/UI</a>
+        <a href="graphics.html" data-en="Graphics" data-th="งานกราฟิก">Graphics</a>
+        <a href="index.html#experience" data-en="Experience" data-th="ประสบการณ์">Experience</a>
+        <a href="index.html#about" data-en="About" data-th="เกี่ยวกับ">About</a>
+      </nav>
+      <div class="lang"><button data-lang="en" class="active" onclick="setLang('en')">EN</button><button data-lang="th" onclick="setLang('th')">TH</button></div>
+      <div class="nav-cta">
+        <a href="https://drive.google.com/file/d/1Tb0K4JQUInpyHcEoQNanhcq2Axi8YFrU/view?usp=sharing" target="_blank" rel="noopener" class="pill pill-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg><span data-en="Resume" data-th="เรซูเม่">Resume</span></a>
+        <a href="index.html#contact" class="pill pill-primary" data-en="Contact Me" data-th="ติดต่อฉัน">Contact Me</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="sglow" style="right:-8%;top:-6%;width:560px;height:560px"></div>
+    <div class="wrap">
+      <a href="index.html" class="back">← <span data-en="Back to home" data-th="กลับหน้าแรก">Back to home</span></a>
+      <span class="label">(01) — <span data-en="Selected Work" data-th="ผลงานคัดสรร">Selected Work</span></span>
+      <h1 data-en="UX/UI Work" data-th="ผลงาน UX/UI">UX/UI Work</h1>
+      <p data-en="A complete overview of my UX/UI projects across fintech, insurance, corporate, and membership — from research and information architecture to shipped UI." data-th="ภาพรวมผลงาน UX/UI ทั้งหมดของผม ครอบคลุมกลุ่มฟินเทค ประกันภัย องค์กร และงานสมาชิก ตั้งแต่การวิจัยและวางโครงสร้างข้อมูล จนถึงการออกแบบ UI ที่ส่งมอบจริง">A complete overview of my UX/UI projects across fintech, insurance, corporate, and membership — from research and information architecture to shipped UI.</p>
+      <p class="count"><b>21</b> <span data-en="projects" data-th="โปรเจกต์">projects</span></p>
+    </div>
+  </section>
+
+  <section class="list">
+    <div class="sglow" style="left:-9%;top:16%;width:520px;height:520px;opacity:.8"></div>
+    <div class="sglow" style="right:-9%;top:58%;width:540px;height:540px;opacity:.7"></div>
+    <div class="wrap">
+      <div class="grid">
+        <a class="card" href="case-thb-deposit.html"><div class="cover cv1"><img class="cover-img" src="assets/work-thb.jpg" alt="THB Deposit &amp; Withdrawal" loading="lazy" onerror="this.remove()"><span class="cv-label">THB Deposit &amp; Withdrawal</span><span class="yr-badge">2025</span></div>
+          <div class="card-body"><span class="card-tag" data-en="Fintech · Application" data-th="Fintech · แอปพลิเคชัน">Fintech · Application</span><h3>THB Deposit &amp; Withdrawal</h3><p class="meta">Bitkub Online Co., Ltd.</p><p class="desc" data-en="End-to-end UX/UI for THB deposit &amp; withdrawal on Bitkub's Flutter app — improving transaction clarity, reducing errors, and building user confidence." data-th="ออกแบบประสบการณ์ UX/UI แบบครบวงจรสำหรับการฝาก-ถอนเงินบาทบนแอปพลิเคชัน Flutter ของ Bitkub เพื่อเพิ่มความชัดเจนของธุรกรรม ลดข้อผิดพลาด และสร้างความมั่นใจให้ผู้ใช้">End-to-end UX/UI for THB deposit &amp; withdrawal on Bitkub's Flutter app — improving transaction clarity, reducing errors, and building user confidence.</p></div></a>
+
+        <a class="card" href="case-bitkub-privilege.html"><div class="cover cv2"><img class="cover-img" src="assets/work-privilege.jpg" alt="Bitkub Privilege" loading="lazy" onerror="this.remove()"><span class="cv-label">Bitkub Privilege</span><span class="yr-badge">2025</span></div>
+          <div class="card-body"><span class="card-tag" data-en="Membership · Web &amp; App" data-th="สมาชิก · เว็บ &amp; แอป">Membership · Web &amp; App</span><h3>Bitkub Privilege</h3><p class="meta">Bitkub Online Co., Ltd.</p><p class="desc" data-en="Membership &amp; rewards platform — simplifying tier progression, benefits, and reward redemption to drive engagement." data-th="ออกแบบ UX/UI ให้แพลตฟอร์มสมาชิกและสิทธิประโยชน์ โดยทำให้การเลื่อนระดับ การสะสมคะแนน และการแลกรางวัลเข้าใจง่าย เพื่อกระตุ้นการมีส่วนร่วมอย่างต่อเนื่อง">Membership &amp; rewards platform — simplifying tier progression, benefits, and reward redemption to drive engagement.</p></div></a>
+
+        <a class="card" href="case-bitkub-saver.html"><div class="cover cv3"><img class="cover-img" src="assets/work-saver.jpg" alt="Bitkub Saver" loading="lazy" onerror="this.remove()"><span class="cv-label">Bitkub Saver</span><span class="yr-badge">2024</span></div>
+          <div class="card-body"><span class="card-tag" data-en="Subscription · Website" data-th="สมัครสมาชิก · เว็บไซต์">Subscription · Website</span><h3>Bitkub Saver</h3><p class="meta">Bitkub Online Co., Ltd.</p><p class="desc" data-en="A responsive subscription platform — simplifying package comparison and sign-up for fee-saving plans." data-th="ออกแบบ UX/UI ให้แพลตฟอร์มสมัครสมาชิกแบบ Responsive เพื่อให้ผู้ใช้เปรียบเทียบแพ็กเกจและสมัครแผนประหยัดค่าธรรมเนียมได้อย่างสะดวก">A responsive subscription platform — simplifying package comparison and sign-up for fee-saving plans.</p></div></a>
+
+        <a class="card" href="case-sompo-tamjai.html"><div class="cover cv4"><img class="cover-img" src="assets/work-sompo.jpg" alt="Sompo TAMJAI Car Insurance" loading="lazy" onerror="this.remove()"><span class="cv-label">Sompo TAMJAI Car Insurance</span><span class="yr-badge">2023–2024</span></div>
+          <div class="card-body"><span class="card-tag" data-en="Insurance · Web App" data-th="ประกันภัย · เว็บแอป">Insurance · Web App</span><h3>Sompo TAMJAI Car Insurance</h3><p class="meta">Sompo Insurance</p><p class="desc" data-en="Customizable car insurance across website and LINE — making policy customization and online purchase more accessible." data-th="ออกแบบ UX/UI ให้แพลตฟอร์มประกันรถยนต์ที่ปรับแต่งความคุ้มครองได้ ทั้งบนเว็บและ LINE เพื่อให้การเลือกแผนและซื้อประกันออนไลน์สะดวกและเข้าถึงง่าย">Customizable car insurance across website and LINE — making policy customization and online purchase more accessible.</p></div></a>
+
+        <a class="card" href="case-mec-engineering.html"><div class="cover cv5"><img class="cover-img" src="assets/work-mec.jpg" alt="MEC Engineering Website" loading="lazy" onerror="this.remove()"><span class="cv-label">MEC Engineering Website</span><span class="yr-badge">2024</span></div>
+          <div class="card-body"><span class="card-tag" data-en="Corporate · Website" data-th="องค์กร · เว็บไซต์">Corporate · Website</span><h3>MEC Engineering Website</h3><p class="meta">MEC Engineering</p><p class="desc" data-en="Corporate website redesign — IA, user flow, UI, and prototypes reflecting the company's new brand direction." data-th="ออกแบบเว็บไซต์องค์กรใหม่แบบครบวงจร ตั้งแต่ Information Architecture, User Flow และ UI ไปจนถึงต้นแบบ เพื่อสะท้อนทิศทางแบรนด์ใหม่ขององค์กร">Corporate website redesign — IA, user flow, UI, and prototypes reflecting the company's new brand direction.</p></div></a>
+
+        <a class="card" href="case-vajira-donation.html"><div class="cover cv6"><img class="cover-img" src="assets/work-vajira.jpg" alt="VAJIRA Donation Website" loading="lazy" onerror="this.remove()"><span class="cv-label">VAJIRA Donation Website</span><span class="yr-badge">2022</span></div>
+          <div class="card-body"><span class="card-tag" data-en="Donation · Website" data-th="บริจาค · เว็บไซต์">Donation · Website</span><h3>VAJIRA Donation Website</h3><p class="meta">VAJIRA</p><p class="desc" data-en="Simplifying the donation process and information clarity to encourage online fundraising for medical equipment." data-th="ออกแบบ UX/UI ให้ขั้นตอนการบริจาคและการสื่อสารข้อมูลชัดเจนขึ้น เพื่อส่งเสริมการระดมทุนออนไลน์สำหรับจัดหาอุปกรณ์การแพทย์">Simplifying the donation process and information clarity to encourage online fundraising for medical equipment.</p></div></a>
+
+        <a class="card" href="case-songkran-ktb.html"><div class="cover cv1"><img class="cover-img" src="assets/work-songkran-ktb.jpg" alt="Songkran Festival with Krungthai" loading="lazy" onerror="this.remove()"><span class="cv-label">Songkran Festival with Krungthai</span><span class="yr-badge">2021</span></div>
+          <div class="card-body"><span class="card-tag" data-en="Microsite · Campaign" data-th="ไมโครไซต์ · แคมเปญ">Microsite · Campaign</span><h3>Songkran Festival with Krungthai</h3><p class="meta">Krungthai (KTB)</p><p class="desc" data-en="Songkran campaign microsite — combining festive interactions with product promotion to boost engagement." data-th="ออกแบบไมโครไซต์แคมเปญสงกรานต์ ผสานกิจกรรมเชิงโต้ตอบตามเทศกาลเข้ากับการนำเสนอผลิตภัณฑ์ เพื่อเพิ่มการมีส่วนร่วมของผู้ใช้">Songkran campaign microsite — combining festive interactions with product promotion to boost engagement.</p></div></a>
+
+        <a class="card" href="case-zhulian-app.html"><div class="cover cv2"><img class="cover-img" src="assets/work-zhulian.jpg" alt="Zhulian Member Application" loading="lazy" onerror="this.remove()"><span class="cv-label">Zhulian Member Application</span><span class="yr-badge">2023</span></div>
+          <div class="card-body"><span class="card-tag" data-en="Membership · Application" data-th="สมาชิก · แอปพลิเคชัน">Membership · Application</span><h3>Zhulian Member Application</h3><p class="meta">Zhulian Thailand</p><p class="desc" data-en="Member app with sales performance, team goals, and point tracking to help members monitor their business progress." data-th="ออกแบบแอปพลิเคชันสำหรับสมาชิก แสดงยอดขาย เป้าหมายของทีม และการติดตามคะแนน เพื่อให้สมาชิกติดตามความคืบหน้าทางธุรกิจได้อย่างชัดเจน">Member app with sales performance, team goals, and point tracking to help members monitor their business progress.</p></div></a>
+
+        <a class="card" href="case-scgid.html"><div class="cover cv3"><img class="cover-img" src="assets/work-scgid.jpg" alt="SCGID Website" loading="lazy" onerror="this.remove()"><span class="cv-label">SCGID Website</span><span class="yr-badge">2023</span></div>
+          <div class="card-body"><span class="card-tag" data-en="Membership · Website" data-th="สมาชิก · เว็บไซต์">Membership · Website</span><h3>SCGID Website</h3><p class="meta">SCGID</p><p class="desc" data-en="Centralizing SCG service information and member benefits into a single, easy-to-manage platform." data-th="ออกแบบเว็บไซต์ที่รวมข้อมูลบริการและสิทธิประโยชน์สมาชิกของ SCG ไว้ในแพลตฟอร์มเดียว เพื่อให้เข้าถึงและจัดการได้สะดวก">Centralizing SCG service information and member benefits into a single, easy-to-manage platform.</p></div></a>
+
+        <a class="card" href="case-zhulian-website.html"><div class="cover cv4"><img class="cover-img" src="assets/work-zhulian-website.jpg" alt="Zhulian Thailand Official Website" loading="lazy" onerror="this.remove()"><span class="cv-label">Zhulian Thailand Official Website</span><span class="yr-badge">2021</span></div>
+          <div class="card-body"><span class="card-tag" data-en="Corporate · Website" data-th="องค์กร · เว็บไซต์">Corporate · Website</span><h3>Zhulian Thailand Official Website</h3><p class="meta">Zhulian Thailand</p><p class="desc" data-en="Official website for a network-marketing (MLM) consumer products business." data-th="ออกแบบเว็บไซต์ทางการสำหรับธุรกิจจำหน่ายสินค้าอุปโภคบริโภคผ่านเครือข่าย (MLM)">Official website for a network-marketing (MLM) consumer products business.</p></div></a>
+
+        <a class="card" href="case-dynamic.html"><div class="cover cv5"><img class="cover-img" src="assets/work-dynamic.jpg" alt="Dynamic Group Website" loading="lazy" onerror="this.remove()"><span class="cv-label">Dynamic Group Website</span><span class="yr-badge">2022</span></div>
+          <div class="card-body"><span class="card-tag" data-en="Corporate · Website" data-th="องค์กร · เว็บไซต์">Corporate · Website</span><h3>Dynamic Group Website</h3><p class="meta">Dynamic Group</p><p class="desc" data-en="Internal website for employees to view news, event calendars, and ongoing company projects." data-th="ออกแบบเว็บไซต์ภายในองค์กรสำหรับพนักงาน เพื่อดูข่าวสาร ปฏิทินกิจกรรม และโครงการที่องค์กรกำลังดำเนินการ">Internal website for employees to view news, event calendars, and ongoing company projects.</p></div></a>
+
+        <a class="card" href="case-sompo-website.html"><div class="cover cv6"><img class="cover-img" src="assets/work-sompo-website.jpg" alt="Sompo Insurance Website" loading="lazy" onerror="this.remove()"><span class="cv-label">Sompo Insurance Website</span><span class="yr-badge">2023</span></div>
+          <div class="card-body"><span class="card-tag" data-en="Insurance · Website" data-th="ประกันภัย · เว็บไซต์">Insurance · Website</span><h3>Sompo Insurance Website</h3><p class="meta">Sompo Insurance</p><p class="desc" data-en="Corporate insurance website introducing Sompo TAMJAI, a modern car insurance product." data-th="ออกแบบเว็บไซต์องค์กรของ Sompo เพื่อแนะนำ Sompo TAMJAI ประกันรถยนต์รูปแบบใหม่">Corporate insurance website introducing Sompo TAMJAI, a modern car insurance product.</p></div></a>
+
+        <article class="card"><div class="cover cv1"><img class="cover-img" src="assets/work-wolf.jpg" alt="WOLF Official Website" loading="lazy" onerror="this.remove()"><span class="cv-label">WOLF Official Website</span><span class="yr-badge">2021</span></div>
+          <div class="card-body"><span class="card-tag" data-en="Corporate · Website" data-th="องค์กร · เว็บไซต์">Corporate · Website</span><h3>WOLF Official Website</h3><p class="meta">TechCons Biz</p><p class="desc" data-en="A platform offering consulting, design, and software services to help organizations move to a paperless workflow." data-th="ออกแบบแพลตฟอร์มบริการที่ปรึกษา ออกแบบ และพัฒนาซอฟต์แวร์ เพื่อช่วยองค์กรเปลี่ยนผ่านสู่การทำงานแบบ Paperless">A platform offering consulting, design, and software services to help organizations move to a paperless workflow.</p><span class="soon soon-off" data-en="Not available yet" data-th="ยังไม่เปิดให้ชม">Not available yet</span></div></article>
+
+        <article class="card"><div class="cover cv2"><img class="cover-img" src="assets/work-powerpro.jpg" alt="Power Pro Application" loading="lazy" onerror="this.remove()"><span class="cv-label">Power Pro Application</span><span class="yr-badge">2021</span></div>
+          <div class="card-body"><span class="card-tag" data-en="Application" data-th="แอปพลิเคชัน">Application</span><h3>Power Pro Application</h3><p class="meta">Power Pro</p><p class="desc" data-en="An e-commerce app offering products alongside Power Pro's technician services — such as cleaning and repair — in one place." data-th="ออกแบบแอปพลิเคชันอีคอมเมิร์ซที่รวมสินค้าหลากหลายเข้ากับบริการจากช่างของ Power Pro เช่น บริการทำความสะอาดและซ่อมแซม ไว้ในที่เดียว">An e-commerce app combining products with Power Pro's technician services like cleaning and repair.</p><span class="soon soon-off" data-en="Not available yet" data-th="ยังไม่เปิดให้ชม">Not available yet</span></div></article>
+
+        <article class="card"><div class="cover cv3"><img class="cover-img" src="assets/work-risk-scgp.jpg" alt="Risk Management" loading="lazy" onerror="this.remove()"><span class="cv-label">Risk Management</span><span class="yr-badge">2023</span></div>
+          <div class="card-body"><span class="card-tag" data-en="UI Design" data-th="งานออกแบบ UI">UI Design</span><h3>Risk Management</h3><p class="meta">SCGP</p><p class="desc" data-en="A website for employees to complete safety and health risk assessments for their own work areas — identifying hazards and at-risk points." data-th="ออกแบบเว็บไซต์สำหรับให้พนักงานทำแบบประเมินความเสี่ยงด้านความปลอดภัยและสุขภาพในพื้นที่ปฏิบัติงานของตน เพื่อระบุจุดเสี่ยงและอันตราย">A website for employees to assess safety and health risks in their own work areas.</p><span class="soon soon-off" data-en="Not available yet" data-th="ยังไม่เปิดให้ชม">Not available yet</span></div></article>
+
+        <article class="card"><div class="cover cv4"><img class="cover-img" src="assets/work-jobthai.jpg" alt="JobThai Website" loading="lazy" onerror="this.remove()"><span class="cv-label">JobThai Website</span><span class="yr-badge">2019</span></div>
+          <div class="card-body"><span class="card-tag" data-en="UI Design" data-th="งานออกแบบ UI">UI Design</span><h3>JobThai Website</h3><p class="meta">THiNKNET</p><p class="desc" data-en="UI design for JobThai following the New JobThai rebranding concept — incorporating custom-designed illustrations into the interface." data-th="ออกแบบ UI ของ JobThai ตามแนวคิดการ Rebranding ใหม่ของ New JobThai พร้อมนำภาพประกอบที่ออกแบบขึ้นเองมาประกอบในงาน UI">UI design following New JobThai's rebranding concept, with custom illustrations woven into the interface.</p><span class="soon soon-off" data-en="Not available yet" data-th="ยังไม่เปิดให้ชม">Not available yet</span></div></article>
+
+        <article class="card"><div class="cover cv5"><img class="cover-img" src="assets/work-thinknet-shop.jpg" alt="THiNKNET Shop Website" loading="lazy" onerror="this.remove()"><span class="cv-label">THiNKNET Shop Website</span><span class="yr-badge">2019</span></div>
+          <div class="card-body"><span class="card-tag" data-en="UI Design" data-th="งานออกแบบ UI">UI Design</span><h3>THiNKNET Shop Website</h3><p class="meta">THiNKNET</p><p class="desc" data-en="UI design for THiNKNET's shop website, covering the full range of THiNKNET products — including domestic and international travel guide books." data-th="ออกแบบ UI เว็บไซต์ร้านค้าของ THiNKNET ครอบคลุมสินค้าทั้งหมด เช่น หนังสือคู่มือท่องเที่ยวทั้งในและต่างประเทศ">UI design for THiNKNET's shop, covering its full product range including domestic and international travel guide books.</p><span class="soon soon-off" data-en="Not available yet" data-th="ยังไม่เปิดให้ชม">Not available yet</span></div></article>
+
+        <article class="card"><div class="cover cv6"><img class="cover-img" src="assets/work-crypto-deposit.jpg" alt="Crypto Deposit &amp; Withdrawal" loading="lazy" onerror="this.remove()"><span class="cv-label">Crypto Deposit &amp; Withdrawal</span><span class="yr-badge">2026</span></div>
+          <div class="card-body"><span class="card-tag" data-en="Responsive Website" data-th="เว็บไซต์ Responsive">Responsive Website</span><h3>Crypto Deposit &amp; Withdrawal</h3><p class="meta">Bitkub Online Co., Ltd.</p><span class="soon soon-soon" data-en="Coming soon" data-th="กำลังจะมา">Coming soon</span></div></article>
+
+        <article class="card"><div class="cover cv1"><img class="cover-img" src="assets/work-thb-web.jpg" alt="THB Deposit &amp; Withdrawal (Web)" loading="lazy" onerror="this.remove()"><span class="cv-label">THB Deposit &amp; Withdrawal (Web)</span><span class="yr-badge">2026</span></div>
+          <div class="card-body"><span class="card-tag" data-en="Responsive Website" data-th="เว็บไซต์ Responsive">Responsive Website</span><h3>THB Deposit &amp; Withdrawal (Web)</h3><p class="meta">Bitkub Online Co., Ltd.</p><span class="soon soon-soon" data-en="Coming soon" data-th="กำลังจะมา">Coming soon</span></div></article>
+
+        <article class="card"><div class="cover cv2"><img class="cover-img" src="assets/work-transaction-history.jpg" alt="Transaction History" loading="lazy" onerror="this.remove()"><span class="cv-label">Transaction History</span><span class="yr-badge">2026</span></div>
+          <div class="card-body"><span class="card-tag" data-en="Responsive Website" data-th="เว็บไซต์ Responsive">Responsive Website</span><h3>Transaction History</h3><p class="meta">Bitkub Online Co., Ltd.</p><span class="soon soon-soon" data-en="Coming soon" data-th="กำลังจะมา">Coming soon</span></div></article>
+
+        <article class="card"><div class="cover cv3"><img class="cover-img" src="assets/work-order-history.jpg" alt="Order History" loading="lazy" onerror="this.remove()"><span class="cv-label">Order History</span><span class="yr-badge">2026</span></div>
+          <div class="card-body"><span class="card-tag" data-en="Responsive Website" data-th="เว็บไซต์ Responsive">Responsive Website</span><h3>Order History</h3><p class="meta">Bitkub Online Co., Ltd.</p><span class="soon soon-soon" data-en="Coming soon" data-th="กำลังจะมา">Coming soon</span></div></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Pongsakorn Kerdking</span>
+    <a href="graphics.html" data-en="See graphic work →" data-th="ดูงานกราฟิก →">See graphic work →</a>
+    <a href="index.html" data-en="Back to home ↑" data-th="กลับหน้าแรก ↑">Back to home ↑</a>
+  </div>
+</footer>
+
+<script>
+  function setLang(lang){
+    document.documentElement.lang=lang;
+    document.querySelectorAll("[data-en]").forEach(function(el){
+      var v=el.getAttribute("data-"+lang); if(v!==null) el.textContent=v;
+    });
+    document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("active",b.dataset.lang===lang);});
+    try{localStorage.setItem("lang",lang);}catch(e){}
+  }
+  var saved="en"; try{saved=localStorage.getItem("lang")||"en";}catch(e){}
+  setLang(saved);
+  (function(){
+    var heroEls=[].slice.call(document.querySelectorAll(".page-hero .back,.page-hero .label,.page-hero h1,.page-hero p,.page-hero .count"));
+    var cards=[].slice.call(document.querySelectorAll(".card"));
+    var all=heroEls.concat(cards);
+    all.forEach(function(e){e.classList.add("reveal");});
+    cards.forEach(function(c,i){c.style.transitionDelay=(i%3*0.07+0.03)+"s";});
+    if(!("IntersectionObserver" in window)||(window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches)){all.forEach(function(e){e.classList.add("in");});return;}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:0.06,rootMargin:"0px 0px -4% 0px"});
+    all.forEach(function(e){io.observe(e);});
+    setTimeout(function(){all.forEach(function(e){e.classList.add("in");});},1500);
+  })();
+</script>
+<script>
+  (function(){
+    var fine=window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+    if(!fine) return;
+    var dot=document.getElementById("cursorDot"), ring=document.getElementById("cursorRing");
+    if(!dot||!ring) return;
+    var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+    document.body.classList.add("cursor-ready");
+    addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY;dot.style.left=mx+"px";dot.style.top=my+"px";});
+    (function loop(){rx+=(mx-rx)*0.18;ry+=(my-ry)*0.18;ring.style.left=rx+"px";ring.style.top=ry+"px";requestAnimationFrame(loop);})();
+    document.querySelectorAll("a,button,.card,.mcard,.lang button,.scroll-cue").forEach(function(el){el.addEventListener("mouseenter",function(){document.body.classList.add("cursor-hover");});el.addEventListener("mouseleave",function(){document.body.classList.remove("cursor-hover");});});
+    addEventListener("mouseout",function(e){if(!e.relatedTarget){dot.style.opacity=0;ring.style.opacity=0;}});
+    addEventListener("mouseover",function(){dot.style.opacity="";ring.style.opacity="";});
+  })();
+</script>
+</body>
+</html>
