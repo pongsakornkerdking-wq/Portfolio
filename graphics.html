@@ -102,6 +102,53 @@
   /* spacing fixes */
   .col .p + .ticks{margin-top:18px}
   .lead + .insights{margin-top:26px}
+
+  /* ---------- Mobile hamburger menu ---------- */
+  .menu-btn{display:none;order:1;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+  .menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .25s ease,opacity .2s ease}
+  header.menu-open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  header.menu-open .menu-btn span:nth-child(2){opacity:0}
+  header.menu-open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  html.menu-lock,html.menu-lock body{overflow:hidden}
+  @keyframes menuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  @media(max-width:900px){
+    .nav-right{gap:10px}
+    .menu-btn{display:inline-flex}
+    header.menu-open .nav-links{display:flex;position:absolute;top:100%;left:0;right:0;height:calc(100vh - 64px);height:calc(100dvh - 64px);flex-direction:column;gap:0;padding:12px 22px calc(24px + env(safe-area-inset-bottom));background:#0a0c12;overflow-y:auto;animation:menuIn .25s ease}
+    header.menu-open .nav-links a{padding:16px 0;font-size:17px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--line)}
+    header.menu-open .nav-links a.active::after{display:none}
+    header.menu-open .nav-links a.active{color:var(--accent-soft)}
+  }
+  .nav-cta .pill{white-space:nowrap}
+  @media(max-width:480px){
+    .wrap,.nav{padding-left:16px;padding-right:16px}
+    .brand{font-size:16px}
+    .nav-right,.nav-cta{gap:6px}
+    .menu-btn{width:36px;height:36px}
+    .nav-cta .pill{padding-left:10px;padding-right:10px;font-size:12px;gap:5px}
+    header.menu-open .nav-links{padding-left:16px;padding-right:16px}
+  }
+  @media(max-width:379px){
+    .nav-cta .pill-ghost span{display:none}
+  }
+  /* ---------- Status badge ---------- */
+  .card-body .soon{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#f0b866;background:rgba(240,184,102,.12);border:1px solid rgba(240,184,102,.45);border-radius:999px;padding:5px 12px}
+  .card-body .soon::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  /* Coming soon — amber (upcoming) */
+  .card-body .soon.soon-soon{color:#f0b866;background:rgba(240,184,102,.12);border-color:rgba(240,184,102,.45)}
+  /* Not available yet — slate (inactive) */
+  .card-body .soon.soon-off{color:#9aa4bd;background:rgba(154,164,189,.12);border-color:rgba(154,164,189,.4)}
+  /* Unavailable cards: don't look clickable */
+  .card:has(.soon){cursor:default}
+  /* ---------- Filter tabs ---------- */
+  .filters{display:flex;gap:8px;margin-bottom:44px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar{display:none}
+  .filter{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:9px 16px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:color .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
+  .filter:hover{color:var(--ink);border-color:var(--muted)}
+  .filter.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .cat-block[hidden]{display:none}
+  .filters.filtered ~ .cat-block + .cat-block{margin-top:0}
+  .label.reveal{display:inline-block}
 </style>
 </head>
 <body>
@@ -119,7 +166,7 @@
         <a href="index.html#experience" data-i18n="nav_exp">Experience</a>
         <a href="index.html#about" data-i18n="nav_about">About</a>
       </nav>
-      <div class="lang"><button data-lang="en" class="active" onclick="setLang('en')">EN</button><button data-lang="th" onclick="setLang('th')">TH</button></div>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button>
       <div class="nav-cta">
         <a href="https://drive.google.com/file/d/1Tb0K4JQUInpyHcEoQNanhcq2Axi8YFrU/view?usp=sharing" target="_blank" rel="noopener" class="pill pill-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg><span data-i18n="nav_resume">Resume</span></a>
         <a href="index.html#contact" class="pill pill-primary" data-i18n="nav_contact">Contact Me</a>
@@ -135,7 +182,7 @@
       <a href="index.html" class="back">← <span data-i18n="back">Back to home</span></a>
       <span class="label">(02) — <span data-i18n="kicker">Visual &amp; Brand</span></span>
       <h1 data-i18n="title">Graphic Design</h1>
-      <p data-i18n="sub">Print, digital, and campaign design spanning brand identity, marketing media, and custom illustration — the visual craft behind the products.</p>
+      <p data-i18n="sub">A collection of graphic design projects across brand identity, print, digital media, and marketing campaigns — combining visual communication, creative thinking, and attention to detail.</p>
       <p class="count"><b>14</b> <span data-i18n="count">works</span></p>
     </div>
   </section>
@@ -144,49 +191,55 @@
     <div class="sglow" style="left:-9%;top:26%;width:520px;height:520px;opacity:.8"></div>
     <div class="wrap">
 
-      <div class="cat-block">
-        <div class="cat-head"><h2 data-en="Print & Digital Media" data-th="สื่อสิ่งพิมพ์ & ดิจิทัล">Print &amp; Digital Media</h2><span class="cat-n">09</span></div>
+      <div class="filters" role="tablist" aria-label="Filter works">
+        <button type="button" class="filter active" role="tab" aria-selected="true" data-filter="all">All</button>
+        <button type="button" class="filter" role="tab" aria-selected="false" data-filter="print">Print &amp; Digital Media</button>
+        <button type="button" class="filter" role="tab" aria-selected="false" data-filter="banner">Banner &amp; Ads</button>
+        <button type="button" class="filter" role="tab" aria-selected="false" data-filter="illus">Illustration &amp; Character Design</button>
+      </div>
+      <div class="cat-block" data-cat="print">
+        <div class="cat-head"><h2 data-en="Print & Digital Media" data-th="สื่อสิ่งพิมพ์ & ดิจิทัล">Print &amp; Digital Media</h2></div>
         <div class="grid">
-          <article class="card"><div class="cover cv1"><img class="cover-img" src="assets/graphic-tiewlasud-taipei.jpg" alt="TIEWLASUD Taipei guide book" loading="lazy" onerror="this.remove()"><span class="cv-label">TIEWLASUD — Taipei</span><span class="yr-badge">2019</span></div>
-            <div class="card-body"><span class="card-tag" data-en="Print" data-th="งานพิมพ์">Print</span><h3>TIEWLASUD — Taipei</h3><p class="meta">The Guide Book · THiNKNET</p></div></article>
-          <article class="card"><div class="cover cv2"><img class="cover-img" src="assets/graphic-tiewlasud-taiwan.jpg" alt="TIEWLASUD Taiwan guide book" loading="lazy" onerror="this.remove()"><span class="cv-label">TIEWLASUD — Taiwan</span><span class="yr-badge">2019</span></div>
-            <div class="card-body"><span class="card-tag" data-en="Print" data-th="งานพิมพ์">Print</span><h3>TIEWLASUD — Taiwan</h3><p class="meta">The Guide Book · THiNKNET</p></div></article>
-          <article class="card"><div class="cover cv3"><img class="cover-img" src="assets/graphic-chemistry-brochure.jpg" alt="Chemistry brochure" loading="lazy" onerror="this.remove()"><span class="cv-label">Chemistry Brochure</span><span class="yr-badge">2020</span></div>
-            <div class="card-body"><span class="card-tag" data-en="Print" data-th="งานพิมพ์">Print</span><h3>Chemistry Brochure</h3><p class="meta">THiNKNET</p></div></article>
-          <article class="card"><div class="cover cv4"><img class="cover-img" src="assets/graphic-bangkok-map.jpg" alt="Bangkok guide map" loading="lazy" onerror="this.remove()"><span class="cv-label">Bangkok Guide Map</span><span class="yr-badge">2019</span></div>
-            <div class="card-body"><span class="card-tag" data-en="Print" data-th="งานพิมพ์">Print</span><h3>Bangkok Guide Map</h3><p class="meta">THiNKNET</p></div></article>
-          <article class="card"><div class="cover cv5"><img class="cover-img" src="assets/graphic-business-card.jpg" alt="Business card" loading="lazy" onerror="this.remove()"><span class="cv-label">Business Card</span><span class="yr-badge">2019</span></div>
-            <div class="card-body"><span class="card-tag" data-en="Print" data-th="งานพิมพ์">Print</span><h3>Business Card</h3><p class="meta">THiNKNET</p></div></article>
-          <article class="card"><div class="cover cv6"><img class="cover-img" src="assets/graphic-thinknet-bulletin.jpg" alt="THiNKNET bulletin" loading="lazy" onerror="this.remove()"><span class="cv-label">THiNKNET Bulletin</span><span class="yr-badge">2018</span></div>
-            <div class="card-body"><span class="card-tag" data-en="Print" data-th="งานพิมพ์">Print</span><h3>THiNKNET Bulletin</h3><p class="meta">THiNKNET</p></div></article>
-          <article class="card"><div class="cover cv1"><img class="cover-img" src="assets/graphic-learn-anywhere.jpg" alt="Learn Anywhere brochure" loading="lazy" onerror="this.remove()"><span class="cv-label">Learn Anywhere Brochure</span><span class="yr-badge">2020</span></div>
-            <div class="card-body"><span class="card-tag" data-en="Print" data-th="งานพิมพ์">Print</span><h3>Learn Anywhere Brochure</h3><p class="meta">Ondemand</p></div></article>
-          <article class="card"><div class="cover cv2"><img class="cover-img" src="assets/graphic-planner-2021.jpg" alt="Planner 2021 design" loading="lazy" onerror="this.remove()"><span class="cv-label">Planner 2021 Design</span><span class="yr-badge">2020</span></div>
-            <div class="card-body"><span class="card-tag" data-en="Print" data-th="งานพิมพ์">Print</span><h3>Planner 2021 Design</h3><p class="meta">Ondemand</p></div></article>
-          <article class="card"><div class="cover cv3"><img class="cover-img" src="assets/graphic-yamaguchi.jpg" alt="Yamaguchi cycling tour interactive guide" loading="lazy" onerror="this.remove()"><span class="cv-label">Yamaguchi Cycling Tour</span><span class="yr-badge">2018</span></div>
-            <div class="card-body"><span class="card-tag" data-en="Digital" data-th="ดิจิทัล">Digital</span><h3>Yamaguchi Cycling Tour</h3><p class="meta">Interactive Guide Book · THiNKNET</p></div></article>
+          <a class="card" href="graphic-tiewlasud-taipei.html"><div class="cover cv1"><img class="cover-img" src="assets/graphic-tiewlasud-taipei.jpg" alt="TIEWLASUD Taipei guide book" loading="lazy" onerror="this.remove()"><span class="cv-label">TIEWLASUD — Taipei</span><span class="yr-badge">2019</span></div>
+            <div class="card-body"><span class="card-tag" data-en="Print" data-th="งานพิมพ์">Print</span><h3>TIEWLASUD — Taipei</h3><p class="meta">The Guide Book · THiNKNET</p></div></a>
+          <a class="card" href="graphic-tiewlasud-taiwan.html"><div class="cover cv2"><img class="cover-img" src="assets/graphic-tiewlasud-taiwan.jpg" alt="TIEWLASUD Taiwan guide book" loading="lazy" onerror="this.remove()"><span class="cv-label">TIEWLASUD — Taiwan</span><span class="yr-badge">2019</span></div>
+            <div class="card-body"><span class="card-tag" data-en="Print" data-th="งานพิมพ์">Print</span><h3>TIEWLASUD — Taiwan</h3><p class="meta">The Guide Book · THiNKNET</p></div></a>
+          <a class="card" href="graphic-chemistry-brochure.html"><div class="cover cv3"><img class="cover-img" src="assets/graphic-chemistry-brochure.jpg" alt="Chemistry brochure" loading="lazy" onerror="this.remove()"><span class="cv-label">Chemistry Brochure</span><span class="yr-badge">2020</span></div>
+            <div class="card-body"><span class="card-tag" data-en="Print" data-th="งานพิมพ์">Print</span><h3>Chemistry Brochure</h3><p class="meta">THiNKNET</p></div></a>
+          <a class="card" href="graphic-bangkok-map.html"><div class="cover cv4"><img class="cover-img" src="assets/graphic-bangkok-map.jpg" alt="Bangkok guide map" loading="lazy" onerror="this.remove()"><span class="cv-label">Bangkok Guide Map</span><span class="yr-badge">2019</span></div>
+            <div class="card-body"><span class="card-tag" data-en="Print" data-th="งานพิมพ์">Print</span><h3>Bangkok Guide Map</h3><p class="meta">THiNKNET</p></div></a>
+          <a class="card" href="graphic-business-card.html"><div class="cover cv5"><img class="cover-img" src="assets/graphic-business-card.jpg" alt="Business card" loading="lazy" onerror="this.remove()"><span class="cv-label">Business Card</span><span class="yr-badge">2019</span></div>
+            <div class="card-body"><span class="card-tag" data-en="Print" data-th="งานพิมพ์">Print</span><h3>Business Card</h3><p class="meta">THiNKNET</p></div></a>
+          <a class="card" href="graphic-thinknet-bulletin.html"><div class="cover cv6"><img class="cover-img" src="assets/graphic-thinknet-bulletin.jpg" alt="THiNKNET bulletin" loading="lazy" onerror="this.remove()"><span class="cv-label">THiNKNET Bulletin</span><span class="yr-badge">2018</span></div>
+            <div class="card-body"><span class="card-tag" data-en="Print" data-th="งานพิมพ์">Print</span><h3>THiNKNET Bulletin</h3><p class="meta">THiNKNET</p></div></a>
+          <a class="card" href="graphic-learn-anywhere.html"><div class="cover cv1"><img class="cover-img" src="assets/graphic-learn-anywhere.jpg" alt="Learn Anywhere brochure" loading="lazy" onerror="this.remove()"><span class="cv-label">Learn Anywhere Brochure</span><span class="yr-badge">2020</span></div>
+            <div class="card-body"><span class="card-tag" data-en="Print" data-th="งานพิมพ์">Print</span><h3>Learn Anywhere Brochure</h3><p class="meta">Ondemand</p></div></a>
+          <a class="card" href="graphic-planner-2021.html"><div class="cover cv2"><img class="cover-img" src="assets/graphic-planner-2021.jpg" alt="Planner 2021 design" loading="lazy" onerror="this.remove()"><span class="cv-label">Planner 2021 Design</span><span class="yr-badge">2020</span></div>
+            <div class="card-body"><span class="card-tag" data-en="Print" data-th="งานพิมพ์">Print</span><h3>Planner 2021 Design</h3><p class="meta">Ondemand</p></div></a>
+          <a class="card" href="graphic-yamaguchi.html"><div class="cover cv3"><img class="cover-img" src="assets/graphic-yamaguchi.jpg" alt="Yamaguchi cycling tour interactive guide" loading="lazy" onerror="this.remove()"><span class="cv-label">Yamaguchi Cycling Tour</span><span class="yr-badge">2018</span></div>
+            <div class="card-body"><span class="card-tag" data-en="Digital" data-th="ดิจิทัล">Digital</span><h3>Yamaguchi Cycling Tour</h3><p class="meta">Interactive Guide Book · THiNKNET</p></div></a>
         </div>
       </div>
 
-      <div class="cat-block">
-        <div class="cat-head"><h2 data-en="Banner & Ads" data-th="แบนเนอร์ & โฆษณา">Banner &amp; Ads</h2><span class="cat-n">03</span></div>
+      <div class="cat-block" data-cat="banner">
+        <div class="cat-head"><h2 data-en="Banner & Ads" data-th="แบนเนอร์ & โฆษณา">Banner &amp; Ads</h2></div>
         <div class="grid">
-          <article class="card"><div class="cover cv4"><img class="cover-img" src="assets/graphic-banner-thinknet.jpg" alt="THiNKNET banners and ads" loading="lazy" onerror="this.remove()"><span class="cv-label">THiNKNET Banners & Ads</span></div>
-            <div class="card-body"><span class="card-tag" data-en="Banner & Ads" data-th="แบนเนอร์ & โฆษณา">Banner &amp; Ads</span><h3>THiNKNET Banners &amp; Ads</h3><p class="meta">THiNKNET</p></div></article>
-          <article class="card"><div class="cover cv5"><img class="cover-img" src="assets/graphic-banner-ondemand.jpg" alt="Ondemand banners and ads" loading="lazy" onerror="this.remove()"><span class="cv-label">Ondemand Banners & Ads</span></div>
-            <div class="card-body"><span class="card-tag" data-en="Banner & Ads" data-th="แบนเนอร์ & โฆษณา">Banner &amp; Ads</span><h3>Ondemand Banners &amp; Ads</h3><p class="meta">Ondemand</p></div></article>
-          <article class="card"><div class="cover cv6"><img class="cover-img" src="assets/graphic-banner-learn.jpg" alt="LEARN Corporation banners and ads" loading="lazy" onerror="this.remove()"><span class="cv-label">LEARN Corporation Ads</span></div>
-            <div class="card-body"><span class="card-tag" data-en="Banner & Ads" data-th="แบนเนอร์ & โฆษณา">Banner &amp; Ads</span><h3>LEARN Corporation Ads</h3><p class="meta">LEARN Corporation</p></div></article>
+          <a class="card" href="graphic-banner-thinknet.html"><div class="cover cv4"><img class="cover-img" src="assets/graphic-banner-thinknet.jpg" alt="THiNKNET banners and ads" loading="lazy" onerror="this.remove()"><span class="cv-label">THiNKNET Banners & Ads</span></div>
+            <div class="card-body"><span class="card-tag" data-en="Banner & Ads" data-th="แบนเนอร์ & โฆษณา">Banner &amp; Ads</span><h3>THiNKNET Banners &amp; Ads</h3><p class="meta">THiNKNET</p></div></a>
+          <a class="card" href="graphic-banner-ondemand.html"><div class="cover cv5"><img class="cover-img" src="assets/graphic-banner-ondemand.jpg" alt="Ondemand banners and ads" loading="lazy" onerror="this.remove()"><span class="cv-label">Ondemand Banners & Ads</span></div>
+            <div class="card-body"><span class="card-tag" data-en="Banner & Ads" data-th="แบนเนอร์ & โฆษณา">Banner &amp; Ads</span><h3>Ondemand Banners &amp; Ads</h3><p class="meta">Ondemand</p></div></a>
+          <a class="card" href="graphic-banner-learn.html"><div class="cover cv6"><img class="cover-img" src="assets/graphic-banner-learn.jpg" alt="LEARN Corporation Facebook page content posts" loading="lazy" onerror="this.remove()"><span class="cv-label">Social Media Posts</span></div>
+            <div class="card-body"><span class="card-tag" data-en="Social Media" data-th="โซเชียลมีเดีย">Social Media</span><h3>Social Media Posts</h3><p class="meta">LEARN Corporation</p></div></a>
         </div>
       </div>
 
-      <div class="cat-block">
-        <div class="cat-head"><h2 data-en="Illustration & Character Design" data-th="ภาพประกอบ & ออกแบบคาแรกเตอร์">Illustration &amp; Character Design</h2><span class="cat-n">02</span></div>
+      <div class="cat-block" data-cat="illus">
+        <div class="cat-head"><h2 data-en="Illustration & Character Design" data-th="ภาพประกอบ & ออกแบบคาแรกเตอร์">Illustration &amp; Character Design</h2></div>
         <div class="grid">
           <article class="card"><div class="cover cv1"><img class="cover-img" src="assets/graphic-jobthai-illustration.jpg" alt="New JobThai project illustration" loading="lazy" onerror="this.remove()"><span class="cv-label">New JobThai Project</span><span class="yr-badge">2019</span></div>
-            <div class="card-body"><span class="card-tag" data-en="Illustration" data-th="ภาพประกอบ">Illustration</span><h3>New JobThai Project</h3><p class="meta">THiNKNET</p></div></article>
-          <article class="card"><div class="cover cv2"><img class="cover-img" src="assets/graphic-krunok.jpg" alt="Kru Nok Krob character design" loading="lazy" onerror="this.remove()"><span class="cv-label">Kru Nok Krob</span><span class="yr-badge">2019–2020</span></div>
-            <div class="card-body"><span class="card-tag" data-en="Character" data-th="คาแรกเตอร์">Character</span><h3>Kru Nok Krob</h3><p class="meta">LEARN Corporation</p></div></article>
+            <div class="card-body"><span class="card-tag" data-en="Illustration" data-th="ภาพประกอบ">Illustration</span><h3>New JobThai Project</h3><p class="meta">THiNKNET</p><span class="soon soon-off" data-en="Not available yet" data-th="ยังไม่เปิดให้ชม">Not available yet</span></div></article>
+          <a class="card" href="graphic-krunok.html"><div class="cover cv2"><img class="cover-img" src="assets/graphic-krunok.jpg" alt="Kru Nok Krob character design" loading="lazy" onerror="this.remove()"><span class="cv-label">Kru Nok Krob</span><span class="yr-badge">2019–2020</span></div>
+            <div class="card-body"><span class="card-tag" data-en="Character" data-th="คาแรกเตอร์">Character</span><h3>Kru Nok Krob</h3><p class="meta">LEARN Corporation</p></div></a>
         </div>
       </div>
 
@@ -206,7 +259,7 @@
   const i18n={
     en:{nav_home:"Home",nav_work:"UX/UI",nav_graphic:"Graphics",nav_exp:"Experience",nav_about:"About",nav_resume:"Resume",nav_contact:"Contact Me",
       back:"Back to home",kicker:"Visual & Brand",title:"Graphic Design",
-      sub:"Print, digital, and campaign design spanning brand identity, marketing media, and custom illustration — the visual craft behind the products.",
+      sub:"A collection of graphic design projects across brand identity, print, digital media, and marketing campaigns — combining visual communication, creative thinking, and attention to detail.",
       count:"works",
       g1_tag:"Branding",g1_title:"Brand Identity",g1_title2:"Brand Identity System",g1_meta:"Logo & Guidelines",g1_desc:"Logos, color systems, and usage guidelines that give brands a consistent, recognizable presence.",
       g2_tag:"Campaign",g2_title:"Marketing Key Visual",g2_title2:"Marketing Key Visual",g2_meta:"Poster & Ads",g2_desc:"Hero visuals and campaign artwork for promotions, launches, and seasonal marketing pushes.",
@@ -235,9 +288,9 @@
     try{localStorage.setItem('lang',lang);}catch(e){}
   }
   let saved='en';try{saved=localStorage.getItem('lang')||'en';}catch(e){}
-  setLang(saved);
+  setLang('en');
   (function(){
-    const heroEls=[...document.querySelectorAll('.page-hero .back,.page-hero .label,.page-hero h1,.page-hero p,.page-hero .count')];
+    const heroEls=[...document.querySelectorAll('.page-hero .back,.page-hero .label,.page-hero h1,.page-hero p,.page-hero .count,.filters,.cat-head')];
     const cards=[...document.querySelectorAll('.card')];
     const all=heroEls.concat(cards);
     all.forEach(e=>e.classList.add('reveal'));
@@ -264,6 +317,36 @@
     addEventListener("mouseout",function(e){if(!e.relatedTarget){dot.style.opacity=0;ring.style.opacity=0;}});
     addEventListener("mouseover",function(){dot.style.opacity="";ring.style.opacity="";});
   })();
+</script>
+<script>
+(function(){
+  var h=document.querySelector('header'),b=document.querySelector('.menu-btn'),n=document.querySelector('.nav-links');
+  if(!h||!b||!n) return;
+  n.id='siteMenu';
+  function set(o){h.classList.toggle('menu-open',o);document.documentElement.classList.toggle('menu-lock',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');}
+  b.addEventListener('click',function(){set(!h.classList.contains('menu-open'));});
+  n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+  document.addEventListener('click',function(e){if(!h.contains(e.target))set(false);});
+  window.addEventListener('resize',function(){if(window.innerWidth>900)set(false);});
+})();
+</script>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.filter')),blocks=[].slice.call(document.querySelectorAll('.cat-block')),bar=document.querySelector('.filters'),count=document.querySelector('.page-hero .count b');
+  function apply(cat){
+    var n=0;
+    tabs.forEach(function(t){var on=t.dataset.filter===cat;t.classList.toggle('active',on);t.setAttribute('aria-selected',on?'true':'false');});
+    blocks.forEach(function(b){var show=cat==='all'||b.dataset.cat===cat;b.hidden=!show;if(show){var c=b.querySelectorAll('.card');n+=c.length;c.forEach(function(x){x.classList.add('in');});}});
+    bar.classList.toggle('filtered',cat!=='all');
+    if(count) count.textContent=n;
+  }
+  var valid=tabs.map(function(t){return t.dataset.filter;});
+  function fromHash(){var h=location.hash.replace('#','');return valid.indexOf(h)>-1?h:'all';}
+  tabs.forEach(function(t){t.addEventListener('click',function(){var c=t.dataset.filter;apply(c);try{history.replaceState(null,'',c==='all'?location.pathname+location.search:'#'+c);}catch(e){}});});
+  window.addEventListener('hashchange',function(){apply(fromHash());});
+  apply(fromHash());
+})();
 </script>
 </body>
 </html>

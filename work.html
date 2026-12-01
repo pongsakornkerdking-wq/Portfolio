@@ -111,6 +111,43 @@
   /* spacing fixes */
   .col .p + .ticks{margin-top:18px}
   .lead + .insights{margin-top:26px}
+
+  /* ---------- Mobile hamburger menu ---------- */
+  .menu-btn{display:none;order:1;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+  .menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .25s ease,opacity .2s ease}
+  header.menu-open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  header.menu-open .menu-btn span:nth-child(2){opacity:0}
+  header.menu-open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  html.menu-lock,html.menu-lock body{overflow:hidden}
+  @keyframes menuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  @media(max-width:900px){
+    .nav-right{gap:10px}
+    .menu-btn{display:inline-flex}
+    header.menu-open .nav-links{display:flex;position:absolute;top:100%;left:0;right:0;height:calc(100vh - 64px);height:calc(100dvh - 64px);flex-direction:column;gap:0;padding:12px 22px calc(24px + env(safe-area-inset-bottom));background:#0a0c12;overflow-y:auto;animation:menuIn .25s ease}
+    header.menu-open .nav-links a{padding:16px 0;font-size:17px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--line)}
+    header.menu-open .nav-links a.active::after{display:none}
+    header.menu-open .nav-links a.active{color:var(--accent-soft)}
+  }
+  .nav-cta .pill{white-space:nowrap}
+  @media(max-width:480px){
+    .wrap,.nav{padding-left:16px;padding-right:16px}
+    .brand{font-size:16px}
+    .nav-right,.nav-cta{gap:6px}
+    .menu-btn{width:36px;height:36px}
+    .nav-cta .pill{padding-left:10px;padding-right:10px;font-size:12px;gap:5px}
+    header.menu-open .nav-links{padding-left:16px;padding-right:16px}
+  }
+  @media(max-width:379px){
+    .nav-cta .pill-ghost span{display:none}
+  }
+  /* ---------- Filter tabs ---------- */
+  .filters{display:flex;gap:8px;margin-bottom:40px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar{display:none}
+  .filter{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:9px 16px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:color .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
+  .filter:hover{color:var(--ink);border-color:var(--muted)}
+  .filter.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .grid .card[hidden]{display:none}
+  .label.reveal{display:inline-block}
 </style>
 </head>
 <body>
@@ -128,7 +165,7 @@
         <a href="index.html#experience" data-en="Experience" data-th="ประสบการณ์">Experience</a>
         <a href="index.html#about" data-en="About" data-th="เกี่ยวกับ">About</a>
       </nav>
-      <div class="lang"><button data-lang="en" class="active" onclick="setLang('en')">EN</button><button data-lang="th" onclick="setLang('th')">TH</button></div>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button>
       <div class="nav-cta">
         <a href="https://drive.google.com/file/d/1Tb0K4JQUInpyHcEoQNanhcq2Axi8YFrU/view?usp=sharing" target="_blank" rel="noopener" class="pill pill-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg><span data-en="Resume" data-th="เรซูเม่">Resume</span></a>
         <a href="index.html#contact" class="pill pill-primary" data-en="Contact Me" data-th="ติดต่อฉัน">Contact Me</a>
@@ -144,7 +181,7 @@
       <a href="index.html" class="back">← <span data-en="Back to home" data-th="กลับหน้าแรก">Back to home</span></a>
       <span class="label">(01) — <span data-en="Selected Work" data-th="ผลงานคัดสรร">Selected Work</span></span>
       <h1 data-en="UX/UI Work" data-th="ผลงาน UX/UI">UX/UI Work</h1>
-      <p data-en="A complete overview of my UX/UI projects across fintech, insurance, corporate, and membership — from research and information architecture to shipped UI." data-th="ภาพรวมผลงาน UX/UI ทั้งหมดของผม ครอบคลุมกลุ่มฟินเทค ประกันภัย องค์กร และงานสมาชิก ตั้งแต่การวิจัยและวางโครงสร้างข้อมูล จนถึงการออกแบบ UI ที่ส่งมอบจริง">A complete overview of my UX/UI projects across fintech, insurance, corporate, and membership — from research and information architecture to shipped UI.</p>
+      <p data-en="A collection of UX/UI projects across fintech, insurance, corporate platforms, and membership experiences — covering the design journey from understanding user needs and business goals to creating intuitive, user-centered digital products." data-th="ภาพรวมผลงาน UX/UI ทั้งหมดของผม ครอบคลุมกลุ่มฟินเทค ประกันภัย องค์กร และงานสมาชิก ตั้งแต่การวิจัยและวางโครงสร้างข้อมูล จนถึงการออกแบบ UI ที่ส่งมอบจริง">A collection of UX/UI projects across fintech, insurance, corporate platforms, and membership experiences — covering the design journey from understanding user needs and business goals to creating intuitive, user-centered digital products.</p>
       <p class="count"><b>21</b> <span data-en="projects" data-th="โปรเจกต์">projects</span></p>
     </div>
   </section>
@@ -153,68 +190,74 @@
     <div class="sglow" style="left:-9%;top:16%;width:520px;height:520px;opacity:.8"></div>
     <div class="sglow" style="right:-9%;top:58%;width:540px;height:540px;opacity:.7"></div>
     <div class="wrap">
+      <div class="filters" role="tablist" aria-label="Filter projects">
+        <button type="button" class="filter active" role="tab" aria-selected="true" data-filter="all">All</button>
+        <button type="button" class="filter" role="tab" aria-selected="false" data-filter="app">Application</button>
+        <button type="button" class="filter" role="tab" aria-selected="false" data-filter="web">Website</button>
+        <button type="button" class="filter" role="tab" aria-selected="false" data-filter="webapp">Web App &amp; Microsite</button>
+      </div>
       <div class="grid">
-        <a class="card" href="case-thb-deposit.html"><div class="cover cv1"><img class="cover-img" src="assets/work-thb.jpg" alt="THB Deposit &amp; Withdrawal" loading="lazy" onerror="this.remove()"><span class="cv-label">THB Deposit &amp; Withdrawal</span><span class="yr-badge">2025</span></div>
+        <a class="card" href="case-thb-deposit.html" data-cat="app"><div class="cover cv1"><img class="cover-img" src="assets/work-thb.jpg" alt="THB Deposit &amp; Withdrawal" loading="lazy" onerror="this.remove()"><span class="cv-label">THB Deposit &amp; Withdrawal</span><span class="yr-badge">2025</span></div>
           <div class="card-body"><span class="card-tag" data-en="Fintech · Application" data-th="Fintech · แอปพลิเคชัน">Fintech · Application</span><h3>THB Deposit &amp; Withdrawal</h3><p class="meta">Bitkub Online Co., Ltd.</p><p class="desc" data-en="End-to-end UX/UI for THB deposit &amp; withdrawal on Bitkub's Flutter app — improving transaction clarity, reducing errors, and building user confidence." data-th="ออกแบบประสบการณ์ UX/UI แบบครบวงจรสำหรับการฝาก-ถอนเงินบาทบนแอปพลิเคชัน Flutter ของ Bitkub เพื่อเพิ่มความชัดเจนของธุรกรรม ลดข้อผิดพลาด และสร้างความมั่นใจให้ผู้ใช้">End-to-end UX/UI for THB deposit &amp; withdrawal on Bitkub's Flutter app — improving transaction clarity, reducing errors, and building user confidence.</p></div></a>
 
-        <a class="card" href="case-bitkub-privilege.html"><div class="cover cv2"><img class="cover-img" src="assets/work-privilege.jpg" alt="Bitkub Privilege" loading="lazy" onerror="this.remove()"><span class="cv-label">Bitkub Privilege</span><span class="yr-badge">2025</span></div>
+        <a class="card" href="case-bitkub-privilege.html" data-cat="app"><div class="cover cv2"><img class="cover-img" src="assets/work-privilege.jpg" alt="Bitkub Privilege" loading="lazy" onerror="this.remove()"><span class="cv-label">Bitkub Privilege</span><span class="yr-badge">2025</span></div>
           <div class="card-body"><span class="card-tag" data-en="Membership · Web &amp; App" data-th="สมาชิก · เว็บ &amp; แอป">Membership · Web &amp; App</span><h3>Bitkub Privilege</h3><p class="meta">Bitkub Online Co., Ltd.</p><p class="desc" data-en="Membership &amp; rewards platform — simplifying tier progression, benefits, and reward redemption to drive engagement." data-th="ออกแบบ UX/UI ให้แพลตฟอร์มสมาชิกและสิทธิประโยชน์ โดยทำให้การเลื่อนระดับ การสะสมคะแนน และการแลกรางวัลเข้าใจง่าย เพื่อกระตุ้นการมีส่วนร่วมอย่างต่อเนื่อง">Membership &amp; rewards platform — simplifying tier progression, benefits, and reward redemption to drive engagement.</p></div></a>
 
-        <a class="card" href="case-bitkub-saver.html"><div class="cover cv3"><img class="cover-img" src="assets/work-saver.jpg" alt="Bitkub Saver" loading="lazy" onerror="this.remove()"><span class="cv-label">Bitkub Saver</span><span class="yr-badge">2024</span></div>
+        <a class="card" href="case-bitkub-saver.html" data-cat="web"><div class="cover cv3"><img class="cover-img" src="assets/work-saver.jpg" alt="Bitkub Saver" loading="lazy" onerror="this.remove()"><span class="cv-label">Bitkub Saver</span><span class="yr-badge">2024</span></div>
           <div class="card-body"><span class="card-tag" data-en="Subscription · Website" data-th="สมัครสมาชิก · เว็บไซต์">Subscription · Website</span><h3>Bitkub Saver</h3><p class="meta">Bitkub Online Co., Ltd.</p><p class="desc" data-en="A responsive subscription platform — simplifying package comparison and sign-up for fee-saving plans." data-th="ออกแบบ UX/UI ให้แพลตฟอร์มสมัครสมาชิกแบบ Responsive เพื่อให้ผู้ใช้เปรียบเทียบแพ็กเกจและสมัครแผนประหยัดค่าธรรมเนียมได้อย่างสะดวก">A responsive subscription platform — simplifying package comparison and sign-up for fee-saving plans.</p></div></a>
 
-        <a class="card" href="case-sompo-tamjai.html"><div class="cover cv4"><img class="cover-img" src="assets/work-sompo.jpg" alt="Sompo TAMJAI Car Insurance" loading="lazy" onerror="this.remove()"><span class="cv-label">Sompo TAMJAI Car Insurance</span><span class="yr-badge">2023–2024</span></div>
+        <a class="card" href="case-sompo-tamjai.html" data-cat="webapp"><div class="cover cv4"><img class="cover-img" src="assets/work-sompo.jpg" alt="Sompo TAMJAI Car Insurance" loading="lazy" onerror="this.remove()"><span class="cv-label">Sompo TAMJAI Car Insurance</span><span class="yr-badge">2023–2024</span></div>
           <div class="card-body"><span class="card-tag" data-en="Insurance · Web App" data-th="ประกันภัย · เว็บแอป">Insurance · Web App</span><h3>Sompo TAMJAI Car Insurance</h3><p class="meta">Sompo Insurance</p><p class="desc" data-en="Customizable car insurance across website and LINE — making policy customization and online purchase more accessible." data-th="ออกแบบ UX/UI ให้แพลตฟอร์มประกันรถยนต์ที่ปรับแต่งความคุ้มครองได้ ทั้งบนเว็บและ LINE เพื่อให้การเลือกแผนและซื้อประกันออนไลน์สะดวกและเข้าถึงง่าย">Customizable car insurance across website and LINE — making policy customization and online purchase more accessible.</p></div></a>
 
-        <a class="card" href="case-mec-engineering.html"><div class="cover cv5"><img class="cover-img" src="assets/work-mec.jpg" alt="MEC Engineering Website" loading="lazy" onerror="this.remove()"><span class="cv-label">MEC Engineering Website</span><span class="yr-badge">2024</span></div>
+        <a class="card" href="case-mec-engineering.html" data-cat="web"><div class="cover cv5"><img class="cover-img" src="assets/work-mec.jpg" alt="MEC Engineering Website" loading="lazy" onerror="this.remove()"><span class="cv-label">MEC Engineering Website</span><span class="yr-badge">2024</span></div>
           <div class="card-body"><span class="card-tag" data-en="Corporate · Website" data-th="องค์กร · เว็บไซต์">Corporate · Website</span><h3>MEC Engineering Website</h3><p class="meta">MEC Engineering</p><p class="desc" data-en="Corporate website redesign — IA, user flow, UI, and prototypes reflecting the company's new brand direction." data-th="ออกแบบเว็บไซต์องค์กรใหม่แบบครบวงจร ตั้งแต่ Information Architecture, User Flow และ UI ไปจนถึงต้นแบบ เพื่อสะท้อนทิศทางแบรนด์ใหม่ขององค์กร">Corporate website redesign — IA, user flow, UI, and prototypes reflecting the company's new brand direction.</p></div></a>
 
-        <a class="card" href="case-vajira-donation.html"><div class="cover cv6"><img class="cover-img" src="assets/work-vajira.jpg" alt="VAJIRA Donation Website" loading="lazy" onerror="this.remove()"><span class="cv-label">VAJIRA Donation Website</span><span class="yr-badge">2022</span></div>
+        <a class="card" href="case-vajira-donation.html" data-cat="web"><div class="cover cv6"><img class="cover-img" src="assets/work-vajira.jpg" alt="VAJIRA Donation Website" loading="lazy" onerror="this.remove()"><span class="cv-label">VAJIRA Donation Website</span><span class="yr-badge">2022</span></div>
           <div class="card-body"><span class="card-tag" data-en="Donation · Website" data-th="บริจาค · เว็บไซต์">Donation · Website</span><h3>VAJIRA Donation Website</h3><p class="meta">VAJIRA</p><p class="desc" data-en="Simplifying the donation process and information clarity to encourage online fundraising for medical equipment." data-th="ออกแบบ UX/UI ให้ขั้นตอนการบริจาคและการสื่อสารข้อมูลชัดเจนขึ้น เพื่อส่งเสริมการระดมทุนออนไลน์สำหรับจัดหาอุปกรณ์การแพทย์">Simplifying the donation process and information clarity to encourage online fundraising for medical equipment.</p></div></a>
 
-        <a class="card" href="case-songkran-ktb.html"><div class="cover cv1"><img class="cover-img" src="assets/work-songkran-ktb.jpg" alt="Songkran Festival with Krungthai" loading="lazy" onerror="this.remove()"><span class="cv-label">Songkran Festival with Krungthai</span><span class="yr-badge">2021</span></div>
+        <a class="card" href="case-songkran-ktb.html" data-cat="webapp"><div class="cover cv1"><img class="cover-img" src="assets/work-songkran-ktb.jpg" alt="Songkran Festival with Krungthai" loading="lazy" onerror="this.remove()"><span class="cv-label">Songkran Festival with Krungthai</span><span class="yr-badge">2021</span></div>
           <div class="card-body"><span class="card-tag" data-en="Microsite · Campaign" data-th="ไมโครไซต์ · แคมเปญ">Microsite · Campaign</span><h3>Songkran Festival with Krungthai</h3><p class="meta">Krungthai (KTB)</p><p class="desc" data-en="Songkran campaign microsite — combining festive interactions with product promotion to boost engagement." data-th="ออกแบบไมโครไซต์แคมเปญสงกรานต์ ผสานกิจกรรมเชิงโต้ตอบตามเทศกาลเข้ากับการนำเสนอผลิตภัณฑ์ เพื่อเพิ่มการมีส่วนร่วมของผู้ใช้">Songkran campaign microsite — combining festive interactions with product promotion to boost engagement.</p></div></a>
 
-        <a class="card" href="case-zhulian-app.html"><div class="cover cv2"><img class="cover-img" src="assets/work-zhulian.jpg" alt="Zhulian Member Application" loading="lazy" onerror="this.remove()"><span class="cv-label">Zhulian Member Application</span><span class="yr-badge">2023</span></div>
+        <a class="card" href="case-zhulian-app.html" data-cat="app"><div class="cover cv2"><img class="cover-img" src="assets/work-zhulian.jpg" alt="Zhulian Member Application" loading="lazy" onerror="this.remove()"><span class="cv-label">Zhulian Member Application</span><span class="yr-badge">2023</span></div>
           <div class="card-body"><span class="card-tag" data-en="Membership · Application" data-th="สมาชิก · แอปพลิเคชัน">Membership · Application</span><h3>Zhulian Member Application</h3><p class="meta">Zhulian Thailand</p><p class="desc" data-en="Member app with sales performance, team goals, and point tracking to help members monitor their business progress." data-th="ออกแบบแอปพลิเคชันสำหรับสมาชิก แสดงยอดขาย เป้าหมายของทีม และการติดตามคะแนน เพื่อให้สมาชิกติดตามความคืบหน้าทางธุรกิจได้อย่างชัดเจน">Member app with sales performance, team goals, and point tracking to help members monitor their business progress.</p></div></a>
 
-        <a class="card" href="case-scgid.html"><div class="cover cv3"><img class="cover-img" src="assets/work-scgid.jpg" alt="SCGID Website" loading="lazy" onerror="this.remove()"><span class="cv-label">SCGID Website</span><span class="yr-badge">2023</span></div>
+        <a class="card" href="case-scgid.html" data-cat="web"><div class="cover cv3"><img class="cover-img" src="assets/work-scgid.jpg" alt="SCGID Website" loading="lazy" onerror="this.remove()"><span class="cv-label">SCGID Website</span><span class="yr-badge">2023</span></div>
           <div class="card-body"><span class="card-tag" data-en="Membership · Website" data-th="สมาชิก · เว็บไซต์">Membership · Website</span><h3>SCGID Website</h3><p class="meta">SCGID</p><p class="desc" data-en="Centralizing SCG service information and member benefits into a single, easy-to-manage platform." data-th="ออกแบบเว็บไซต์ที่รวมข้อมูลบริการและสิทธิประโยชน์สมาชิกของ SCG ไว้ในแพลตฟอร์มเดียว เพื่อให้เข้าถึงและจัดการได้สะดวก">Centralizing SCG service information and member benefits into a single, easy-to-manage platform.</p></div></a>
 
-        <a class="card" href="case-zhulian-website.html"><div class="cover cv4"><img class="cover-img" src="assets/work-zhulian-website.jpg" alt="Zhulian Thailand Official Website" loading="lazy" onerror="this.remove()"><span class="cv-label">Zhulian Thailand Official Website</span><span class="yr-badge">2021</span></div>
+        <a class="card" href="case-zhulian-website.html" data-cat="web"><div class="cover cv4"><img class="cover-img" src="assets/work-zhulian-website.jpg" alt="Zhulian Thailand Official Website" loading="lazy" onerror="this.remove()"><span class="cv-label">Zhulian Thailand Official Website</span><span class="yr-badge">2021</span></div>
           <div class="card-body"><span class="card-tag" data-en="Corporate · Website" data-th="องค์กร · เว็บไซต์">Corporate · Website</span><h3>Zhulian Thailand Official Website</h3><p class="meta">Zhulian Thailand</p><p class="desc" data-en="Official website for a network-marketing (MLM) consumer products business." data-th="ออกแบบเว็บไซต์ทางการสำหรับธุรกิจจำหน่ายสินค้าอุปโภคบริโภคผ่านเครือข่าย (MLM)">Official website for a network-marketing (MLM) consumer products business.</p></div></a>
 
-        <a class="card" href="case-dynamic.html"><div class="cover cv5"><img class="cover-img" src="assets/work-dynamic.jpg" alt="Dynamic Group Website" loading="lazy" onerror="this.remove()"><span class="cv-label">Dynamic Group Website</span><span class="yr-badge">2022</span></div>
+        <a class="card" href="case-dynamic.html" data-cat="web"><div class="cover cv5"><img class="cover-img" src="assets/work-dynamic.jpg" alt="Dynamic Group Website" loading="lazy" onerror="this.remove()"><span class="cv-label">Dynamic Group Website</span><span class="yr-badge">2022</span></div>
           <div class="card-body"><span class="card-tag" data-en="Corporate · Website" data-th="องค์กร · เว็บไซต์">Corporate · Website</span><h3>Dynamic Group Website</h3><p class="meta">Dynamic Group</p><p class="desc" data-en="Internal website for employees to view news, event calendars, and ongoing company projects." data-th="ออกแบบเว็บไซต์ภายในองค์กรสำหรับพนักงาน เพื่อดูข่าวสาร ปฏิทินกิจกรรม และโครงการที่องค์กรกำลังดำเนินการ">Internal website for employees to view news, event calendars, and ongoing company projects.</p></div></a>
 
-        <a class="card" href="case-sompo-website.html"><div class="cover cv6"><img class="cover-img" src="assets/work-sompo-website.jpg" alt="Sompo Insurance Website" loading="lazy" onerror="this.remove()"><span class="cv-label">Sompo Insurance Website</span><span class="yr-badge">2023</span></div>
+        <a class="card" href="case-sompo-website.html" data-cat="web"><div class="cover cv6"><img class="cover-img" src="assets/work-sompo-website.jpg" alt="Sompo Insurance Website" loading="lazy" onerror="this.remove()"><span class="cv-label">Sompo Insurance Website</span><span class="yr-badge">2023</span></div>
           <div class="card-body"><span class="card-tag" data-en="Insurance · Website" data-th="ประกันภัย · เว็บไซต์">Insurance · Website</span><h3>Sompo Insurance Website</h3><p class="meta">Sompo Insurance</p><p class="desc" data-en="Corporate insurance website introducing Sompo TAMJAI, a modern car insurance product." data-th="ออกแบบเว็บไซต์องค์กรของ Sompo เพื่อแนะนำ Sompo TAMJAI ประกันรถยนต์รูปแบบใหม่">Corporate insurance website introducing Sompo TAMJAI, a modern car insurance product.</p></div></a>
 
-        <article class="card"><div class="cover cv1"><img class="cover-img" src="assets/work-wolf.jpg" alt="WOLF Official Website" loading="lazy" onerror="this.remove()"><span class="cv-label">WOLF Official Website</span><span class="yr-badge">2021</span></div>
+        <article class="card" data-cat="web"><div class="cover cv1"><img class="cover-img" src="assets/work-wolf.jpg" alt="WOLF Official Website" loading="lazy" onerror="this.remove()"><span class="cv-label">WOLF Official Website</span><span class="yr-badge">2021</span></div>
           <div class="card-body"><span class="card-tag" data-en="Corporate · Website" data-th="องค์กร · เว็บไซต์">Corporate · Website</span><h3>WOLF Official Website</h3><p class="meta">TechCons Biz</p><p class="desc" data-en="A platform offering consulting, design, and software services to help organizations move to a paperless workflow." data-th="ออกแบบแพลตฟอร์มบริการที่ปรึกษา ออกแบบ และพัฒนาซอฟต์แวร์ เพื่อช่วยองค์กรเปลี่ยนผ่านสู่การทำงานแบบ Paperless">A platform offering consulting, design, and software services to help organizations move to a paperless workflow.</p><span class="soon soon-off" data-en="Not available yet" data-th="ยังไม่เปิดให้ชม">Not available yet</span></div></article>
 
-        <article class="card"><div class="cover cv2"><img class="cover-img" src="assets/work-powerpro.jpg" alt="Power Pro Application" loading="lazy" onerror="this.remove()"><span class="cv-label">Power Pro Application</span><span class="yr-badge">2021</span></div>
+        <article class="card" data-cat="app"><div class="cover cv2"><img class="cover-img" src="assets/work-powerpro.jpg" alt="Power Pro Application" loading="lazy" onerror="this.remove()"><span class="cv-label">Power Pro Application</span><span class="yr-badge">2021</span></div>
           <div class="card-body"><span class="card-tag" data-en="Application" data-th="แอปพลิเคชัน">Application</span><h3>Power Pro Application</h3><p class="meta">Power Pro</p><p class="desc" data-en="An e-commerce app offering products alongside Power Pro's technician services — such as cleaning and repair — in one place." data-th="ออกแบบแอปพลิเคชันอีคอมเมิร์ซที่รวมสินค้าหลากหลายเข้ากับบริการจากช่างของ Power Pro เช่น บริการทำความสะอาดและซ่อมแซม ไว้ในที่เดียว">An e-commerce app combining products with Power Pro's technician services like cleaning and repair.</p><span class="soon soon-off" data-en="Not available yet" data-th="ยังไม่เปิดให้ชม">Not available yet</span></div></article>
 
-        <article class="card"><div class="cover cv3"><img class="cover-img" src="assets/work-risk-scgp.jpg" alt="Risk Management" loading="lazy" onerror="this.remove()"><span class="cv-label">Risk Management</span><span class="yr-badge">2023</span></div>
+        <article class="card" data-cat="web"><div class="cover cv3"><img class="cover-img" src="assets/work-risk-scgp.jpg" alt="Risk Management" loading="lazy" onerror="this.remove()"><span class="cv-label">Risk Management</span><span class="yr-badge">2023</span></div>
           <div class="card-body"><span class="card-tag" data-en="UI Design" data-th="งานออกแบบ UI">UI Design</span><h3>Risk Management</h3><p class="meta">SCGP</p><p class="desc" data-en="A website for employees to complete safety and health risk assessments for their own work areas — identifying hazards and at-risk points." data-th="ออกแบบเว็บไซต์สำหรับให้พนักงานทำแบบประเมินความเสี่ยงด้านความปลอดภัยและสุขภาพในพื้นที่ปฏิบัติงานของตน เพื่อระบุจุดเสี่ยงและอันตราย">A website for employees to assess safety and health risks in their own work areas.</p><span class="soon soon-off" data-en="Not available yet" data-th="ยังไม่เปิดให้ชม">Not available yet</span></div></article>
 
-        <article class="card"><div class="cover cv4"><img class="cover-img" src="assets/work-jobthai.jpg" alt="JobThai Website" loading="lazy" onerror="this.remove()"><span class="cv-label">JobThai Website</span><span class="yr-badge">2019</span></div>
+        <article class="card" data-cat="web"><div class="cover cv4"><img class="cover-img" src="assets/work-jobthai.jpg" alt="JobThai Website" loading="lazy" onerror="this.remove()"><span class="cv-label">JobThai Website</span><span class="yr-badge">2019</span></div>
           <div class="card-body"><span class="card-tag" data-en="UI Design" data-th="งานออกแบบ UI">UI Design</span><h3>JobThai Website</h3><p class="meta">THiNKNET</p><p class="desc" data-en="UI design for JobThai following the New JobThai rebranding concept — incorporating custom-designed illustrations into the interface." data-th="ออกแบบ UI ของ JobThai ตามแนวคิดการ Rebranding ใหม่ของ New JobThai พร้อมนำภาพประกอบที่ออกแบบขึ้นเองมาประกอบในงาน UI">UI design following New JobThai's rebranding concept, with custom illustrations woven into the interface.</p><span class="soon soon-off" data-en="Not available yet" data-th="ยังไม่เปิดให้ชม">Not available yet</span></div></article>
 
-        <article class="card"><div class="cover cv5"><img class="cover-img" src="assets/work-thinknet-shop.jpg" alt="THiNKNET Shop Website" loading="lazy" onerror="this.remove()"><span class="cv-label">THiNKNET Shop Website</span><span class="yr-badge">2019</span></div>
+        <article class="card" data-cat="web"><div class="cover cv5"><img class="cover-img" src="assets/work-thinknet-shop.jpg" alt="THiNKNET Shop Website" loading="lazy" onerror="this.remove()"><span class="cv-label">THiNKNET Shop Website</span><span class="yr-badge">2019</span></div>
           <div class="card-body"><span class="card-tag" data-en="UI Design" data-th="งานออกแบบ UI">UI Design</span><h3>THiNKNET Shop Website</h3><p class="meta">THiNKNET</p><p class="desc" data-en="UI design for THiNKNET's shop website, covering the full range of THiNKNET products — including domestic and international travel guide books." data-th="ออกแบบ UI เว็บไซต์ร้านค้าของ THiNKNET ครอบคลุมสินค้าทั้งหมด เช่น หนังสือคู่มือท่องเที่ยวทั้งในและต่างประเทศ">UI design for THiNKNET's shop, covering its full product range including domestic and international travel guide books.</p><span class="soon soon-off" data-en="Not available yet" data-th="ยังไม่เปิดให้ชม">Not available yet</span></div></article>
 
-        <article class="card"><div class="cover cv6"><img class="cover-img" src="assets/work-crypto-deposit.jpg" alt="Crypto Deposit &amp; Withdrawal" loading="lazy" onerror="this.remove()"><span class="cv-label">Crypto Deposit &amp; Withdrawal</span><span class="yr-badge">2026</span></div>
+        <article class="card" data-cat="web"><div class="cover cv6"><img class="cover-img" src="assets/work-crypto-deposit.jpg" alt="Crypto Deposit &amp; Withdrawal" loading="lazy" onerror="this.remove()"><span class="cv-label">Crypto Deposit &amp; Withdrawal</span><span class="yr-badge">2026</span></div>
           <div class="card-body"><span class="card-tag" data-en="Responsive Website" data-th="เว็บไซต์ Responsive">Responsive Website</span><h3>Crypto Deposit &amp; Withdrawal</h3><p class="meta">Bitkub Online Co., Ltd.</p><span class="soon soon-soon" data-en="Coming soon" data-th="กำลังจะมา">Coming soon</span></div></article>
 
-        <article class="card"><div class="cover cv1"><img class="cover-img" src="assets/work-thb-web.jpg" alt="THB Deposit &amp; Withdrawal (Web)" loading="lazy" onerror="this.remove()"><span class="cv-label">THB Deposit &amp; Withdrawal (Web)</span><span class="yr-badge">2026</span></div>
+        <article class="card" data-cat="web"><div class="cover cv1"><img class="cover-img" src="assets/work-thb-web.jpg" alt="THB Deposit &amp; Withdrawal (Web)" loading="lazy" onerror="this.remove()"><span class="cv-label">THB Deposit &amp; Withdrawal (Web)</span><span class="yr-badge">2026</span></div>
           <div class="card-body"><span class="card-tag" data-en="Responsive Website" data-th="เว็บไซต์ Responsive">Responsive Website</span><h3>THB Deposit &amp; Withdrawal (Web)</h3><p class="meta">Bitkub Online Co., Ltd.</p><span class="soon soon-soon" data-en="Coming soon" data-th="กำลังจะมา">Coming soon</span></div></article>
 
-        <article class="card"><div class="cover cv2"><img class="cover-img" src="assets/work-transaction-history.jpg" alt="Transaction History" loading="lazy" onerror="this.remove()"><span class="cv-label">Transaction History</span><span class="yr-badge">2026</span></div>
+        <article class="card" data-cat="web"><div class="cover cv2"><img class="cover-img" src="assets/work-transaction-history.jpg" alt="Transaction History" loading="lazy" onerror="this.remove()"><span class="cv-label">Transaction History</span><span class="yr-badge">2026</span></div>
           <div class="card-body"><span class="card-tag" data-en="Responsive Website" data-th="เว็บไซต์ Responsive">Responsive Website</span><h3>Transaction History</h3><p class="meta">Bitkub Online Co., Ltd.</p><span class="soon soon-soon" data-en="Coming soon" data-th="กำลังจะมา">Coming soon</span></div></article>
 
-        <article class="card"><div class="cover cv3"><img class="cover-img" src="assets/work-order-history.jpg" alt="Order History" loading="lazy" onerror="this.remove()"><span class="cv-label">Order History</span><span class="yr-badge">2026</span></div>
+        <article class="card" data-cat="web"><div class="cover cv3"><img class="cover-img" src="assets/work-order-history.jpg" alt="Order History" loading="lazy" onerror="this.remove()"><span class="cv-label">Order History</span><span class="yr-badge">2026</span></div>
           <div class="card-body"><span class="card-tag" data-en="Responsive Website" data-th="เว็บไซต์ Responsive">Responsive Website</span><h3>Order History</h3><p class="meta">Bitkub Online Co., Ltd.</p><span class="soon soon-soon" data-en="Coming soon" data-th="กำลังจะมา">Coming soon</span></div></article>
       </div>
     </div>
@@ -239,9 +282,9 @@
     try{localStorage.setItem("lang",lang);}catch(e){}
   }
   var saved="en"; try{saved=localStorage.getItem("lang")||"en";}catch(e){}
-  setLang(saved);
+  setLang('en');
   (function(){
-    var heroEls=[].slice.call(document.querySelectorAll(".page-hero .back,.page-hero .label,.page-hero h1,.page-hero p,.page-hero .count"));
+    var heroEls=[].slice.call(document.querySelectorAll(".page-hero .back,.page-hero .label,.page-hero h1,.page-hero p,.page-hero .count,.filters"));
     var cards=[].slice.call(document.querySelectorAll(".card"));
     var all=heroEls.concat(cards);
     all.forEach(function(e){e.classList.add("reveal");});
@@ -266,6 +309,31 @@
     addEventListener("mouseout",function(e){if(!e.relatedTarget){dot.style.opacity=0;ring.style.opacity=0;}});
     addEventListener("mouseover",function(){dot.style.opacity="";ring.style.opacity="";});
   })();
+</script>
+<script>
+(function(){
+  var h=document.querySelector('header'),b=document.querySelector('.menu-btn'),n=document.querySelector('.nav-links');
+  if(!h||!b||!n) return;
+  n.id='siteMenu';
+  function set(o){h.classList.toggle('menu-open',o);document.documentElement.classList.toggle('menu-lock',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');}
+  b.addEventListener('click',function(){set(!h.classList.contains('menu-open'));});
+  n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+  document.addEventListener('click',function(e){if(!h.contains(e.target))set(false);});
+  window.addEventListener('resize',function(){if(window.innerWidth>900)set(false);});
+})();
+</script>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.filter')),cards=[].slice.call(document.querySelectorAll('.grid .card[data-cat]')),count=document.querySelector('.page-hero .count b');
+  function apply(cat){
+    var n=0;
+    tabs.forEach(function(t){var on=t.dataset.filter===cat;t.classList.toggle('active',on);t.setAttribute('aria-selected',on?'true':'false');});
+    cards.forEach(function(c){var show=cat==='all'||c.dataset.cat===cat;c.hidden=!show;if(show){n++;c.classList.add('in');}});
+    if(count) count.textContent=n;
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){apply(t.dataset.filter);});});
+})();
 </script>
 </body>
 </html>

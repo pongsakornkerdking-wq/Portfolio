@@ -257,6 +257,45 @@
     .exp-item{grid-template-columns:1fr;gap:16px;padding:28px 0}
   }
   @media(min-width:901px) and (max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- Mobile hamburger menu ---------- */
+  .menu-btn{display:none;order:1;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+  .menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .25s ease,opacity .2s ease}
+  header.menu-open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  header.menu-open .menu-btn span:nth-child(2){opacity:0}
+  header.menu-open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  html.menu-lock,html.menu-lock body{overflow:hidden}
+  @keyframes menuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  @media(max-width:900px){
+    .nav-right{gap:10px}
+    .menu-btn{display:inline-flex}
+    header.menu-open .nav-links{display:flex;position:absolute;top:100%;left:0;right:0;height:calc(100vh - 64px);height:calc(100dvh - 64px);flex-direction:column;gap:0;padding:12px 22px calc(24px + env(safe-area-inset-bottom));background:#0a0c12;overflow-y:auto;animation:menuIn .25s ease}
+    header.menu-open .nav-links a{padding:16px 0;font-size:17px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--line)}
+    header.menu-open .nav-links a.active::after{display:none}
+    header.menu-open .nav-links a.active{color:var(--accent-soft)}
+  }
+  .nav-cta .pill{white-space:nowrap}
+  @media(max-width:480px){
+    .wrap,.nav{padding-left:16px;padding-right:16px}
+    .brand{font-size:16px}
+    .nav-right,.nav-cta{gap:6px}
+    .menu-btn{width:36px;height:36px}
+    .nav-cta .pill{padding-left:10px;padding-right:10px;font-size:12px;gap:5px}
+    header.menu-open .nav-links{padding-left:16px;padding-right:16px}
+  }
+  @media(max-width:379px){
+    .nav-cta .pill-ghost span{display:none}
+  }
+  /* ---------- Copy email + toast ---------- */
+  .mail-line{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+  .copy-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;flex:0 0 auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:color .2s var(--ease),border-color .2s var(--ease)}
+  .copy-btn:hover{color:var(--ink);border-color:var(--muted)}
+  .copy-btn svg{width:16px;height:16px}
+  .toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));z-index:200;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;background:#1b2130;border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:500;box-shadow:0 12px 30px -10px rgba(0,0,0,.7);opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast svg{width:16px;height:16px;color:#4ade80}
+  .about-name{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-soft)}
+  .label.reveal{display:inline-block}
 </style>
 </head>
 <body>
@@ -274,7 +313,7 @@
         <a href="#experience" data-i18n="nav_exp">Experience</a>
         <a href="#about" data-i18n="nav_about">About</a>
       </nav>
-      <div class="lang"><button data-lang="en" class="active" onclick="setLang('en')">EN</button><button data-lang="th" onclick="setLang('th')">TH</button></div>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button>
       <div class="nav-cta">
         <a href="https://drive.google.com/file/d/1Tb0K4JQUInpyHcEoQNanhcq2Axi8YFrU/view?usp=sharing" target="_blank" rel="noopener" class="pill pill-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg><span data-i18n="nav_resume">Resume</span></a>
         <a href="#contact" class="pill pill-primary" data-i18n="nav_contact">Contact</a>
@@ -290,7 +329,7 @@
       <span class="label" data-i18n="hero_eyebrow">Senior UX/UI Designer — Bangkok, TH</span>
       <h1>PONGSAKORN<br>KERDKING<span class="dot">.</span></h1>
       <div class="hero-foot">
-        <p data-i18n="hero_sub">Turning business requirements into user-centered products — from information architecture to pixel-perfect UI, with a graphic designer's eye for detail.</p>
+        <p data-i18n="hero_sub">From understanding user needs and solving problems to structuring intuitive journeys and crafting pixel-perfect interfaces — combining UX thinking with a graphic designer's eye for detail.</p>
         <a href="#work" class="scroll-cue" data-i18n="scroll">Scroll to explore</a>
       </div>
     </div>
@@ -301,8 +340,8 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="label"><span class="num">(01)</span> — <span data-i18n="work_kicker">Selected Work</span></span>
-        <h2 data-i18n="work_title">Selected UX/UI Work</h2>
-        <p class="desc" data-i18n="work_sub">End-to-end case studies across fintech, insurance, e-commerce, and corporate web — spanning research, user flows, UI, and design systems, delivered on web and mobile.</p>
+        <h2 data-i18n="work_title">Selected UX/UI Projects</h2>
+        <p class="desc" data-i18n="work_sub">A collection of digital products and experiences across fintech, insurance, e-commerce, and corporate platforms. From understanding business needs and solving user problems to designing intuitive user journeys and polished interfaces across web and mobile.</p>
       </div>
 
       <div class="grid">
@@ -346,24 +385,24 @@
       <div class="sec-head">
         <span class="label"><span class="num">(02)</span> — <span data-i18n="g_kicker">Visual &amp; Brand</span></span>
         <h2 data-i18n="g_title">Graphic &amp; Visual Design</h2>
-        <p class="desc" data-i18n="g_sub">Print, digital, and campaign design spanning brand identity, marketing media, and custom illustration — the visual craft behind the products.</p>
+        <p class="desc" data-i18n="g_sub">A collection of print and digital projects across brand identity, marketing campaigns, and visual communication — showcasing a strong foundation in graphic design and attention to visual detail.</p>
       </div>
 
       <div class="grid">
-        <article class="card"><div class="cover cv1"><img class="cover-img" src="assets/graphic-print.jpg" alt="Print &amp; Digital Product" loading="lazy" onerror="this.remove()"></div>
+        <a class="card" href="graphics.html#print"><div class="cover cv1"><img class="cover-img" src="assets/graphic-print.jpg" alt="Print &amp; Digital Product" loading="lazy" onerror="this.remove()"></div>
           <div class="card-body"><span class="card-tag" data-i18n="gr1_tag">Print &amp; Digital</span>
             <h3 data-i18n="gr1_title2">Print &amp; Digital Media</h3>
-            <p class="meta" data-i18n="gr1_meta">Travel Books, E-books &amp; Brand Media</p></div></article>
+            <p class="meta" data-i18n="gr1_meta">Travel Books, E-books &amp; Brand Media</p></div></a>
 
-        <article class="card"><div class="cover cv4"><img class="cover-img" src="assets/graphic-banner.jpg" alt="Banner &amp; Ads" loading="lazy" onerror="this.remove()"></div>
+        <a class="card" href="graphics.html#banner"><div class="cover cv4"><img class="cover-img" src="assets/graphic-banner.jpg" alt="Banner &amp; Ads" loading="lazy" onerror="this.remove()"></div>
           <div class="card-body"><span class="card-tag" data-i18n="gr2_tag">Advertising</span>
             <h3 data-i18n="gr2_title2">Banner &amp; Ads</h3>
-            <p class="meta" data-i18n="gr2_meta">Web &amp; Social Campaigns</p></div></article>
+            <p class="meta" data-i18n="gr2_meta">Web &amp; Social Campaigns</p></div></a>
 
-        <article class="card"><div class="cover cv3"><img class="cover-img" src="assets/graphic-illustration.jpg" alt="Website Illustration &amp; Character Design" loading="lazy" onerror="this.remove()"></div>
+        <a class="card" href="graphics.html#illus"><div class="cover cv3"><img class="cover-img" src="assets/graphic-illustration.jpg" alt="Website Illustration &amp; Character Design" loading="lazy" onerror="this.remove()"></div>
           <div class="card-body"><span class="card-tag" data-i18n="gr3_tag">Illustration</span>
             <h3 data-i18n="gr3_title2">Illustration &amp; Character Design</h3>
-            <p class="meta" data-i18n="gr3_meta">Custom Illustration &amp; Characters</p></div></article>
+            <p class="meta" data-i18n="gr3_meta">Custom Illustration &amp; Characters</p></div></a>
       </div>
       <div class="more-wrap"><a href="graphics.html" class="btn-all"><span data-i18n="g_all">View all graphic work</span><span class="ar">→</span></a></div>
     </div>
@@ -375,7 +414,7 @@
       <div class="sec-head">
         <span class="label"><span class="num">(03)</span> — <span data-i18n="exp_kicker">Career</span></span>
         <h2 data-i18n="exp_title">Work Experience</h2>
-        <p class="desc" data-i18n="exp_sub">Over 5 years designing digital products and brand visuals across fintech, agency, and enterprise environments.</p>
+        <p class="desc" data-i18n="exp_sub">A professional journey spanning UX/UI design and graphic design, with experience across fintech, digital agencies, and enterprise environments — bringing together user-centered thinking, business understanding, and visual design skills.</p>
       </div>
 
       <div class="exp-list">
@@ -423,9 +462,10 @@
           <img id="profilePhoto" src="assets/profile.jpg" alt="Pongsakorn Kerdking">
         </div>
         <div class="about-text">
+          <p class="about-name">Pongsakorn Kerdking</p>
           <h2 data-i18n="a_title">Turning complex problems into simple, usable products.</h2>
-          <p data-i18n="a_p1">I'm a UX/UI Designer who believes great design should create value for both users and businesses. I enjoy understanding problems, business goals, and project context, then turning them into simple, intuitive, and effective experiences.</p>
-          <p data-i18n="a_p2">With a background in graphic design and 5+ years in UX/UI, I combine visual craft with user experience — working closely with cross-functional teams to ship solutions that benefit both users and the business.</p>
+          <p data-i18n="a_p1">I'm Pongsakorn Kerdking (Arm), a UX/UI Designer who believes great design should create value for both users and businesses. I enjoy understanding user needs, business goals, and project challenges, then turning them into simple, intuitive, and effective digital experiences.</p>
+          <p data-i18n="a_p2">With 5 years of experience in UX/UI design and a background in graphic design, I bring together user-centered thinking and visual design skills. I enjoy working with cross-functional teams to turn ideas into practical solutions that make a real difference for users and businesses.</p>
         </div>
       </div>
 
@@ -453,7 +493,10 @@
       <span class="label"><span class="num">(05)</span> — <span data-i18n="c_kicker">Contact</span></span>
       <h2 style="margin-top:20px"><span data-i18n="c_title1">Let's build</span><br><span class="accent" data-i18n="c_title2">something great.</span></h2>
       <p class="contact-desc" data-i18n="c_desc">Thank you for your time. If you have any questions, just let me know!</p>
-      <a href="mailto:pongsakornkerdking@gmail.com" class="contact-mail">pongsakornkerdking@gmail.com</a>
+      <div class="mail-line">
+        <a href="mailto:pongsakornkerdking@gmail.com?subject=Hello%20from%20your%20portfolio" class="contact-mail">pongsakornkerdking@gmail.com</a>
+        <button type="button" class="copy-btn" data-copy="pongsakornkerdking@gmail.com" aria-label="Copy email address" title="Copy email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button>
+      </div>
       <div class="contact-row">
         <a href="tel:+66873609667"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(+66) 87-360-9667</a>
         <a href="https://www.linkedin.com/in/pongsakorn-kerdking-403b7b1b9" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.8 0 0 .78 0 1.74v20.5C0 23.2.8 24 1.77 24h20.45c.98 0 1.78-.8 1.78-1.76V1.74C24 .78 23.2 0 22.22 0z"/></svg>LinkedIn</a>
@@ -484,10 +527,10 @@
     en:{
       nav_home:"Home", nav_work:"UX/UI", nav_graphic:"Graphics", nav_exp:"Experience", nav_about:"About", nav_resume:"Resume", nav_contact:"Contact Me",
       hero_eyebrow:"Senior UX/UI Designer — Bangkok, TH",
-      hero_sub:"Turning business requirements into user-centered products — from information architecture to pixel-perfect UI, with a graphic designer's eye for detail.",
+      hero_sub:"From understanding user needs and solving problems to structuring intuitive journeys and crafting pixel-perfect interfaces — combining UX thinking with a graphic designer's eye for detail.",
       scroll:"Scroll to explore",
-      work_kicker:"Selected Work", work_title:"Selected UX/UI Work",
-      work_sub:"End-to-end case studies across fintech, insurance, e-commerce, and corporate web — spanning research, user flows, UI, and design systems, delivered on web and mobile.",
+      work_kicker:"Selected Work", work_title:"Selected UX/UI Projects",
+      work_sub:"A collection of digital products and experiences across fintech, insurance, e-commerce, and corporate platforms. From understanding business needs and solving user problems to designing intuitive user journeys and polished interfaces across web and mobile.",
       work_all:"View all UX/UI work",
       p1_title:"THB Deposit & Withdrawal", p1_title2:"THB Deposit & Withdrawal", p1_tag:"Fintech · Application", p1_meta:"Bitkub Online Co., Ltd.",
       p2_title:"Bitkub Privilege", p2_title2:"Bitkub Privilege", p2_tag:"Membership · Web & App", p2_meta:"Bitkub Online Co., Ltd.",
@@ -496,13 +539,13 @@
       p5_title:"MEC Engineering", p5_title2:"MEC Engineering", p5_tag:"Corporate · Website", p5_meta:"MEC Engineering",
       p6_title:"VAJIRA Donation Website", p6_title2:"VAJIRA Donation Website", p6_tag:"Donation · Website", p6_meta:"VAJIRA",
       g_kicker:"Visual & Brand", g_title:"Graphic & Visual Design",
-      g_sub:"Print, digital, and campaign design spanning brand identity, marketing media, and custom illustration — the visual craft behind the products.",
+      g_sub:"A collection of print and digital projects across brand identity, marketing campaigns, and visual communication — showcasing a strong foundation in graphic design and attention to visual detail.",
       g_all:"View all graphic work",
       gr1_title:"Print & Digital Media", gr1_title2:"Print & Digital Media", gr1_tag:"Print & Digital", gr1_meta:"Travel Books, E-books & Brand Media",
       gr2_title:"Banner & Ads", gr2_title2:"Banner & Ads", gr2_tag:"Advertising", gr2_meta:"Web & Social Campaigns",
       gr3_title:"Illustration & Character", gr3_title2:"Illustration & Character Design", gr3_tag:"Illustration", gr3_meta:"Custom Illustration & Characters",
       exp_kicker:"Career", exp_title:"Work Experience",
-      exp_sub:"Over 5 years designing digital products and brand visuals across fintech, agency, and enterprise environments.",
+      exp_sub:"A professional journey spanning UX/UI design and graphic design, with experience across fintech, digital agencies, and enterprise environments — bringing together user-centered thinking, business understanding, and visual design skills.",
       e1_date:"May 2024 – Present", e1_co:"Bitkub Online Co., Ltd.", e1_role:"Senior UX/UI Designer",
       e1_d1:"Led end-to-end UX/UI for the Wallet domain — THB/Crypto deposits & withdrawals, transaction and order history — across mobile and web.",
       e1_d2:"Partnered with Product, Business, Marketing, and Engineering to define requirements and deliver user-centered solutions aligned with business goals.",
@@ -520,8 +563,8 @@
       a_kicker:"About",
       photo_hint:"Add profile.jpg", photo_note:"Place a square photo in /assets",
       a_title:"Turning complex problems into simple, usable products.",
-      a_p1:"I'm Pongsakorn Kerdking (Arm), a UX/UI Designer who believes great design should create value for both users and businesses. I enjoy understanding problems, business goals, and project context, then turning them into simple, intuitive, and effective experiences.",
-      a_p2:"With a background in graphic design and 5+ years in UX/UI, I combine visual craft with user experience — working closely with cross-functional teams to ship solutions that benefit both users and the business.",
+      a_p1:"I'm Pongsakorn Kerdking (Arm), a UX/UI Designer who believes great design should create value for both users and businesses. I enjoy understanding user needs, business goals, and project challenges, then turning them into simple, intuitive, and effective digital experiences.",
+      a_p2:"With 5 years of experience in UX/UI design and a background in graphic design, I bring together user-centered thinking and visual design skills. I enjoy working with cross-functional teams to turn ideas into practical solutions that make a real difference for users and businesses.",
       sn_kicker:"Overview", sn_title:"Skills & tools at a glance", sn_left:"Highlights",
       s1:"Years UX/UI experience", s2:"Years graphic design foundation", s3:"Products & sites shipped", s4:"Clients worked with",
       tools:"Tools", clients:"Clients & brands",
@@ -591,7 +634,7 @@
   }
   let saved='en';
   try{ saved = localStorage.getItem('lang') || 'en'; }catch(e){}
-  setLang(saved);
+  setLang('en');
 
   /* Scroll reveal with light stagger */
   (function(){
@@ -600,8 +643,9 @@
     document.querySelectorAll('.sec-head').forEach(el=>add(el));
     document.querySelectorAll('.grid').forEach(g=>[...g.children].forEach((c,i)=>add(c,(i%3)*0.09+0.04)));
     document.querySelectorAll('.exp-item').forEach((el,i)=>add(el,(i%2)*0.08));
+    document.querySelectorAll('.more-wrap').forEach(el=>add(el,0.1));
     ['.photo','.about-text','.snap-grid'].forEach(s=>document.querySelectorAll(s).forEach(el=>add(el)));
-    document.querySelectorAll('#contact .label,#contact h2,#contact .contact-mail,#contact .contact-row').forEach((el,i)=>add(el,i*0.07));
+    document.querySelectorAll('#contact .label,#contact h2,#contact .contact-desc,#contact .mail-line,#contact .contact-row').forEach((el,i)=>add(el,i*0.07));
     const io=new IntersectionObserver(es=>es.forEach(e=>{
       if(e.isIntersecting){
         const el=e.target; el.classList.add('in'); io.unobserve(el);
@@ -669,6 +713,33 @@
     addEventListener('mouseout',e=>{ if(!e.relatedTarget){dot.style.opacity=0;ring.style.opacity=0;} });
     addEventListener('mouseover',()=>{ dot.style.opacity='';ring.style.opacity=''; });
   })();
+</script>
+<script>
+(function(){
+  var h=document.querySelector('header'),b=document.querySelector('.menu-btn'),n=document.querySelector('.nav-links');
+  if(!h||!b||!n) return;
+  n.id='siteMenu';
+  function set(o){h.classList.toggle('menu-open',o);document.documentElement.classList.toggle('menu-lock',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');}
+  b.addEventListener('click',function(){set(!h.classList.contains('menu-open'));});
+  n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+  document.addEventListener('click',function(e){if(!h.contains(e.target))set(false);});
+  window.addEventListener('resize',function(){if(window.innerWidth>900)set(false);});
+})();
+</script>
+<div class="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Email copied to clipboard</span></div>
+<script>
+(function(){
+  var btn=document.querySelector('.copy-btn'),toast=document.querySelector('.toast'),timer;
+  if(!btn||!toast) return;
+  function show(msg){toast.querySelector('span').textContent=msg;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show');},2200);}
+  function fallback(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(a);return ok;}
+  btn.addEventListener('click',function(){
+    var t=btn.dataset.copy;
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){show('Email copied to clipboard');},function(){show(fallback(t)?'Email copied to clipboard':'Could not copy — please copy manually');});}
+    else{show(fallback(t)?'Email copied to clipboard':'Could not copy — please copy manually');}
+  });
+})();
 </script>
 </body>
 </html>

@@ -72,6 +72,7 @@
   .frame-sq img,.frame-34 img,.frame-wide img,.frame-16 img,.img-3 .frame img,.frame-fill img{width:100%;height:100%;object-fit:cover}
   .cap{font-size:13px;color:var(--muted);margin-top:12px;max-width:80ch}
   .ph-note{position:absolute;left:12px;bottom:12px;z-index:2;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-soft);background:rgba(10,12,18,.62);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+  .ph-note{display:none}
 
   /* Overview meta */
   .role-badge{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:6px 15px;margin-bottom:20px}
@@ -190,6 +191,35 @@
   .manage-note p{font-size:14.5px;color:var(--muted);margin:0;line-height:1.6}
   .manage-note strong{color:var(--g-soft);font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-right:8px}
   @media(max-width:760px){.flow{grid-template-columns:1fr;gap:6px}.flow-arrow{margin:6px auto;transform:rotate(90deg)}.flow-step{padding:16px 0}.flow-panel{padding:36px 20px}.manage-note{flex-direction:column;text-align:center}}
+
+  /* ---------- Mobile hamburger menu ---------- */
+  .menu-btn{display:none;order:1;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+  .menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .25s ease,opacity .2s ease}
+  header.menu-open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  header.menu-open .menu-btn span:nth-child(2){opacity:0}
+  header.menu-open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  html.menu-lock,html.menu-lock body{overflow:hidden}
+  @keyframes menuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  @media(max-width:900px){
+    .nav-right{gap:10px}
+    .menu-btn{display:inline-flex}
+    header.menu-open .nav-links{display:flex;position:absolute;top:100%;left:0;right:0;height:calc(100vh - 64px);height:calc(100dvh - 64px);flex-direction:column;gap:0;padding:12px 22px calc(24px + env(safe-area-inset-bottom));background:#0a0c12;overflow-y:auto;animation:menuIn .25s ease}
+    header.menu-open .nav-links a{padding:16px 0;font-size:17px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--line)}
+    header.menu-open .nav-links a.active::after{display:none}
+    header.menu-open .nav-links a.active{color:var(--accent-soft)}
+  }
+  .nav-cta .pill{white-space:nowrap}
+  @media(max-width:480px){
+    .wrap,.nav{padding-left:16px;padding-right:16px}
+    .brand{font-size:16px}
+    .nav-right,.nav-cta{gap:6px}
+    .menu-btn{width:36px;height:36px}
+    .nav-cta .pill{padding-left:10px;padding-right:10px;font-size:12px;gap:5px}
+    header.menu-open .nav-links{padding-left:16px;padding-right:16px}
+  }
+  @media(max-width:379px){
+    .nav-cta .pill-ghost span{display:none}
+  }
 </style>
 </head>
 <body>
@@ -207,7 +237,7 @@
         <a href="index.html#experience" data-en="Experience" data-th="ประสบการณ์">Experience</a>
         <a href="index.html#about" data-en="About" data-th="เกี่ยวกับ">About</a>
       </nav>
-      <div class="lang"><button data-lang="en" class="active" onclick="setLang('en')">EN</button><button data-lang="th" onclick="setLang('th')">TH</button></div>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button>
       <div class="nav-cta">
         <a href="https://drive.google.com/file/d/1Tb0K4JQUInpyHcEoQNanhcq2Axi8YFrU/view?usp=sharing" target="_blank" rel="noopener" class="pill pill-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg><span data-en="Resume" data-th="เรซูเม่">Resume</span></a>
         <a href="index.html#contact" class="pill pill-primary" data-en="Contact Me" data-th="ติดต่อฉัน">Contact Me</a>
@@ -434,7 +464,7 @@
     try{localStorage.setItem("lang",lang);}catch(e){}
   }
   var saved="en"; try{saved=localStorage.getItem("lang")||"en";}catch(e){}
-  setLang(saved);
+  setLang('en');
   (function(){
     var sel=".chero .back,.chero .tagline,.chero h1,.lead,.p,.sec-label,h2.sec,.role-badge,.ov-meta,.ticks,.process,.frame,.ins,.cap,.results-label,.mini-stats,.more-grid,.two-col";
     var els=[].slice.call(document.querySelectorAll(sel));
@@ -459,6 +489,19 @@
     addEventListener("mouseout",function(e){if(!e.relatedTarget){dot.style.opacity=0;ring.style.opacity=0;}});
     addEventListener("mouseover",function(){dot.style.opacity="";ring.style.opacity="";});
   })();
+</script>
+<script>
+(function(){
+  var h=document.querySelector('header'),b=document.querySelector('.menu-btn'),n=document.querySelector('.nav-links');
+  if(!h||!b||!n) return;
+  n.id='siteMenu';
+  function set(o){h.classList.toggle('menu-open',o);document.documentElement.classList.toggle('menu-lock',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');}
+  b.addEventListener('click',function(){set(!h.classList.contains('menu-open'));});
+  n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+  document.addEventListener('click',function(e){if(!h.contains(e.target))set(false);});
+  window.addEventListener('resize',function(){if(window.innerWidth>900)set(false);});
+})();
 </script>
 </body>
 </html>

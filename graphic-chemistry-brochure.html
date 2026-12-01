@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemistry Brochure — Pongsakorn Kerdking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0A0C12;--surface:#12141C;--surface-2:#0E1017;--ink:#EDEFF5;--muted:#9298AB;--line:#242A38;--accent:#2979FF;--accent-soft:#5C9CFF;--max:1240px;--ease:cubic-bezier(.22,.61,.36,1)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Inter","Noto Sans Thai",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  html[lang="th"] body{font-size-adjust:.55}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 40px;position:relative;z-index:1}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-weight:700;line-height:1.1;letter-spacing:-.02em}
+  .label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-soft)}
+  html[lang="th"] .label{letter-spacing:.04em}
+  .sglow{position:absolute;z-index:0;pointer-events:none;border-radius:50%;filter:blur(22px);background:radial-gradient(circle,rgba(41,121,255,.26),rgba(41,121,255,0) 66%)}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(10,12,18,.72);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-size:18px;font-weight:800;letter-spacing:-.02em}
+  .brand sup{color:var(--accent-soft);font-size:10px}
+  .nav-right{display:flex;align-items:center;gap:24px}
+  .nav-links{display:flex;gap:24px}
+  .nav-links a{position:relative;font-size:14px;color:var(--muted);transition:color .2s var(--ease)}
+  .nav-links a:hover{color:var(--accent-soft)}
+  .nav-links a.active{color:var(--ink)}
+  .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--accent)}
+  .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+  .lang button{border:0;background:transparent;color:var(--muted);padding:5px 11px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;transition:.2s var(--ease)}
+  .lang button.active{background:var(--accent);color:#fff}
+  .nav-cta{display:flex;align-items:stretch;gap:8px}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:inherit;font-size:13px;font-weight:600;line-height:1;border:1px solid var(--accent);color:var(--accent-soft);background:transparent;border-radius:999px;padding:0 18px;height:38px;transition:.2s var(--ease)}
+  .pill:hover{background:var(--accent);color:#fff}
+  .pill svg{width:15px;height:15px}
+  .pill-ghost{border-color:var(--line);color:#fff}
+  .pill-ghost:hover{background:transparent;border-color:#fff;color:#fff}
+  .pill-primary{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 8px 22px -10px rgba(41,121,255,.85)}
+  .pill-primary:hover{background:var(--accent-soft);border-color:var(--accent-soft);color:#fff}
+
+  .page-hero{padding:132px 0 40px;position:relative}
+  .back{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:26px;transition:color .2s var(--ease)}
+  .back:hover{color:var(--accent-soft)}
+  .page-hero h1{font-size:clamp(38px,7vw,84px);font-weight:800;letter-spacing:-.03em;margin:14px 0 18px}
+  .page-hero p{color:var(--muted);font-size:17px;max-width:60ch}
+  .count{margin-top:20px;font-size:13px;color:var(--muted)}
+  .count b{color:var(--accent-soft)}
+
+  .list{padding:20px 0 100px;position:relative}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.28s var(--ease);cursor:pointer}
+  .card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 22px 50px -26px rgba(41,121,255,.75)}
+  .cover{aspect-ratio:4/3;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .cover .cv-label{color:#fff;font-weight:600;font-size:17px;letter-spacing:-.01em;text-align:center;padding:0 20px;z-index:0;opacity:.95}
+  .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .6s var(--ease)}
+  .card:hover .cover-img{transform:scale(1.05)}
+  .cover::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,0);transition:.28s var(--ease);z-index:2}
+  .card:hover .cover::after{background:rgba(0,0,0,.14)}
+  .yr-badge{position:absolute;top:12px;right:12px;z-index:3;font-size:12px;font-weight:600;color:#fff;background:rgba(0,0,0,.42);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 11px}
+  .cat-block + .cat-block{margin-top:60px}
+  .cat-head{display:flex;align-items:baseline;gap:12px;margin-bottom:24px}
+  .cat-head h2{font-size:clamp(22px,3vw,30px);font-weight:700}
+  .cat-head .cat-n{font-size:13px;font-weight:600;color:var(--accent-soft)}
+  .cv1{background:linear-gradient(150deg,#2979FF,#12256e)}
+  .cv2{background:linear-gradient(150deg,#0c1640,#2979FF)}
+  .cv3{background:linear-gradient(150deg,#111d52,#5C9CFF)}
+  .cv4{background:linear-gradient(150deg,#141c5e,#2979FF)}
+  .cv5{background:linear-gradient(150deg,#0d1338,#1f57e6)}
+  .cv6{background:linear-gradient(150deg,#2979FF,#8fb6ff)}
+  .card-body{padding:20px 22px 24px}
+  .card-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-soft);border:1px solid var(--accent);border-radius:999px;padding:4px 12px}
+  html[lang="th"] .card-tag{letter-spacing:.02em}
+  .card-body h3{font-size:20px;font-weight:600;margin:12px 0 6px}
+  .card-body .meta{font-size:13px;color:var(--muted)}
+  .card-body .desc{font-size:14px;color:var(--muted);margin-top:10px}
+
+  footer{border-top:1px solid var(--line);padding:26px 0}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+  .foot a{transition:color .2s var(--ease)}
+  .foot a:hover{color:var(--accent-soft)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  @media(max-width:900px){.wrap{padding:0 22px}.nav-links{display:none}.grid{grid-template-columns:1fr;gap:20px}}
+  @media(min-width:901px) and (max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}}
+
+  /* Custom animated cursor (desktop pointer only) */
+  .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+  .cursor-dot{width:7px;height:7px;background:var(--accent);transition:opacity .3s,width .18s var(--ease),height .18s var(--ease)}
+  .cursor-ring{width:34px;height:34px;border:1.6px solid var(--accent-soft);transition:opacity .3s,width .22s var(--ease),height .22s var(--ease),background .22s var(--ease),border-color .22s var(--ease)}
+  body.cursor-ready .cursor-dot,body.cursor-ready .cursor-ring{opacity:1}
+  body.cursor-hover .cursor-ring{width:56px;height:56px;background:rgba(41,121,255,.14);border-color:var(--accent)}
+  body.cursor-hover .cursor-dot{width:0;height:0}
+  @media (hover:hover) and (pointer:fine){body.cursor-ready,body.cursor-ready a,body.cursor-ready button,body.cursor-ready .card,body.cursor-ready .mcard,body.cursor-ready .lang button,body.cursor-ready .scroll-cue{cursor:none}}
+  @media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+  /* spacing fixes */
+  .col .p + .ticks{margin-top:18px}
+  .lead + .insights{margin-top:26px}
+
+  /* ---------- Mobile hamburger menu ---------- */
+  .menu-btn{display:none;order:1;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+  .menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .25s ease,opacity .2s ease}
+  header.menu-open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  header.menu-open .menu-btn span:nth-child(2){opacity:0}
+  header.menu-open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  html.menu-lock,html.menu-lock body{overflow:hidden}
+  @keyframes menuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  @media(max-width:900px){
+    .nav-right{gap:10px}
+    .menu-btn{display:inline-flex}
+    header.menu-open .nav-links{display:flex;position:absolute;top:100%;left:0;right:0;height:calc(100vh - 64px);height:calc(100dvh - 64px);flex-direction:column;gap:0;padding:12px 22px calc(24px + env(safe-area-inset-bottom));background:#0a0c12;overflow-y:auto;animation:menuIn .25s ease}
+    header.menu-open .nav-links a{padding:16px 0;font-size:17px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--line)}
+    header.menu-open .nav-links a.active::after{display:none}
+    header.menu-open .nav-links a.active{color:var(--accent-soft)}
+  }
+  .nav-cta .pill{white-space:nowrap}
+  @media(max-width:480px){
+    .wrap,.nav{padding-left:16px;padding-right:16px}
+    .brand{font-size:16px}
+    .nav-right,.nav-cta{gap:6px}
+    .menu-btn{width:36px;height:36px}
+    .nav-cta .pill{padding-left:10px;padding-right:10px;font-size:12px;gap:5px}
+    header.menu-open .nav-links{padding-left:16px;padding-right:16px}
+  }
+  @media(max-width:379px){
+    .nav-cta .pill-ghost span{display:none}
+  }
+  /* ---------- Filter tabs ---------- */
+  .filters{display:flex;gap:8px;margin-bottom:44px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar{display:none}
+  .filter{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:9px 16px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:color .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
+  .filter:hover{color:var(--ink);border-color:var(--muted)}
+  .filter.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .cat-block[hidden]{display:none}
+  .filters.filtered ~ .cat-block + .cat-block{margin-top:0}
+  /* ---------- Work detail ---------- */
+  .page-hero .meta-row{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line);max-width:760px}
+  .meta-row div{display:flex;flex-direction:column;gap:4px}
+  .meta-row dt{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .meta-row dd{margin:0;font-size:15px;font-weight:500;color:var(--ink)}
+  .gallery{padding:24px 0 100px;position:relative}
+  .shots{display:flex;flex-direction:column;gap:24px}
+  .shot{margin:0;aspect-ratio:3/2;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--line);position:relative;display:flex;align-items:center;justify-content:center}
+  .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+  .shot .ph{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:.04em}
+  .detail-nav{display:flex;justify-content:space-between;gap:16px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line);font-size:14px;font-weight:600}
+  .detail-nav a{color:var(--muted);transition:color .2s var(--ease)}
+  .detail-nav a:hover{color:var(--accent-soft)}
+  @media(max-width:900px){.shots{gap:16px}.shot{border-radius:12px}}
+  .label.reveal{display:inline-block}
+</style>
+</head>
+<body>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="brand">Pongsakorn<sup>®</sup></a>
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="index.html" data-i18n="nav_home">Home</a>
+        <a href="work.html" data-i18n="nav_work">UX/UI</a>
+        <a href="graphics.html" class="active" data-i18n="nav_graphic">Graphics</a>
+        <a href="index.html#experience" data-i18n="nav_exp">Experience</a>
+        <a href="index.html#about" data-i18n="nav_about">About</a>
+      </nav>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button>
+      <div class="nav-cta">
+        <a href="https://drive.google.com/file/d/1Tb0K4JQUInpyHcEoQNanhcq2Axi8YFrU/view?usp=sharing" target="_blank" rel="noopener" class="pill pill-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg><span data-i18n="nav_resume">Resume</span></a>
+        <a href="index.html#contact" class="pill pill-primary" data-i18n="nav_contact">Contact Me</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="sglow" style="right:-8%;top:-6%;width:560px;height:560px"></div>
+    <div class="wrap">
+      <a href="graphics.html#print" class="back">← <span>Back to Graphic Design</span></a>
+      <span class="label">Print &amp; Digital Media</span>
+      <h1>Chemistry Brochure</h1>
+      <p>A brochure design for THiNKNET. The layout presents chemistry content in a clear, structured way that is easy to read.</p>
+      <dl class="meta-row">
+        <div><dt>Client</dt><dd>THiNKNET</dd></div>
+        <div><dt>Type</dt><dd>Brochure · Print</dd></div>
+        <div><dt>Year</dt><dd>2020</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="gallery">
+    <div class="wrap">
+      <div class="shots">
+        <figure class="shot"><span class="ph">Image 1 · 1500 × 1000</span><img src="assets/graphic-chemistry-brochure-1.jpg" alt="Chemistry brochure, image 1" width="1500" height="1000" loading="lazy" onerror="this.remove()"></figure>
+        <figure class="shot"><span class="ph">Image 2 · 1500 × 1000</span><img src="assets/graphic-chemistry-brochure-2.jpg" alt="Chemistry brochure, image 2" width="1500" height="1000" loading="lazy" onerror="this.remove()"></figure>
+        <figure class="shot"><span class="ph">Image 3 · 1500 × 1000</span><img src="assets/graphic-chemistry-brochure-3.jpg" alt="Chemistry brochure, image 3" width="1500" height="1000" loading="lazy" onerror="this.remove()"></figure>
+        <figure class="shot"><span class="ph">Image 4 · 1500 × 1000</span><img src="assets/graphic-chemistry-brochure-4.jpg" alt="Chemistry brochure, image 4" width="1500" height="1000" loading="lazy" onerror="this.remove()"></figure>
+      </div>
+      <nav class="detail-nav">
+        <a href="graphics.html#print">← All Print &amp; Digital work</a>
+        <a href="graphic-bangkok-map.html">Bangkok Guide Map →</a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Pongsakorn Kerdking</span>
+    <a href="work.html" data-i18n="see_work">See UX/UI work →</a>
+    <a href="index.html" data-i18n="foot_home">Back to home ↑</a>
+  </div>
+</footer>
+
+<script>
+  const i18n={
+    en:{nav_home:"Home",nav_work:"UX/UI",nav_graphic:"Graphics",nav_exp:"Experience",nav_about:"About",nav_resume:"Resume",nav_contact:"Contact Me",
+      back:"Back to home",kicker:"Visual & Brand",title:"Graphic Design",
+      sub:"Print, digital, and campaign design spanning brand identity, marketing media, and custom illustration — the visual craft behind the products.",
+      count:"works",
+      g1_tag:"Branding",g1_title:"Brand Identity",g1_title2:"Brand Identity System",g1_meta:"Logo & Guidelines",g1_desc:"Logos, color systems, and usage guidelines that give brands a consistent, recognizable presence.",
+      g2_tag:"Campaign",g2_title:"Marketing Key Visual",g2_title2:"Marketing Key Visual",g2_meta:"Poster & Ads",g2_desc:"Hero visuals and campaign artwork for promotions, launches, and seasonal marketing pushes.",
+      g3_tag:"Social",g3_title:"Social Media Kit",g3_title2:"Social Media Kit",g3_meta:"Content Templates",g3_desc:"Reusable content templates and post layouts that keep social channels on-brand and efficient.",
+      g4_tag:"Promotion",g4_title:"Event Graphics",g4_title2:"Event & Promo Graphics",g4_meta:"Print & Digital",g4_desc:"Promotional graphics for events and campaigns across both print and digital formats.",
+      g5_tag:"Digital Ads",g5_title:"Banner & Ad Set",g5_title2:"Banner & Ad Set",g5_meta:"Web & Social",g5_desc:"Display banners and ad sets in multiple sizes, optimized for web and social placements.",
+      g6_tag:"UI Craft",g6_title:"Icon & UI Assets",g6_title2:"Icon & UI Asset Set",g6_meta:"System Graphics",g6_desc:"Custom icons and interface assets crafted to fit a product's design system and tone.",
+      see_work:"See UX/UI work →",foot_home:"Back to home ↑"},
+    th:{nav_home:"หน้าแรก",nav_work:"UX/UI",nav_graphic:"งานกราฟิก",nav_exp:"ประสบการณ์",nav_about:"เกี่ยวกับ",nav_resume:"เรซูเม่",nav_contact:"ติดต่อฉัน",
+      back:"กลับหน้าแรก",kicker:"งานภาพ & แบรนด์",title:"งานกราฟิก",
+      sub:"งานออกแบบสื่อสิ่งพิมพ์ ดิจิทัล และแคมเปญ ครอบคลุมอัตลักษณ์แบรนด์ สื่อการตลาด และภาพประกอบเฉพาะงาน — งานภาพที่เป็นรากฐานเบื้องหลังผลิตภัณฑ์",
+      count:"ผลงาน",
+      g1_tag:"Branding",g1_title:"งานแบรนด์",g1_title2:"ระบบอัตลักษณ์แบรนด์",g1_meta:"โลโก้ & ไกด์ไลน์",g1_desc:"โลโก้ ระบบสี และไกด์ไลน์การใช้งาน ที่ทำให้แบรนด์มีเอกลักษณ์สม่ำเสมอและจดจำได้",
+      g2_tag:"แคมเปญ",g2_title:"Key Visual การตลาด",g2_title2:"Key Visual การตลาด",g2_meta:"โปสเตอร์ & โฆษณา",g2_desc:"งานภาพหลักและอาร์ตเวิร์กแคมเปญ สำหรับโปรโมชัน การเปิดตัว และการตลาดตามเทศกาล",
+      g3_tag:"โซเชียล",g3_title:"ชุดโซเชียลมีเดีย",g3_title2:"ชุดโซเชียลมีเดีย",g3_meta:"เทมเพลตคอนเทนต์",g3_desc:"เทมเพลตคอนเทนต์และเลย์เอาต์โพสต์ที่นำกลับมาใช้ซ้ำได้ ช่วยให้ช่องทางโซเชียลคงเอกลักษณ์และทำงานได้เร็วขึ้น",
+      g4_tag:"โปรโมชัน",g4_title:"กราฟิกอีเวนต์",g4_title2:"กราฟิกอีเวนต์ & โปรโมชัน",g4_meta:"งานพิมพ์ & ดิจิทัล",g4_desc:"งานกราฟิกส่งเสริมการขายสำหรับอีเวนต์และแคมเปญ ทั้งบนสื่อสิ่งพิมพ์และดิจิทัล",
+      g5_tag:"โฆษณาดิจิทัล",g5_title:"ชุดแบนเนอร์ & โฆษณา",g5_title2:"ชุดแบนเนอร์ & โฆษณา",g5_meta:"เว็บ & โซเชียล",g5_desc:"แบนเนอร์และชุดโฆษณาหลายขนาด ปรับให้เหมาะกับการวางบนเว็บและโซเชียล",
+      g6_tag:"งาน UI",g6_title:"ไอคอน & UI Assets",g6_title2:"ชุดไอคอน & UI Assets",g6_meta:"กราฟิกในระบบ",g6_desc:"ไอคอนและองค์ประกอบอินเทอร์เฟซที่ออกแบบให้เข้ากับระบบดีไซน์และโทนของผลิตภัณฑ์",
+      see_work:"ดูผลงาน UX/UI →",foot_home:"กลับหน้าแรก ↑"}
+  };
+  function setLang(lang){
+    document.documentElement.lang=lang;const d=i18n[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(d[k]!==undefined)el.textContent=d[k];});
+    document.querySelectorAll('[data-en]').forEach(el=>{const v=el.getAttribute('data-'+lang);if(v!==null)el.textContent=v;});
+    document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+    try{localStorage.setItem('lang',lang);}catch(e){}
+  }
+  let saved='en';try{saved=localStorage.getItem('lang')||'en';}catch(e){}
+  setLang('en');
+  (function(){
+    const heroEls=[...document.querySelectorAll('.page-hero .back,.page-hero .label,.page-hero h1,.page-hero p,.page-hero .count,.page-hero .meta-row,.shots .shot,.detail-nav')];
+    const cards=[...document.querySelectorAll('.card')];
+    const all=heroEls.concat(cards);
+    all.forEach(e=>e.classList.add('reveal'));
+    cards.forEach((c,i)=>{c.style.transitionDelay=(i%3*0.08+0.04)+'s';});
+    if(window.matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window)){
+      all.forEach(e=>e.classList.add('in')); return;
+    }
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:0.06,rootMargin:'0px 0px -4% 0px'});
+    all.forEach(e=>io.observe(e));
+    setTimeout(()=>all.forEach(e=>e.classList.add('in')),1500);
+  })();
+</script>
+<script>
+  (function(){
+    var fine=window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+    if(!fine) return;
+    var dot=document.getElementById("cursorDot"), ring=document.getElementById("cursorRing");
+    if(!dot||!ring) return;
+    var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+    document.body.classList.add("cursor-ready");
+    addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY;dot.style.left=mx+"px";dot.style.top=my+"px";});
+    (function loop(){rx+=(mx-rx)*0.18;ry+=(my-ry)*0.18;ring.style.left=rx+"px";ring.style.top=ry+"px";requestAnimationFrame(loop);})();
+    document.querySelectorAll("a,button,.card,.mcard,.lang button,.scroll-cue").forEach(function(el){el.addEventListener("mouseenter",function(){document.body.classList.add("cursor-hover");});el.addEventListener("mouseleave",function(){document.body.classList.remove("cursor-hover");});});
+    addEventListener("mouseout",function(e){if(!e.relatedTarget){dot.style.opacity=0;ring.style.opacity=0;}});
+    addEventListener("mouseover",function(){dot.style.opacity="";ring.style.opacity="";});
+  })();
+</script>
+<script>
+(function(){
+  var h=document.querySelector('header'),b=document.querySelector('.menu-btn'),n=document.querySelector('.nav-links');
+  if(!h||!b||!n) return;
+  n.id='siteMenu';
+  function set(o){h.classList.toggle('menu-open',o);document.documentElement.classList.toggle('menu-lock',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');}
+  b.addEventListener('click',function(){set(!h.classList.contains('menu-open'));});
+  n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+  document.addEventListener('click',function(e){if(!h.contains(e.target))set(false);});
+  window.addEventListener('resize',function(){if(window.innerWidth>900)set(false);});
+})();
+</script>
+</body>
+</html>
