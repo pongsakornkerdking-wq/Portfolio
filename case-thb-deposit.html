@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>THB Deposit & Withdrawal — Case Study — Pongsakorn Kerdking</title>
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -91,6 +94,20 @@
   .ticks{list-style:none;display:flex;flex-direction:column;gap:12px}
   .ticks li{position:relative;padding-left:24px;color:var(--muted);font-size:15px}
   .ticks li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .cg-head,.cg-row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);column-gap:24px;align-items:start}
+  .cg-head{padding-bottom:14px}
+  .cg-head h3{font-size:20px}
+  .cg-row{padding:22px 0;border-top:1px solid var(--line)}
+  .cg-row:last-child{border-bottom:1px solid var(--line)}
+  .cg-arrow{display:flex;justify-content:center;color:var(--accent);padding-top:1px}
+  .cg-arrow svg{width:20px;height:20px}
+  .cg-tag{display:none;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  html[lang="th"] .cg-tag{letter-spacing:.04em}
+  .cg-g .cg-tag{color:var(--accent-soft)}
+  .tk-t{display:block;color:var(--ink);font-weight:600;font-size:16px;line-height:1.4;margin-bottom:4px}
+  .tk-d{display:block;color:var(--muted);font-size:15px}
+  .cg-all{display:block;color:var(--muted);font-size:15px;line-height:1.4}
+  @media(max-width:900px){.cg-head{display:none}.cg-row{grid-template-columns:minmax(0,1fr);row-gap:10px;padding:20px 0}.cg-arrow{justify-content:flex-start;padding-top:0}.cg-arrow svg{transform:rotate(90deg)}.cg-tag{display:block}}
 
   /* Process */
   .process{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:6px}
@@ -228,7 +245,7 @@
       </nav>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button>
       <div class="nav-cta">
-        <a href="https://drive.google.com/file/d/16LaZ-i00zoR59Sgk-tHyh3CPaxAWTyUL/view?usp=sharing" target="_blank" rel="noopener" class="pill pill-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg><span data-en="Resume" data-th="เรซูเม่">Resume</span></a>
+        <a href="https://drive.google.com/file/d/10X2m5GUznN7e7HWdLbaO_3fHyu0AtIQz/view?usp=sharing" target="_blank" rel="noopener" class="pill pill-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg><span data-en="Resume" data-th="เรซูเม่">Resume</span></a>
         <a href="index.html#contact" class="pill pill-primary" data-en="Contact Me" data-th="ติดต่อฉัน">Contact Me</a>
       </div>
     </div>
@@ -277,25 +294,37 @@
   <!-- CHALLENGE / GOALS -->
   <section>
     <div class="wrap">
-      <span class="label sec-label">(02) — <span data-en="Challenge & Goals" data-th="โจทย์ & เป้าหมาย">Challenge &amp; Goals</span></span>
-      <div class="two-col">
-        <div class="col">
-          <h3 data-en="Challenge / Problem" data-th="โจทย์ / ปัญหา">Challenge / Problem</h3>
-          <ul class="ticks">
-            <li data-en="Redesigning the THB Deposit & Withdrawal experience as part of a full application redesign, while ensuring consistency with the new Design System and other core features." data-th="ออกแบบประสบการณ์ฝาก-ถอนเงินบาทใหม่ ภายใต้การปรับปรุงแอปทั้งหมด พร้อมรักษาความสอดคล้องกับ Design System ใหม่และฟีเจอร์หลักอื่น ๆ">Redesigning the experience within a full app redesign, consistent with the new Design System.</li>
-            <li data-en="Expanding existing flows to support business and operational scenarios, including service suspensions, account restrictions, and other exceptional cases." data-th="ขยายโฟลว์เดิมให้รองรับสถานการณ์ทางธุรกิจและการปฏิบัติงาน เช่น การระงับบริการ การจำกัดบัญชี และกรณีพิเศษอื่น ๆ">Expanding flows to support business & operational scenarios and exceptional cases.</li>
-            <li data-en="Simplifying the transaction journey to reduce friction and improve user confidence, while maintaining necessary business safeguards and risk controls." data-th="ทำให้เส้นทางธุรกรรมเรียบง่ายขึ้นเพื่อลดความยุ่งยากและเพิ่มความมั่นใจของผู้ใช้ ขณะคงมาตรการป้องกันทางธุรกิจและการควบคุมความเสี่ยงที่จำเป็น">Simplifying the journey while keeping business safeguards and risk controls.</li>
-          </ul>
-        </div>
-        <div class="col">
+      <span class="label sec-label">(02) — <span data-en="Challenge &amp; Goals" data-th="ความท้าทายและเป้าหมาย">Challenge &amp; Goals</span></span>
+      <div class="cg">
+        <div class="cg-head">
+          <h3 data-en="Challenge / Problem" data-th="ความท้าทายและปัญหา">Challenge / Problem</h3>
+          <span></span>
           <h3 data-en="Goals" data-th="เป้าหมาย">Goals</h3>
-          <ul class="ticks goals">
-            <li data-en="Create a consistent THB Deposit & Withdrawal experience aligned with the new Design System and overall product experience." data-th="สร้างประสบการณ์ฝาก-ถอนเงินบาทที่สอดคล้องกับ Design System ใหม่และประสบการณ์โดยรวมของผลิตภัณฑ์">A consistent experience aligned with the new Design System.</li>
-            <li data-en="Support key business, operational, and security scenarios through a more comprehensive transaction flow." data-th="รองรับสถานการณ์สำคัญด้านธุรกิจ การปฏิบัติงาน และความปลอดภัย ผ่านโฟลว์ธุรกรรมที่ครอบคลุมยิ่งขึ้น">Support key business, operational, and security scenarios.</li>
-            <li data-en="Simplify the transaction journey while preserving critical business requirements and safeguards." data-th="ทำให้เส้นทางธุรกรรมเรียบง่ายขึ้นโดยยังคงข้อกำหนดและมาตรการป้องกันทางธุรกิจที่สำคัญ">Simplify the journey while preserving critical safeguards.</li>
-            <li data-en="Increase user confidence through a clear, transparent, and reliable transaction experience." data-th="เพิ่มความมั่นใจของผู้ใช้ผ่านประสบการณ์ธุรกรรมที่ชัดเจน โปร่งใส และเชื่อถือได้">Increase user confidence through a clear, reliable experience.</li>
-            <li data-en="Define clear metrics to track performance and guide future product improvements." data-th="กำหนดตัวชี้วัดที่ชัดเจนเพื่อติดตามประสิทธิภาพและใช้เป็นแนวทางพัฒนาผลิตภัณฑ์ในอนาคต">Define clear metrics to track performance and guide improvements.</li>
-          </ul>
+        </div>
+        <div class="cg-row">
+          <div class="cg-c"><span class="cg-tag" data-en="Challenge" data-th="ความท้าทาย">Challenge</span><strong class="tk-t" data-en="System &amp; Visual Fragmentation" data-th="ความไม่สอดคล้องของระบบและหน้าตาแอป">System &amp; Visual Fragmentation</strong><span class="tk-d" data-en="Redesigning the THB Deposit &amp; Withdrawal experience as part of a full app revamp, ensuring alignment with the new Design System and overall product ecosystem." data-th="ออกแบบประสบการณ์การฝากและถอนเงินบาท (THB) ใหม่ ซึ่งเป็นส่วนหนึ่งของการปรับโฉมแอปทั้งระบบ โดยต้องมั่นใจว่าสอดคล้องกับ Design System ใหม่และภาพรวมของแอปพลิเคชัน">Redesigning the THB Deposit &amp; Withdrawal experience as part of a full app revamp, ensuring alignment with the new Design System and overall product ecosystem.</span></div>
+          <div class="cg-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></div>
+          <div class="cg-g"><span class="cg-tag" data-en="Goal" data-th="เป้าหมาย">Goal</span><strong class="tk-t" data-en="Design System Alignment" data-th="สอดคล้องกับ Design System ใหม่">Design System Alignment</strong><span class="tk-d" data-en="Deliver a cohesive THB Deposit &amp; Withdrawal experience fully integrated with the new Design System and overall product experience." data-th="ส่งมอบประสบการณ์การฝาก-ถอนเงินบาทที่เป็นหนึ่งเดียว สอดคล้องกับ Design System ใหม่และประสบการณ์การใช้งานโดยรวมของแอป">Deliver a cohesive THB Deposit &amp; Withdrawal experience fully integrated with the new Design System and overall product experience.</span></div>
+        </div>
+        <div class="cg-row">
+          <div class="cg-c"><span class="cg-tag" data-en="Challenge" data-th="ความท้าทาย">Challenge</span><strong class="tk-t" data-en="Inadequate In-App Error Handling &amp; High CS Volume" data-th="ระบบยังไม่รองรับการแจ้งเตือนเคสปัญหา ทำให้ User ทักหา CS เยอะ">Inadequate In-App Error Handling &amp; High CS Volume</strong><span class="tk-d" data-en="The existing experience lacks clear in-app guidance and handling for failed or stuck transactions, forcing users to contact Customer Support (CS) for basic troubleshooting and status inquiries." data-th="ระบบเดิมยังขาดการแจ้งเตือนและคำแนะนำที่ชัดเจนเมื่อเกิดข้อผิดพลาดหรือรายการติดขัด ทำให้ผู้ใช้ต้องติดต่อฝ่ายบริการลูกค้า (CS) เป็นจำนวนมากเพื่อสอบถามสถานะและขอความช่วยเหลือเบื้องต้น">The existing experience lacks clear in-app guidance and handling for failed or stuck transactions, forcing users to contact Customer Support (CS) for basic troubleshooting and status inquiries.</span></div>
+          <div class="cg-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></div>
+          <div class="cg-g"><span class="cg-tag" data-en="Goal" data-th="เป้าหมาย">Goal</span><strong class="tk-t" data-en="Self-Service Error Resolution &amp; CS Ticket Reduction" data-th="แก้ปัญหาได้เองในแอป และลดภาระงาน CS">Self-Service Error Resolution &amp; CS Ticket Reduction</strong><span class="tk-d" data-en="Minimize CS inquiries by proactively communicating transaction issues, providing actionable self-service guidance, and designing clear states for failed or delayed transactions." data-th="ลดจำนวนการติดต่อฝ่ายบริการลูกค้า (CS) ด้วยการแจ้งเตือนปัญหาอย่างชัดเจนล่วงหน้า ให้คำแนะนำที่ผู้ใช้สามารถแก้ไขได้ด้วยตนเอง และออกแบบหน้าแสดงสถานะเมื่อรายการล่าช้าหรือเกิดข้อผิดพลาดให้เข้าใจง่าย">Minimize CS inquiries by proactively communicating transaction issues, providing actionable self-service guidance, and designing clear states for failed or delayed transactions.</span></div>
+        </div>
+        <div class="cg-row">
+          <div class="cg-c"><span class="cg-tag" data-en="Challenge" data-th="ความท้าทาย">Challenge</span><strong class="tk-t" data-en="Complex Edge Cases &amp; Restrictions" data-th="เงื่อนไขเฉพาะทางและการจำกัดสิทธิ์ที่ซับซ้อน">Complex Edge Cases &amp; Restrictions</strong><span class="tk-d" data-en="Expanding legacy flows to support business, operational, and security scenarios—including bank maintenance windows, account restrictions, service suspensions, and KYC/limit conditions." data-th="ขยายขั้นตอนการทำงาน (Flow) เดิมให้รองรับสถานการณ์ทางธุรกิจ การปฏิบัติงาน และความปลอดภัยต่างๆ เช่น ช่วงเวลาธนาคารปิดปรับปรุง การจำกัดสิทธิ์บัญชี การระงับบริการชั่วคราว และเงื่อนไขวงเงิน/การยืนยันตัวตน">Expanding legacy flows to support business, operational, and security scenarios—including bank maintenance windows, account restrictions, service suspensions, and KYC/limit conditions.</span></div>
+          <div class="cg-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></div>
+          <div class="cg-g"><span class="cg-tag" data-en="Goal" data-th="เป้าหมาย">Goal</span><strong class="tk-t" data-en="Comprehensive Scenario &amp; Edge-Case Coverage" data-th="รองรับทุกเงื่อนไขและข้อยกเว้นอย่างครอบคลุม">Comprehensive Scenario &amp; Edge-Case Coverage</strong><span class="tk-d" data-en="Support critical business, operational, and security scenarios through resilient, end-to-end transaction flows." data-th="รองรับสถานการณ์สำคัญทางธุรกิจ การปฏิบัติงาน และความปลอดภัย ผ่านขั้นตอนการทำธุรกรรมที่ครอบคลุมตั้งแต่ต้นจนจบ (End-to-End)">Support critical business, operational, and security scenarios through resilient, end-to-end transaction flows.</span></div>
+        </div>
+        <div class="cg-row">
+          <div class="cg-c"><span class="cg-tag" data-en="Challenge" data-th="ความท้าทาย">Challenge</span><strong class="tk-t" data-en="Friction vs. Security Trade-off" data-th="ความสมดุลระหว่างความง่ายและความปลอดภัย">Friction vs. Security Trade-off</strong><span class="tk-d" data-en="Simplifying the deposit and withdrawal journey to reduce user friction and anxiety, while preserving necessary business safeguards and risk controls." data-th="ลดความซับซ้อนของขั้นตอนการฝากและถอนเงิน เพื่อลดอุปสรรคและความกังวลของผู้ใช้งาน ในขณะที่ยังคงรักษามาตรการป้องกันทางธุรกิจและการควบคุมความเสี่ยงที่จำเป็นไว้">Simplifying the deposit and withdrawal journey to reduce user friction and anxiety, while preserving necessary business safeguards and risk controls.</span></div>
+          <div class="cg-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></div>
+          <div class="cg-g"><span class="cg-tag" data-en="Goal" data-th="เป้าหมาย">Goal</span><strong class="tk-t" data-en="Frictionless yet Secure Journey" data-th="ใช้งานง่าย ลื่นไหล แต่ยังปลอดภัย">Frictionless yet Secure Journey</strong><span class="tk-d" data-en="Streamline the transaction journey to build user confidence through clear, transparent information while preserving critical safeguards." data-th="ปรับขั้นตอนการทำธุรกรรมให้กระชับและโปร่งใส เพื่อสร้างความมั่นใจให้กับผู้ใช้งาน โดยยังคงรักษาข้อกำหนดและมาตรการป้องกันที่สำคัญไว้ครบถ้วน">Streamline the transaction journey to build user confidence through clear, transparent information while preserving critical safeguards.</span></div>
+        </div>
+        <div class="cg-row">
+          <div class="cg-c"><span class="cg-all" data-en="Across all four challenges" data-th="ครอบคลุมทั้ง 4 ข้อด้านบน">Across all four challenges</span></div>
+          <div class="cg-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></div>
+          <div class="cg-g"><span class="cg-tag" data-en="Goal" data-th="เป้าหมาย">Goal</span><strong class="tk-t" data-en="Measurable Product &amp; Operational Impact" data-th="วัดผลได้จริงทั้งด้าน UX และการลดงาน CS">Measurable Product &amp; Operational Impact</strong><span class="tk-d" data-en="Define and track key metrics—such as task completion rate, drop-off rate, and CS ticket volume reduction—to measure success and guide future improvements." data-th="กำหนดและติดตามตัวชี้วัดที่ชัดเจน เช่น อัตราการทำรายการสำเร็จ อัตราการออกกลางคัน และการลดลงของเคสที่ติดต่อ CS เพื่อใช้วัดผลและเป็นแนวทางในการพัฒนาผลิตภัณฑ์ในอนาคต">Define and track key metrics—such as task completion rate, drop-off rate, and CS ticket volume reduction—to measure success and guide future improvements.</span></div>
         </div>
       </div>
       <div class="frame reveal"><img src="assets/thb-previous-ui.jpg" alt="Previous Bitkub interface"><span class="ph-note">assets/thb-previous-ui.jpg</span></div>
